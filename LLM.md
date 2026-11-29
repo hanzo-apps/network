@@ -24,6 +24,9 @@ src/
 
   pages/Deploy.tsx           `/deploy`    the keyed inference API (Start), the published GPU price list (components/deploy/Gpus.tsx, lib/gpu.ts), console hand-offs, the CLI commands (lib/deploy-commands.ts)
   pages/Inference.tsx        `/inference` the live catalog counts by lab (components/inference/Catalog.tsx, catalog.ts byLab), the endpoints, the first call
+
+  pages/Governance.tsx       `/governance` how changes are proposed and decided: the HIP lifecycle (HIP-0000), then four parts as cards (lib/governance.ts)
+  pages/Research.tsx         `/research`   the papers and the HIPs the design rests on (lib/research.ts); the tag is how real what each describes is
   pages/Pricing.tsx          `/pricing`   live model catalog from api.hanzo.ai/v1/models
   pages/Early.tsx            `/early`     the invite gate (components/early/Gate.tsx), the queue (Queue.tsx), where invites come from (see below)
   components/early/          the gate (Gate), the queue (Queue), the shared slots and segments
@@ -43,6 +46,9 @@ src/
   components/Away.tsx        /login and /signup: replaces the location with LOGIN (from links.ts) carrying the visitor's id
   components/Chat.tsx        the chat dialog
   lib/links.ts               every outbound URL, once (LOGIN, the chat lane and the models URL stay whole strings: scripts/check.mjs looks for them in the build)
+  lib/entry.ts               Item (the card shape of /governance and /research) and llmsLine(): the one line public/llms.txt carries for an item
+  lib/governance.ts          HIP stages, types, roles, decision rule and the four parts, once; held to public/llms.txt by a test
+  lib/research.ts            the papers and HIPs, once; held to public/llms.txt by a test
   lib/solutions.ts           the five home solutions, once (also held to public/llms.txt by a test)
   lib/pillars.ts             the six pillars, once (held to public/llms.txt by a test; the words are the CTO's spec: sovereign per-model chains, never "subnet")
   lib/ecosystem.ts           the /ecosystem entries, once, tagged by what each page showed; the home strip picks four; held to public/llms.txt by a test
@@ -149,6 +155,13 @@ Checked on 26 Nov 2026 against Hanzo's repos and the public `hanzoai/papers` rep
 | GPU tiers and hourly prices on /deploy | Read live from `GET https://api.hanzo.ai/v1/pricing/gpu` (anonymous; checked 29 Nov 2026: three H100 tiers, 200). Not availability |
 | `hanzo pricing gpu` (works signed out) and `hanzo compute machines --help` | Run as `npx -y hanzo@9.0.3 <command> --help` on 29 Nov 2026 |
 | Launch a machine in the console | https://platform.hanzo.ai/machines and /gpus/pricing, both 200 on 29 Nov 2026 |
+
+| Governance: the HIP lifecycle (Idea, Draft, Review, Last Call of 14 days, Final, Superseded), types, roles, "rough consensus" | HIP-0000, a Living Meta proposal, https://hips.hanzo.ai/docs/hip-0000-hanzo-ai-architecture-framework (the same text as hanzoskills.com/skills/hip-0000/SKILL.md). Only its process section is used; its architecture text (an L2 on Lux, Proof of Compute) disagrees with the rest of this site and is not repeated |
+| Hanzo Vote is In progress; the Work board is Designed | Loaded in a browser on 29 Nov 2026: hanzo.vote says "No address on record for the Governor"; work.hanzo.network shows "0 open tasks" in each of its six areas |
+| DAO treasury is Designed, with no figure | `docs/proof-of-ai.md` and the AI Chain paper abstract set part of the supply aside for the DAO; the amount conflicts with HIP-0001 (1B), so none is printed |
+| /research papers and their dates | The PDFs read on 29 Nov 2026: AI Chain "Working draft: 18 August 2026"; Proof of AI "June 2026". Each sentence is from the abstract. The Oct 2024 Network Whitepaper links to a GitHub raw file the build environment could not load, so it is left off |
+| HIP statuses on /research | Each HIP page, 29 Nov 2026: 0000 Living (Meta); 0001, 0024 and 1000 Final; 0901 and 1334 Draft (Standards Track). HIP-0001's page title is "AI Token - Hanzo's Native Currency" (its address says ai-coin) |
+| `github.com/hanzoai/papers` is the papers' source | Linked as "GitHub" from the papers index; github.com answered 403 to the build environment's proxy, so it was not loaded there |
 
 Left off the site on purpose:
 

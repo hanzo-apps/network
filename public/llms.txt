@@ -201,3 +201,59 @@ hanzo compute machines --help
   - `hanzo chain up testnet`
   - Check the machine at https://platform.hanzo.ai/machines; nodes at https://platform.hanzo.ai/nodes
 - [Marketplace](https://hanzo.network/marketplace): public agents and MCP tools listed by sellers, read live from https://api.hanzo.ai/v1/marketplace/shop. Not machines.
+
+<!-- /governance and /research. Each entry was read on 29 Nov 2026; the status word is how real what it describes is today. -->
+
+## Governance
+
+How changes are proposed and decided. HIP-0000, a Living Meta proposal, sets out the process.
+
+Proposal lifecycle:
+
+1. Idea: Community discussion and refinement.
+2. Draft: Formal proposal creation.
+3. Review: Technical and community review.
+4. Last Call: Final review period (14 days).
+5. Final: Accepted and ready for implementation.
+6. Superseded: Replaced by newer proposal.
+
+Decision making: Rough consensus. Technical merit is the primary consideration, and the community gives input through forums and discussions.
+
+Proposal types:
+
+- Standards Track: Technical specifications.
+- Meta: Process and governance.
+- Informational: Best practices and guidelines.
+
+Roles:
+
+- Authors: Propose and maintain HIPs.
+- Editors: Review and merge proposals.
+- Implementers: Build HIP specifications.
+- Community: Provide feedback and consensus.
+
+Where it is decided:
+
+- [Hanzo Improvement Proposals](https://hips.hanzo.ai): Live. The written process for changing Hanzo's standards. HIP-0000 describes it, and the HIPs site holds the proposals.
+- [Hanzo Vote](https://hanzo.vote): In progress. A governance dashboard. It says no address is on record for the Governor.
+- [Work board](https://work.hanzo.network): Designed. A DAO work board for goals and bounties. The board is up and shows no open tasks.
+- [DAO treasury](https://hanzo.network/economics): Designed. The supply design sets part of the supply aside for a DAO treasury. The design is on Economics and is not live.
+
+## Research
+
+The papers and proposals the design comes from. The status word says how real what each describes is today.
+
+Papers:
+
+- [Hanzo AI Chain (AIVM): Useful-Work Mining, the Native AI Coin, and Post-Quantum Omnichain Settlement on Lux](https://papers.hanzo.ai/pdfs/hanzo-ai-chain.pdf): Designed. Working draft, 18 August 2026. Presents Hanzo Proof of AI, the useful-work consensus of the Lux A-Chain and the economic substrate of Hanzo Network.
+- [Proof of AI: Native Execution Proofs in the Hanzo Engine](https://papers.hanzo.ai/pdfs/hanzo-proof-of-ai.pdf): Designed. June 2026. Checks each matrix multiplication of a model with Freivalds' algorithm instead of recomputing it, and says which parts are tested today and which are not yet live.
+
+Proposals:
+
+- [HIP-0000: Hanzo AI Architecture & Framework](https://hips.hanzo.ai/docs/hip-0000-hanzo-ai-architecture-framework): Live. Living, Meta. Outlines the Hanzo AI architecture and the Hanzo Improvement Proposal process.
+- [HIP-0001: AI Token - Hanzo's Native Currency](https://hips.hanzo.ai/docs/hip-0001-ai-coin-hanzos-native-currency): Designed. Final, Standards Track. Defines the AI token, Hanzo's native currency. Its supply differs from the whitepaper's design, and neither is live.
+- [HIP-0024: Hanzo Sovereign L1 Chain Architecture](https://hips.hanzo.ai/docs/hip-0024-hanzo-sovereign-l1-chain-architecture): Live. Final, Standards Track. Hanzo operates as a sovereign L1 chain with its own independent validator set.
+- [HIP-0901: Proof of AI (PoAI) - Native Execution Proofs, Canonical Contract & Operator-LLM Governance](https://hips.hanzo.ai/docs/hip-0901-proof-of-ai-native-execution-proofs): Designed. Draft, Standards Track. Specifies a proof built into the Hanzo engine so an operator cannot be paid for AI work it did not perform.
+- [HIP-1000: Author - A Royalty Bound to a Repository](https://hips.hanzo.ai/docs/hip-1000-author-royalty): In progress. Final, Standards Track. An author proves control of a repository, and every org that deploys a project built from it generates a royalty against its own metered spend.
+- [HIP-1334: Research - The Unified Research Runtime](https://hips.hanzo.ai/docs/hip-1334-research-unified-runtime): In progress. Draft, Standards Track. Records research (training, evaluation, benchmarks) as five objects: Dataset, Artifact, Run, Evaluation and Claim.
+
