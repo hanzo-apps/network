@@ -18,7 +18,7 @@
 - [Proof of AI](https://hanzo.network/proof-of-ai): How Proof of AI is designed to verify real AI work on ordinary CPUs, and which parts are implemented today.
 - [Security](https://hanzo.network/security): The post-quantum handshake, validator identities and the soundness bounds of Proof of AI checks.
 - [Economics](https://hanzo.network/economics): The designed supply of the AI coin: the cap, the halving eras and the fee burn, with an illustrative calculator.
-- [Build](https://hanzo.network/build): Connect an agent, read the network details, run a testnet validator and make a first API call.
+- [Build](https://hanzo.network/build): Connect an agent, read the network details and the validator status, and make a first API call.
 - [Ecosystem](https://hanzo.network/ecosystem): What exists around Hanzo Network today, each entry tagged by what its own page shows.
 - [Governance](https://hanzo.network/governance): How changes to Hanzo are proposed and decided: Hanzo Improvement Proposals, voting and the DAO.
 - [Research](https://hanzo.network/research): The papers and improvement proposals behind Hanzo Network.
@@ -72,11 +72,7 @@ claude mcp add --transport http hanzo-cloud https://api.hanzo.ai/v1/mcp
 
 AI is the chain's native coin. The 2 trillion cap and mining policy are designed and not active (see Economics below).
 
-Run a validator (In progress). This opts the machine in: hanzod fetches, verifies and starts the chain as a child process. It works with mainnet, testnet or devnet; `hanzo chain status` shows where it stands and `hanzo chain down` opts out. Mining rewards stay off until the launch gates pass.
-
-```bash
-hanzo chain up testnet
-```
+Validators (In progress). The CLI has `hanzo chain up testnet`, which opts a machine in: hanzod fetches, verifies and starts the chain as a child process; `hanzo chain status` and `hanzo chain down` show and undo it. On 29 Nov 2026 the current release (npm hanzo 9.0.3) refused it: `hanzod refused (422): no pinned digest for linux-amd64`. Until a release pins a chain build, a validator cannot be started this way. Mining rewards stay off until the launch gates pass.
 
 - [Network docs](https://docs.hanzo.ai/docs/network): What the network is and how to connect.
 - [Node operator guide](https://docs.hanzo.ai/docs/proof-of-ai/node-operator): What a node does today and what is roadmap.
@@ -199,13 +195,12 @@ hanzo compute machines --help
 ## Providers and marketplace
 
 <!-- /providers, /providers/join and /marketplace -->
-- [Provide compute](https://hanzo.network/providers): `hanzo link` joins a machine to your own org's fleet (Live; not a public provider market, earns nothing today). `hanzo chain up testnet` opts a machine in to the testnet (In progress). Rewards for verified work are Designed.
+- [Provide compute](https://hanzo.network/providers): `hanzo link` joins a machine to your own org's fleet (Live; not a public provider market, earns nothing today). `hanzo chain up testnet` would opt a machine in to the testnet (In progress: the current release refuses it). Rewards for verified work are Designed.
 - [Join as a provider](https://hanzo.network/providers/join): an account is needed (sign up at https://platform.hanzo.ai/signup). Nothing here pays out today.
   - `npm install -g hanzo`
   - `hanzo login`
   - `hanzo link`
   - `hanzo link status`
-  - `hanzo chain up testnet`
   - Check the machine at https://platform.hanzo.ai/machines; nodes at https://platform.hanzo.ai/nodes
 - [Marketplace](https://hanzo.network/marketplace): public agents and MCP tools listed by sellers, read live from https://api.hanzo.ai/v1/marketplace/shop. Not machines.
 

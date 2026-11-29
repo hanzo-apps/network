@@ -34,7 +34,7 @@ const WAYS: Way[] = [
     cta: 'Start building',
     lines: [
       { tag: 'Live', text: 'Call the API, or connect an agent over MCP.' },
-      { tag: 'In progress', text: 'Opt a machine in to the testnet as a validator.' },
+      { tag: 'In progress', text: 'Validators on the testnet: the CLI command exists; the current release does not start one yet.' },
     ],
   },
 ]

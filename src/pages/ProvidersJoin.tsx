@@ -4,7 +4,7 @@ import Reveal from '@/components/ui/reveal'
 import { buttonClass, inlineLink } from '@/components/ui/button'
 import Code from '@/components/ui/code'
 import { CLI_RELEASES, CONSOLE_MACHINES, CONSOLE_NODES, CONSOLE_SIGNUP } from '@/lib/links'
-import { INSTALL_COMMAND, LINK_COMMAND, LINK_STATUS_COMMAND, LOGIN_COMMAND, VALIDATOR_COMMAND } from '@/lib/provider-commands'
+import { INSTALL_COMMAND, LINK_COMMAND, LINK_STATUS_COMMAND, LOGIN_COMMAND } from '@/lib/provider-commands'
 
 type Step = { title: string; body: React.ReactNode; commands: { label: string; text: string }[] }
 
@@ -34,11 +34,6 @@ const STEPS: Step[] = [
       { label: 'Link', text: LINK_COMMAND },
       { label: 'Check', text: LINK_STATUS_COMMAND },
     ],
-  },
-  {
-    title: 'Optional: run a testnet validator.',
-    body: 'Opts this machine in to the testnet chain. Separate from linking; mining rewards are not active.',
-    commands: [{ label: 'Validator', text: VALIDATOR_COMMAND }],
   },
   {
     title: 'Check it in the console.',

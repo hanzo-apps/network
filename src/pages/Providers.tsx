@@ -7,7 +7,7 @@ import Tag from '@/components/ui/tag'
 import Code from '@/components/ui/code'
 import type { Status } from '@/lib/status'
 import { CONSOLE_NODES, NODE_GUIDE, NODE_REPO } from '@/lib/links'
-import { LINK_COMMAND, VALIDATOR_COMMAND } from '@/lib/provider-commands'
+import { LINK_COMMAND, VALIDATOR_COMMAND, VALIDATOR_REFUSAL } from '@/lib/provider-commands'
 
 type Row = { tag: Status; title: string; body: React.ReactNode; command?: string; label?: string }
 
@@ -28,12 +28,10 @@ const ROWS: Row[] = [
     title: 'Run a node or a testnet validator',
     body: (
       <>
-        hanzod is one daemon per machine; opting in lets it fetch, verify and start the chain as a child process. Mining rewards stay off until the launch gates pass.{' '}
+        hanzod is one daemon per machine; <code className="font-mono text-[0.9em]">{VALIDATOR_COMMAND}</code> opts it in to fetch, verify and start the chain. On 29 Nov 2026 the current release refused it (<span className="font-mono text-[0.9em]">{VALIDATOR_REFUSAL}</span>), so a validator cannot be started yet. Mining rewards stay off until the launch gates pass.{' '}
         <a href={NODE_GUIDE} className={inlineLink}>Node operator guide</a>, <a href={NODE_REPO} className={inlineLink}>node on GitHub</a>.
       </>
     ),
-    command: VALIDATOR_COMMAND,
-    label: 'Run a testnet validator',
   },
   {
     tag: 'Designed',

@@ -7,13 +7,13 @@ const llms = readFileSync('public/llms.txt', 'utf8')
 
 describe('provider commands', () => {
   it('are the checked ones, in order', () => {
-    expect(PROVIDER_COMMANDS).toEqual(['npm install -g hanzo', 'hanzo login', 'hanzo link', 'hanzo link status', 'hanzo chain up testnet'])
+    expect(PROVIDER_COMMANDS).toEqual(['npm install -g hanzo', 'hanzo login', 'hanzo link', 'hanzo link status'])
     expect(LOGIN_COMMAND).toBe('hanzo login')
     expect(LINK_COMMAND).toBe('hanzo link')
     expect(LINK_STATUS_COMMAND).toBe('hanzo link status')
   })
-  it('reuse the one validator command', () => {
-    expect(PROVIDER_COMMANDS).toContain(VALIDATOR_COMMAND)
+  it('leave out the validator command, which the current release refuses', () => {
+    expect(PROVIDER_COMMANDS).not.toContain(VALIDATOR_COMMAND)
   })
   it('never print the deprecated alias', () => {
     for (const c of PROVIDER_COMMANDS) expect(c).not.toMatch(/fabric/i)

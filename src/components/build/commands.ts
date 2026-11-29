@@ -22,6 +22,8 @@ export const DEVNET_COMMAND = 'hanzod --network devnet'
 
 /** Opts this machine in to a chain (`hanzo fabric` is a deprecated alias of `hanzo chain`; never print it). */
 export const VALIDATOR_COMMAND = 'hanzo chain up testnet'
+/** What the current release answers to VALIDATOR_COMMAND: run on 29 Nov 2026 with npm `hanzo` 9.0.3 after `hanzo host start` (hanzod's release pins no chain build). The pages quote it instead of offering the command to copy. */
+export const VALIDATOR_REFUSAL = 'hanzod refused (422): no pinned digest for linux-amd64'
 
 /** Read the chain, no key needed. */
 export const CHAIN_CURL = `curl -s -X POST ${RPC_MAINNET} -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"eth_blockNumber","params":[]}'`

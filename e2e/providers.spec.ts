@@ -29,3 +29,9 @@ test('providers has no overflow at 375px and no forbidden words', async ({ page 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   expect(await page.locator('main, body').first().innerText()).not.toMatch(/\b(beta|soon|coming|fabric)\b/i)
 })
+
+test('/providers offers no validator command to copy, and says why', async ({ page }) => {
+  await page.goto('/providers')
+  await expect(page.getByText('hanzod refused (422): no pinned digest for linux-amd64')).toBeVisible()
+  await expect(page.locator('main pre, main [data-slot="code"]').filter({ hasText: 'hanzo chain up' })).toHaveCount(0)
+})

@@ -108,7 +108,7 @@ export const PAGES: readonly Page[] = [
     path: '/build',
     label: 'Build',
     title: `Build on Hanzo Network`,
-    description: 'Connect an agent, read the network details, run a testnet validator and make a first API call.',
+    description: 'Connect an agent, read the network details and the validator status, and make a first API call.',
     group: 'Developers',
   },
   {

@@ -15,7 +15,7 @@ const INDEX = [
   ['agent', 'Connect an agent'],
   ['endpoints', 'Endpoints'],
   ['network', 'Network details'],
-  ['validator', 'Run a validator'],
+  ['validator', 'Validators'],
   ['machine', 'Your own machine'],
   ['docs', 'Docs and code'],
   ['earn', 'What builders can earn'],

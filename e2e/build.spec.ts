@@ -98,7 +98,7 @@ const SECTIONS = [
   ['agent', 'Connect an agent', 'Connect your agent first.'],
   ['endpoints', 'Endpoints', 'Endpoints.'],
   ['network', 'Network details', 'Network details.'],
-  ['validator', 'Run a validator', 'Run a validator.'],
+  ['validator', 'Validators', 'Validators.'],
   ['machine', 'Your own machine', 'Bring your own machine.'],
   ['docs', 'Docs and code', 'Docs and code.'],
   ['earn', 'What builders can earn', 'What builders can earn.'],
@@ -231,18 +231,15 @@ test('network table: values, links and copy', async ({ page, context }) => {
   }
 })
 
-test('run a validator: one copyable command, its status and the node repo', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+test('validators: the command named, the current release refusing it quoted, the node repo', async ({ page }) => {
   await open(page)
   const v = page.locator('#validator')
-  await expect(v.getByRole('heading', { level: 2, name: 'Run a validator.' })).toBeVisible()
+  await expect(v.getByRole('heading', { level: 2, name: 'Validators.' })).toBeVisible()
   await expect(v.getByText('In progress', { exact: true })).toBeVisible()
-  await expect(v).toContainText('Opts this machine in: hanzod fetches, verifies and starts the chain as a child process. Works with mainnet, testnet or devnet; hanzo chain status shows where it stands and hanzo chain down opts out. Mining rewards stay off until the launch gates pass.')
-  await expect(v.getByLabel('Run a validator', { exact: true })).toHaveText('hanzo chain up testnet')
+  await expect(v).toContainText('hanzo chain up testnet')
+  await expect(v).toContainText('Until a release pins a chain build, a validator cannot be started this way.')
   await expect(v.getByRole('link', { name: 'Node on GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/hanzoai/node')
   await expect(v.getByRole('link', { name: 'Platform status', exact: true })).toHaveAttribute('href', 'https://status.hanzo.network')
-  await v.getByRole('button', { name: 'Copy Run a validator', exact: true }).click()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('hanzo chain up testnet')
 })
 
 test('latest block is live for mainnet and testnet and local for devnet', async ({ page }) => {
@@ -413,7 +410,7 @@ test('every Copy button is at least 44px tall; the button never sits on top of t
   await open(page)
   const buttons = page.getByRole('button', { name: /^Copy / })
   const n = await buttons.count()
-  expect(n).toBe(21) // quickstart 1, connect 4, endpoints 6 URLs and 4 commands, network 2, validator 1, machine 3
+  expect(n).toBe(20) // quickstart 1, connect 4, endpoints 6 URLs and 4 commands, network 2, machine 3 (the validator command is not offered)
   for (let i = 0; i < n; i++) expect((await buttons.nth(i).boundingBox())!.height).toBeGreaterThanOrEqual(44)
   for (const label of ['Claude Code', 'Codex', 'Hosted, needs sign-in']) {
     const copy = (await page.getByRole('button', { name: `Copy ${label}`, exact: true }).boundingBox())!
@@ -451,4 +448,12 @@ test('the page works when the model catalog is down (it does not use it)', async
   await page.goto('/build')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Start building.')
   await expect(page.locator('#quickstart').getByRole('link', { name: 'Get an API key' })).toBeVisible()
+})
+
+test('the validator command is not offered to copy: the current release refuses it, and the page says so', async ({ page }) => {
+  await page.goto('/build#validator')
+  const v = page.locator('#validator')
+  await expect(v.getByText('hanzod refused (422): no pinned digest for linux-amd64')).toBeVisible()
+  await expect(v.getByRole('button', { name: /copy/i })).toHaveCount(0)
+  await expect(v).not.toContainText('Works with mainnet, testnet or devnet')
 })
