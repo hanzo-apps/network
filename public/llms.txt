@@ -168,3 +168,9 @@ What exists around the network. Each entry was loaded and read on 26 Nov 2026; t
 - [Proof of AI](https://hanzo.network/proof-of-ai): what is implemented today (a Go verifier for the matrix checks, 22 tests; In progress) apart from what is Designed (the seven-step job lifecycle, P3Q settlement, anti-farming rules).
 - [HIP-0024](https://hips.hanzo.ai/docs/hip-0024-hanzo-sovereign-l1-chain-architecture/): Hanzo Sovereign L1 Chain Architecture.
 - [Proof of AI spec](https://github.com/hanzo-apps/network/blob/main/docs/proof-of-ai.md): the design this site follows.
+
+## Security and roadmap (/security, /roadmap)
+
+- [Security](https://hanzo.network/security): The validator joins the mesh over a post-quantum handshake with ML-DSA-65 identities (Live, from the hanzoai/node README; the code is source-available, not open source). Proof of AI soundness bounds, 1/p per vector with p = 2^61 - 1 and at most 2^-122 for two vectors, are Designed. Security HIPs are listed with their own status.
+- Report a security problem: security@hanzo.ai (https://hanzo.network/.well-known/security.txt).
+- [Roadmap](https://hanzo.network/roadmap): Gates, not dates. Each item states what it is, its status (Live, In progress or Designed), the gate it must pass and the source.
