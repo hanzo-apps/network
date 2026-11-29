@@ -24,3 +24,15 @@ export function significant(n: number, digits: number): string {
   finite(n)
   return new Intl.NumberFormat('en-US', { maximumSignificantDigits: digits, useGrouping: true }).format(n)
 }
+
+/** The time a live figure was read, in UTC so every visitor sees the same words: 2026-11-29 14:05:09 UTC. */
+export function asOf(d: Date): string {
+  if (Number.isNaN(d.getTime())) throw new RangeError('not a time')
+  return `${d.toISOString().slice(0, 19).replace('T', ' ')} UTC`
+}
+
+/** A US dollar amount with exactly two decimals: 3.48 is "$3.48". */
+export function usd(n: number): string {
+  finite(n)
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)
+}
