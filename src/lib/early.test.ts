@@ -7,14 +7,13 @@ const read = (f: string) => readFileSync(f, 'utf8')
 test('the invite button label and the page path are written once, in early.ts', () => {
   expect(INVITE_LABEL).toBe('Enter invite code')
   expect(EARLY).toBe('/early')
-  for (const f of ['src/components/Nav.tsx', 'src/components/home/Hero.tsx', 'src/App.tsx']) {
+  for (const f of ['src/components/Nav.tsx', 'src/App.tsx']) {
     expect(read(f), f).not.toContain(INVITE_LABEL)
     expect(read(f), f).not.toMatch(/['"`]\/early['"`]/)
   }
 })
 
-test('Nav (its stable name, its long text and the phone menu) and Hero each draw the one constant', () => {
+test('Nav (its stable name, its long text and the phone menu) draws the one constant', () => {
   const uses = (f: string) => read(f).split('{INVITE_LABEL}').length - 1
-  expect(uses('src/components/Nav.tsx')).toBe(0)
-  expect(uses('src/components/home/Hero.tsx')).toBe(1)
+  expect(uses('src/components/Nav.tsx')).toBe(3)
 })

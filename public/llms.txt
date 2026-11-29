@@ -98,14 +98,6 @@ The Proof of AI paper and the related-work section are under Sources.
 - [Self-upgrading autonomous research](https://hips.hanzo.ai/docs/hip-1334-research-unified-runtime): In progress. Hanzo's research runtime records datasets, runs, evaluations and claims. Promotion only by beating gates frozen in advance is designed. A draft spec, partly built, not yet tied to the chain.
 - [DAO goal-setting and human de-work](https://work.hanzo.network): Designed. A DAO work board for goals and bounties. No Hanzo bounties are live yet.
 
-## Solutions
-
-- [Verifiable inference](https://hanzo.network/build): Designed. Call models through one OpenAI-compatible API today; Proof of AI receipts are designed for open models such as Zen and are not switched on.
-- [Mine AI with useful compute](https://docs.hanzo.ai/docs/proof-of-ai/node-operator): Designed. Providers keep the customer fee and, if mining activates, may also earn a declining AI reward; mining stays disabled until the launch gates pass, and today a node runs tools and agents and is paid per job in stablecoins.
-- [Agents and metered compute](https://docs.hanzo.ai/docs/agents): Live. Give an agent its own API key with a monthly budget and calls stop when it is spent; on-chain agent wallets with spend caps are designed.
-- [Models, training and contributions](https://hips.hanzo.ai/docs/hip-0901-proof-of-ai-native-execution-proofs): Designed. Zen open-weight models are served today; proofs for training and rewards for private contributions are specified in a draft proposal.
-- [Private post-quantum AI](https://papers.hanzo.ai/hanzo-ai-chain/): Designed. Prompt sealing with X-Wing (X25519 + ML-KEM-768) and optional secure enclaves are specified; succinct settlement on Z-Chain is audit-gated.
-
 ## Status of the network
 
 - Live: chain 36963, the OpenAI-compatible API at api.hanzo.ai, and nodes that run tools and agents and are paid per job in stablecoins.

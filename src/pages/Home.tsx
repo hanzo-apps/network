@@ -1,23 +1,19 @@
-import GenesisSale from '@/components/home/GenesisSale'
+import Architecture from '@/components/home/Architecture'
+import Around from '@/components/home/Around'
+import Closing from '@/components/home/Closing'
 import Hero from '@/components/home/Hero'
-import How from '@/components/home/How'
-import Latest from '@/components/home/Latest'
-import Phases from '@/components/home/Phases'
-import Pillars from '@/components/home/Pillars'
-import Solutions from '@/components/home/Solutions'
-import Token from '@/components/home/Token'
+import Research from '@/components/home/Research'
+import Ways from '@/components/home/Ways'
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Solutions />
-      <Pillars />
-      <How />
-      <Phases />
-      <Token />
-      <GenesisSale />
-      <Latest />
+      <Ways />
+      <Architecture />
+      <Around />
+      <Research />
+      <Closing />
     </>
   )
 }
