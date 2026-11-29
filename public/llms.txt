@@ -257,3 +257,32 @@ Proposals:
 - [HIP-1000: Author - A Royalty Bound to a Repository](https://hips.hanzo.ai/docs/hip-1000-author-royalty): In progress. Final, Standards Track. An author proves control of a repository, and every org that deploys a project built from it generates a royalty against its own metered spend.
 - [HIP-1334: Research - The Unified Research Runtime](https://hips.hanzo.ai/docs/hip-1334-research-unified-runtime): In progress. Draft, Standards Track. Records research (training, evaluation, benchmarks) as five objects: Dataset, Artifact, Run, Evaluation and Claim.
 
+
+## Build: endpoints, commands and machines
+
+Every endpoint and command below was run on 29 Nov 2026. The page is https://hanzo.network/build.
+
+Public HTTP endpoints. Only chat completions needs an API key (https://platform.hanzo.ai/api-keys); without one it answers 401.
+
+| Endpoint | Method | URL | Auth |
+|---|---|---|---|
+| Models | GET | https://api.hanzo.ai/v1/models | none |
+| Chat completions | POST | https://api.hanzo.ai/v1/chat/completions | API key |
+| GPU prices | GET | https://api.hanzo.ai/v1/pricing/gpu | none |
+| Marketplace | GET | https://api.hanzo.ai/v1/marketplace/shop | none |
+
+GPU prices is the published price list (tiers with GPUs, VRAM, vCPUs, memory and hourly price), not stock. The marketplace lists agents and MCP tools, not machines. The chain answers JSON-RPC 2.0 POST (eth_blockNumber, eth_chainId) at the mainnet and testnet RPC URLs above, with no key.
+
+```
+curl -s https://api.hanzo.ai/v1/models
+curl -s https://api.hanzo.ai/v1/pricing/gpu
+curl -s https://api.hanzo.ai/v1/marketplace/shop
+```
+
+Bring your own machine: sign in, then link it to your own organisation's fleet. It is not a public provider marketplace and it earns nothing today.
+
+```
+hanzo login
+hanzo link
+hanzo link status
+```

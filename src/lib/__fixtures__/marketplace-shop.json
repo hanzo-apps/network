@@ -1,0 +1,118 @@
+{
+  "listings": [
+    {
+      "id": "lst_13d4779e64963660",
+      "publisherOrg": "hanzo",
+      "kind": "mcp",
+      "tool": "ma254f686c7ec",
+      "title": "Hanzo Cloud MCP",
+      "description": "Connect Claude, Cursor or any MCP client to Hanzo Cloud with one URL. Your AI gets every Hanzo Cloud service as a tool: agents, code, git, deploy, search and more.",
+      "category": "Developer tools",
+      "price": "0",
+      "currency": "USD",
+      "public": true,
+      "docs": "/docs/mcp",
+      "createdAt": 1790737083,
+      "updatedAt": 1790737083,
+      "seller": {
+        "org": "hanzo",
+        "documented": false,
+        "reputation": {
+          "rating": null,
+          "reviews": 0,
+          "installs": 0,
+          "jobs": {
+            "completed": 0,
+            "disputed": 0
+          }
+        }
+      },
+      "reputation": {
+        "rating": null,
+        "reviews": 0,
+        "installs": 0,
+        "jobs": {
+          "completed": 0,
+          "disputed": 0
+        }
+      },
+      "links": {
+        "docs": "/docs/mcp",
+        "cli": "hanzo marketplace jobs create --listing lst_13d4779e64963660 --brief <brief> --amount <usd>",
+        "mcp": {
+          "tool": "marketplace",
+          "op": "post_marketplace_jobs"
+        }
+      }
+    },
+    {
+      "id": "lst_34d517eaf02abdab",
+      "publisherOrg": "hanzo",
+      "kind": "agent",
+      "tool": "nora",
+      "title": "Nora",
+      "description": "Nora answers your customers. She solves their questions, writes help articles and sends bugs to the teammate who can fix them.",
+      "category": "Support",
+      "price": "0",
+      "currency": "USD",
+      "public": true,
+      "docs": "/docs/agents",
+      "createdAt": 1790737083,
+      "updatedAt": 1790737083,
+      "seller": {
+        "org": "hanzo",
+        "documented": false,
+        "reputation": {
+          "rating": null,
+          "reviews": 0,
+          "installs": 0,
+          "jobs": {
+            "completed": 0,
+            "disputed": 0
+          }
+        }
+      },
+      "reputation": {
+        "rating": null,
+        "reviews": 0,
+        "installs": 0,
+        "jobs": {
+          "completed": 0,
+          "disputed": 0
+        }
+      },
+      "links": {
+        "docs": "/docs/agents",
+        "cli": "hanzo marketplace jobs create --listing lst_34d517eaf02abdab --brief <brief> --amount <usd>",
+        "mcp": {
+          "tool": "marketplace",
+          "op": "post_marketplace_jobs"
+        }
+      }
+    }
+  ],
+  "total": 9,
+  "facets": {
+    "kind": {
+      "agent": 8,
+      "mcp": 1
+    },
+    "category": {
+      "Design": 1,
+      "Developer tools": 1,
+      "Engineering": 1,
+      "Legal": 1,
+      "Operations": 1,
+      "Quality": 1,
+      "Research": 1,
+      "Strategy": 1,
+      "Support": 1
+    },
+    "price": {
+      "free": 9
+    },
+    "rating": {
+      "unrated": 9
+    }
+  }
+}

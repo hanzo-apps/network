@@ -1,0 +1,7 @@
+{
+  "code": "unauthorized",
+  "detail": "authentication required: send Authorization: Bearer <API key>",
+  "status": 401,
+  "title": "Unauthorized",
+  "type": "about:blank"
+}

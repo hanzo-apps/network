@@ -143,3 +143,9 @@ export const HIP_0001 = 'https://hips.hanzo.ai/docs/hip-0001-ai-coin-hanzos-nati
 export const HIP_0024 = 'https://hips.hanzo.ai/docs/hip-0024-hanzo-sovereign-l1-chain-architecture'
 /** The papers' LaTeX and PDFs, linked from the papers index as "GitHub". */
 export const PAPERS_REPO = 'https://github.com/hanzoai/papers'
+
+// /build, the developer portal. Each was fetched on 29 Nov 2026 (200, anonymous).
+/** The published GPU price list. A price list, not stock. */
+export const API_PRICING_GPU = `${API}/v1/pricing/gpu`
+/** Public marketplace listings: agents and MCP tools, not machines. */
+export const API_MARKETPLACE_SHOP = `${API}/v1/marketplace/shop`

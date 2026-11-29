@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "links": "playwright test --grep @network"
+    "links": "playwright test --grep @network",
+    "endpoints": "playwright test e2e/endpoints.spec.ts --grep @network"
   },
   "dependencies": {
     "@hanzo/event": "0.3.66",

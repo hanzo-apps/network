@@ -94,7 +94,16 @@ Every status on the site is `Live`, `In progress` or `Designed`; no other word (
 
 ## `/build` proof
 
-On 26 Nov 2026 `npx -y hanzo mcp` (npm `hanzo` 9.0.3) answered MCP `initialize` as server "hanzo-mcp" version 1.1.40 and `tools/list` with 19 tools. The locally installed hanzo 8.5 CLI has no stdio `mcp` command, so the page prints the `npx` form.
+`/build` is the developer portal: an index, then Quickstart, Connect an agent, Endpoints, Network details, Run a validator, Your own machine, Docs and code, What builders can earn (`src/pages/Build.tsx`). Only commands and endpoints that exist and are tested in CI.
+
+Verified on 29 Nov 2026:
+
+- `npx -y hanzo@9.0.3 mcp --help` runs ("Hanzo MCP Server"); the page prints no tool count (the help line and other sources disagree). On 26 Nov 2026 `npx -y hanzo mcp` answered MCP `initialize` as "hanzo-mcp" 1.1.40 and `tools/list` with 19 tools; the installed hanzo 8.5 CLI has no stdio `mcp` command, so the page prints the `npx` form.
+- `npx -y hanzo@9.0.3 chain --help` lists `up`, `status`, `down`; `chain up --help` takes `<NETWORK>`. `link --help` lists host, dial, status, rm, grant, revoke, folders; `login --help` exists. `hanzo link` joins the signed-in organisation's own fleet; it is not a provider marketplace and earns nothing today.
+- Anonymous GET, 200, JSON: `/v1/models`, `/v1/pricing/gpu` (the published price list, not stock), `/v1/marketplace/shop` (agents and MCP tools, not machines). `POST /v1/chat/completions` without a key: 401 with `WWW-Authenticate: Bearer` and `keysUrl` https://platform.hanzo.ai/api-keys, which is why `API_KEYS` stays `/api-keys` (the console is a single-page app that serves the same HTML for every path, so a 200 proves nothing; its own "Get API key" action points at `/api-keys`). Chain RPC, mainnet and testnet: `eth_blockNumber` and `eth_chainId` answer 200 hex; chain ids 0x9063 and 0x9062 match `networks.ts`.
+- Referral (15%, 12 months) and open-source payout (25% pool) sentences re-read on their docs pages; HIP-1000 gives no percentage and the site gives none.
+
+How each is held in CI: `src/components/build/commands.test.ts` pins every command to its text and to `public/llms.txt`; `src/components/build/endpoints.test.ts` holds each endpoint's documented shape (`ENDPOINTS` in `endpoints.ts`) to an answer recorded from curl in `src/lib/__fixtures__/`; `e2e/build.spec.ts` covers the page. `pnpm endpoints` (`e2e/endpoints.spec.ts`, all `@network`, so excluded from CI) calls each live endpoint and checks status and shape; that is how existence is proven without CI depending on the internet. When a documented shape changes, re-record the fixture and change `endpoints.ts` together.
 
 ## `/early`
 
