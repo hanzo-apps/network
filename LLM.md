@@ -19,6 +19,8 @@ src/
   pages/Build.tsx            `/build`     connect an agent, network details (with the native currency), run a validator, a first call, what builders can earn
   pages/Economics.tsx        `/economics` the 2T cap, halving eras (a bar list under 640px), fee burn, a Designed market section, rules, an illustrative calculator
   pages/Ecosystem.tsx        `/ecosystem` what exists around the network: three groups of cards from lib/ecosystem.ts
+  pages/Governance.tsx       `/governance` how changes are proposed and decided: the HIP lifecycle (HIP-0000), then four parts as cards (lib/governance.ts)
+  pages/Research.tsx         `/research`   the papers and the HIPs the design rests on (lib/research.ts); the tag is how real what each describes is
   pages/Pricing.tsx          `/pricing`   live model catalog from api.hanzo.ai/v1/models
   pages/Early.tsx            `/early`     the invite gate (components/early/Gate.tsx), the queue (Queue.tsx), where invites come from (see below)
   components/early/          the gate (Gate), the queue (Queue), the shared slots and segments
@@ -33,6 +35,9 @@ src/
   components/Away.tsx        /login and /signup: replaces the location with LOGIN (from links.ts) carrying the visitor's id
   components/Chat.tsx        the chat dialog
   lib/links.ts               every outbound URL, once (LOGIN, the chat lane and the models URL stay whole strings: scripts/check.mjs looks for them in the build)
+  lib/entry.ts               Item (the card shape of /governance and /research) and llmsLine(): the one line public/llms.txt carries for an item
+  lib/governance.ts          HIP stages, types, roles, decision rule and the four parts, once; held to public/llms.txt by a test
+  lib/research.ts            the papers and HIPs, once; held to public/llms.txt by a test
   lib/solutions.ts           the five home solutions, once (also held to public/llms.txt by a test)
   lib/pillars.ts             the six pillars, once (held to public/llms.txt by a test; the words are the CTO's spec: sovereign per-model chains, never "subnet")
   lib/ecosystem.ts           the /ecosystem entries, once, tagged by what each page showed; the home strip picks four; held to public/llms.txt by a test
@@ -126,6 +131,12 @@ Checked on 26 Nov 2026 against Hanzo's repos and the public `hanzoai/papers` rep
 | Phase 0: a Go verifier for the matrix checks, 22 tests | `luxfi/crypto`, `poi/`, on the Hanzo forge (https://git.hanzo.ai/luxfi/crypto/src/branch/main/poi): 22 `func Test` counted from a shallow clone on 26 Nov 2026. No claim of a Rust or Solidity implementation |
 | /ecosystem entries and tags | Each link loaded and read on 26 Nov 2026. hanzo.vote was opened in a browser: it shows a dashboard that says no address is on record for the Governor (so In progress). work.hanzo.network's board is up; the site's own earlier check found no Hanzo bounties (so Designed). Lux Network and Zoo Labs are tagged Live as sites only; nothing the Lux site says about its chains is repeated as fact. `github.com/luxdao/contracts` is a public repo whose README describes the Lux Governor Protocol, a Safe Zodiac module |
 | Author royalty: prove control of a repository; a ledger; payouts settled by hand | HIP-1000, https://hips.hanzo.ai/docs/hip-1000-author-royalty. The public page gives no percentage, so the site gives none |
+| Governance: the HIP lifecycle (Idea, Draft, Review, Last Call of 14 days, Final, Superseded), types, roles, "rough consensus" | HIP-0000, a Living Meta proposal, https://hips.hanzo.ai/docs/hip-0000-hanzo-ai-architecture-framework (the same text as hanzoskills.com/skills/hip-0000/SKILL.md). Only its process section is used; its architecture text (an L2 on Lux, Proof of Compute) disagrees with the rest of this site and is not repeated |
+| Hanzo Vote is In progress; the Work board is Designed | Loaded in a browser on 29 Nov 2026: hanzo.vote says "No address on record for the Governor"; work.hanzo.network shows "0 open tasks" in each of its six areas |
+| DAO treasury is Designed, with no figure | `docs/proof-of-ai.md` and the AI Chain paper abstract set part of the supply aside for the DAO; the amount conflicts with HIP-0001 (1B), so none is printed |
+| /research papers and their dates | The PDFs read on 29 Nov 2026: AI Chain "Working draft: 18 August 2026"; Proof of AI "June 2026". Each sentence is from the abstract. The Oct 2024 Network Whitepaper links to a GitHub raw file the build environment could not load, so it is left off |
+| HIP statuses on /research | Each HIP page, 29 Nov 2026: 0000 Living (Meta); 0001, 0024 and 1000 Final; 0901 and 1334 Draft (Standards Track). HIP-0001's page title is "AI Token - Hanzo's Native Currency" (its address says ai-coin) |
+| `github.com/hanzoai/papers` is the papers' source | Linked as "GitHub" from the papers index; github.com answered 403 to the build environment's proxy, so it was not loaded there |
 
 Left off the site on purpose:
 

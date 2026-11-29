@@ -89,3 +89,13 @@ export const INSTAGRAM = 'https://www.instagram.com/hanzoinc'
 export const TOKEN_SITE = 'https://ico.hanzo.network'
 export const TOKEN_PURCHASE = 'https://ico.hanzo.network/purchase'
 export const TOKEN_AUCTION_URL = 'https://ico.hanzo.network/v1/auction'
+
+// /governance and /research. Each address was loaded and read on 29 Nov 2026.
+/** HIP-0000, a Living Meta proposal: the HIP process (lifecycle, types, decision making, roles). */
+export const HIP_0000 = 'https://hips.hanzo.ai/docs/hip-0000-hanzo-ai-architecture-framework'
+/** HIP-0001, Final: its page title is "AI Token - Hanzo's Native Currency". */
+export const HIP_0001 = 'https://hips.hanzo.ai/docs/hip-0001-ai-coin-hanzos-native-currency'
+/** HIP-0024, Final: Hanzo as a sovereign L1 with its own validator set. */
+export const HIP_0024 = 'https://hips.hanzo.ai/docs/hip-0024-hanzo-sovereign-l1-chain-architecture'
+/** The papers' LaTeX and PDFs, linked from the papers index as "GitHub". */
+export const PAPERS_REPO = 'https://github.com/hanzoai/papers'
