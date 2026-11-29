@@ -15,7 +15,9 @@ test.beforeEach(async ({ page }) => {
 
 test('security: heading, tags, sources and the reporting address', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('still a design')
-  for (const tag of ['Live', 'In progress', 'Designed']) await expect(page.getByText(tag, { exact: true }).first()).toBeVisible()
+  for (const tag of ['In progress', 'Designed']) await expect(page.getByText(tag, { exact: true }).first()).toBeVisible()
+  // nothing here is observed on the wire, so nothing is Live
+  await expect(page.getByText('Live', { exact: true })).toHaveCount(0)
   await expect(page.getByText('post-quantum handshake').first()).toBeVisible()
   await expect(page.getByRole('link', { name: 'security@hanzo.ai' })).toHaveAttribute('href', 'mailto:security@hanzo.ai')
   expect(await page.locator('a[href*="hips.hanzo.ai/docs/hip-"]').count()).toBe(6)

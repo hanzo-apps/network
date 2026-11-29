@@ -16,7 +16,7 @@ export default function Runs() {
     <Section id="runs">
       <Reveal>
         <Eyebrow>What runs</Eyebrow>
-        <H2>One daemon per machine, one sovereign chain.</H2>
+        <H2>One daemon per machine, one chain.</H2>
       </Reveal>
       <div className="mt-12 grid gap-4 md:grid-cols-2">
         <Reveal className="h-full">
@@ -38,9 +38,13 @@ export default function Runs() {
         <Reveal index={1} className="h-full">
           <Card className="flex h-full flex-col items-start p-6 md:p-8">
             <Tag is="Live" />
-            <h3 className="mt-4 text-3xl font-semibold tracking-[-0.01em]">A sovereign L1</h3>
+            <h3 className="mt-4 text-3xl font-semibold tracking-[-0.01em]">The Hanzo chain</h3>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-              Hanzo operates as a sovereign L1 chain on the Lux Network: it keeps its own independent validator set rather than relying on primary network validation. Its chain ID is <span className={code}>{main.chainId}</span> and its coin is {main.currency}.
+              Chain <span className={code}>{main.chainId}</span> answers on its public RPC, and its client reports itself as hanzod. Its coin is {main.currency}.
+            </p>
+            <p className="mt-4 flex flex-wrap items-center gap-3 text-base leading-relaxed text-muted-foreground">
+              <Tag is="Designed" />
+              <span>HIP-0024 specifies a sovereign L1 with its own validator set.</span>
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
               Opting in is one command, and <code className={code}>hanzo chain status</code> shows where it stands. The steps are on <Link to="/build" className={inlineLink}>Build</Link>.

@@ -13,9 +13,6 @@ export const DOCS_OSS_PAYOUTS = 'https://docs.hanzo.ai/docs/proof-of-ai/oss-payo
 export const DOCS_REFERRALS = 'https://docs.hanzo.ai/docs/referrals'
 export const DOCS_OPENAPI = 'https://docs.hanzo.ai/docs/openapi/'
 export const DOCS_QUICKSTART = 'https://docs.hanzo.ai/docs/quickstart/'
-export const DOCS_GUIDES = 'https://docs.hanzo.ai/docs/guides'
-export const DOCS_CHOOSE_ARCH = 'https://docs.hanzo.ai/docs/choose-architecture'
-export const DOCS_COOKBOOK = 'https://docs.hanzo.ai/docs/guides/cookbook/'
 /** The node operator guide: what runs today and what is roadmap. */
 export const NODE_GUIDE = 'https://docs.hanzo.ai/docs/proof-of-ai/node-operator'
 export const NODE_REPO = 'https://github.com/hanzoai/node'
@@ -25,9 +22,9 @@ export const CLI_RELEASES = 'https://github.com/hanzoai/cli/releases'
 export const WHITEPAPER = 'https://papers.hanzo.ai/hanzo-ai-chain/'
 /** The page above shows only the abstract; section references point here. */
 export const WHITEPAPER_PDF = 'https://papers.hanzo.ai/pdfs/hanzo-ai-chain.pdf'
+/** The Go verifier for the matrix checks (luxfi/crypto, poi): 22 `func Test` read on 26 Nov 2026. git.hanzo.ai answers 308 to this address (29 Nov 2026). */
+export const GO_VERIFIER = 'https://forge.hanzo.ai/luxfi/crypto/src/branch/main/poi'
 /** The Proof of AI paper: the design and its soundness bounds. */
-/** The Go verifier for the matrix checks (luxfi/crypto, poi): 22 `func Test` read on 26 Nov 2026. */
-export const GO_VERIFIER = 'https://git.hanzo.ai/luxfi/crypto/src/branch/main/poi'
 export const POAI_PDF = 'https://papers.hanzo.ai/pdfs/hanzo-proof-of-ai.pdf'
 /** Related work in the Hanzo consensus paper: how the design contrasts with validator-voted networks. */
 export const RELATED_WORK = 'https://github.com/hanzoai/papers/blob/main/hanzo-consensus-ai/sections/09-related-work.tex'
@@ -42,7 +39,6 @@ export const PROOFS = 'https://proofs.hanzo.network'
 
 export const EXPLORER = 'https://explore.hanzo.network'
 export const STATUS = 'https://status.hanzo.network'
-export const STATUS_AI = 'https://status.hanzo.ai'
 export const WORK = 'https://work.hanzo.network'
 export const WORKS = 'https://hanzo.works'
 export const VOTE = 'https://hanzo.vote'
@@ -50,11 +46,6 @@ export const HIPS = 'https://hips.hanzo.ai'
 export const PAPERS = 'https://papers.hanzo.ai'
 
 export const HANZO = 'https://hanzo.ai'
-export const HANZO_APP = 'https://hanzo.app'
-export const HANZO_APP_LEARN = 'https://hanzo.app/learn'
-export const HANZO_TEAM = 'https://hanzo.team'
-export const HANZO_AGENCY = 'https://hanzo.agency'
-export const HANZO_UNIVERSITY = 'https://hanzo.university'
 export const LOGIN = 'https://hanzo.ai/login'
 export const PRIVACY = `${HANZO}/privacy`
 export const TERMS = `${HANZO}/terms`
@@ -64,7 +55,6 @@ export const HANZO_CHAT = 'https://hanzo.chat'
 /** This site, where an absolute address is needed: the chat's system message, each page's canonical and share tags, the sitemap. */
 export const SITE = 'https://hanzo.network'
 export const OG_IMAGE = `${SITE}/og-image.png`
-export const SITEMAP = `${SITE}/sitemap.xml`
 /** The XML namespace a sitemap declares (sitemaps.org protocol). */
 export const SITEMAP_NS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 
@@ -103,6 +93,8 @@ export const POAI_SPEC = 'https://github.com/hanzo-apps/network/blob/main/docs/p
 // /security and /roadmap (read 29 Nov 2026)
 /** The node README: the post-quantum handshake (line 8) and ML-DSA-65 identities (line 47) are quoted from it. */
 export const NODE_README = 'https://raw.githubusercontent.com/hanzoai/node/main/README.md'
+/** The vendored validator's README: the handshake "carries a claim of identity, not a proof" (lines 31 to 33; read 29 Nov 2026). */
+export const NODE_VALIDATOR_README = 'https://raw.githubusercontent.com/hanzoai/node/main/vendor/lux-node/README.md'
 /** RFC 9116 file served by this site; names the reporting address and the policy page. */
 export const SECURITY_TXT = 'https://hanzo.network/.well-known/security.txt'
 export const SECURITY_POLICY = 'https://hanzo.ai/security'
@@ -131,9 +123,5 @@ export const MARKETPLACE_SHOP = `${API}/v1/marketplace/shop`
 // /governance and /research. Each address was loaded and read on 29 Nov 2026.
 /** HIP-0000, a Living Meta proposal: the HIP process (lifecycle, types, decision making, roles). */
 export const HIP_0000 = 'https://hips.hanzo.ai/docs/hip-0000-hanzo-ai-architecture-framework'
-/** HIP-0001, Final: its page title is "AI Token - Hanzo's Native Currency". */
-export const HIP_0001 = 'https://hips.hanzo.ai/docs/hip-0001-ai-coin-hanzos-native-currency'
 /** The papers' LaTeX and PDFs, linked from the papers index as "GitHub". */
 export const PAPERS_REPO = 'https://github.com/hanzoai/papers'
-
-// /build, the developer portal. Each was fetched on 29 Nov 2026 (200, anonymous).

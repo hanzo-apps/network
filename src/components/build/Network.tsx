@@ -93,7 +93,7 @@ export default function Network() {
               />
               <Row label="Chain ID" cells={NETWORKS.map((n) => <span key={n.name} className="tabular-nums">{n.chainId}</span>)} />
               <Row label="Currency" cells={NETWORKS.map((n) => (n.currency ? <span key={n.name}>{n.currency}</span> : <None key={n.name} />))} />
-                <Row label="Latest block" cells={[<Block key="m" rpc={main.rpc} />, <Block key="t" rpc={test.rpc} />, <span key="d">local</span>]} />
+              <Row label="Latest block" cells={[<Block key="m" rpc={main.rpc} />, <Block key="t" rpc={test.rpc} />, <span key="d">local</span>]} />
               <Row
                 label="Explorer"
                 cells={[
