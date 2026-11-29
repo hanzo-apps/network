@@ -89,3 +89,17 @@ export const INSTAGRAM = 'https://www.instagram.com/hanzoinc'
 export const TOKEN_SITE = 'https://ico.hanzo.network'
 export const TOKEN_PURCHASE = 'https://ico.hanzo.network/purchase'
 export const TOKEN_AUCTION_URL = 'https://ico.hanzo.network/v1/auction'
+
+// /security and /roadmap (read 29 Nov 2026)
+/** The node README: the post-quantum handshake (line 8) and ML-DSA-65 identities (line 47) are quoted from it. */
+export const NODE_README = 'https://raw.githubusercontent.com/hanzoai/node/main/README.md'
+/** RFC 9116 file served by this site; names the reporting address and the policy page. */
+export const SECURITY_TXT = 'https://hanzo.network/.well-known/security.txt'
+export const SECURITY_POLICY = 'https://hanzo.ai/security'
+export const SECURITY_EMAIL = 'mailto:security@hanzo.ai'
+export const HIP_0005 = 'https://hips.hanzo.ai/docs/hip-0005-post-quantum-security-for-ai-infrastructure'
+export const HIP_0084 = 'https://hips.hanzo.ai/docs/hip-0084-pulsar-m-dkg'
+export const HIP_0085 = 'https://hips.hanzo.ai/docs/hip-0085-wallet-pq-account-type'
+export const HIP_0086 = 'https://hips.hanzo.ai/docs/hip-0086-tx-auth-envelope'
+export const HIP_0088 = 'https://hips.hanzo.ai/docs/hip-0088-session-kem'
+export const HIP_0098 = 'https://hips.hanzo.ai/docs/hip-0098-governance-upgrade-keys'

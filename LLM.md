@@ -26,6 +26,8 @@ src/
   components/build/          /build sections; components/economics/ the chart and calculator
   components/pricing/        /pricing sections: Models (the table)
   components/ui/             button (buttonClass, inlineLink, textLink, navLink), card, tag, code (copyable block), section (container, Section, Eyebrow, H1, H2, Label, Disc), reveal, glow, live (the polite status region), start (the three-step first call)
+  pages/Security.tsx         `/security`  node transport (README quotes, Live), PoAI soundness bounds (Designed), security HIPs (lib/security.ts), disclosure from security.txt; components/security/
+  pages/Roadmap.tsx          `/roadmap`   gates not dates: running today, the PoAI phases and monetary activation (lib/roadmap.ts, tested), the six parts (PILLARS); components/roadmap/
   components/Compare.tsx     the proof-versus-votes table, shared by home and /economics
   components/Shell.tsx       the frame every route shares (Nav, Footer, Scroll); sets the browser title (one map)
   components/Measure.tsx     @hanzo/event: the first-party stream and the tag manager, one pageview per route
@@ -126,6 +128,10 @@ Checked on 26 Nov 2026 against Hanzo's repos and the public `hanzoai/papers` rep
 | Phase 0: a Go verifier for the matrix checks, 22 tests | `luxfi/crypto`, `poi/`, on the Hanzo forge (https://git.hanzo.ai/luxfi/crypto/src/branch/main/poi): 22 `func Test` counted from a shallow clone on 26 Nov 2026. No claim of a Rust or Solidity implementation |
 | /ecosystem entries and tags | Each link loaded and read on 26 Nov 2026. hanzo.vote was opened in a browser: it shows a dashboard that says no address is on record for the Governor (so In progress). work.hanzo.network's board is up; the site's own earlier check found no Hanzo bounties (so Designed). Lux Network and Zoo Labs are tagged Live as sites only; nothing the Lux site says about its chains is repeated as fact. `github.com/luxdao/contracts` is a public repo whose README describes the Lux Governor Protocol, a Safe Zodiac module |
 | Author royalty: prove control of a repository; a ledger; payouts settled by hand | HIP-1000, https://hips.hanzo.ai/docs/hip-1000-author-royalty. The public page gives no percentage, so the site gives none |
+| Node transport: post-quantum handshake, ML-DSA-65 identities (/security, Live) | `hanzoai/node` README lines 7 to 9 and 47 to 48, quoted unchanged (raw README, 29 Nov 2026); present tense, build and run steps given. Licence: Hanzo Ecosystem License (source-available) |
+| Security HIPs on /security (0005, 0084, 0085, 0086, 0088, 0098) | Front matter on hanzoskills.com/skills/hip-XXXX/SKILL.md, 29 Nov 2026: all `status: Final`; implementation fields as printed (0005 Rust and Go partial, 0084 Go partial, 0085 and 0086 Go shipped, 0088 Go shipped and Rust none, 0098 none). Our tag: In progress when an implementation is reported, Designed when none. Pages at hips.hanzo.ai/docs/ load (200) |
+| Reporting address security@hanzo.ai | `/.well-known/security.txt` on hanzo.network and hanzo.ai (RFC 9116, 29 Nov 2026); policy hanzo.ai/security. `hanzoai/node` has no SECURITY.md (404) |
+| /roadmap phase gates | Whitepaper sections 9.8 and 10.1 to 10.6 (papers.hanzo.ai/pdfs/hanzo-ai-chain.pdf), matching the P3Q maturity boundary in `docs/proof-of-ai.md` |
 
 Left off the site on purpose:
 

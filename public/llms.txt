@@ -161,3 +161,9 @@ What exists around the network. Each entry was loaded and read on 26 Nov 2026; t
 - [Status](https://status.hanzo.network): Hanzo's platform status.
 - [Pricing](https://hanzo.network/pricing): Per-token model prices, live from the API.
 - [Formal proofs](https://proofs.hanzo.network): Machine-checked proofs for Hanzo's agent and ML systems; none of them is about Proof of AI.
+
+## Security and roadmap (/security, /roadmap)
+
+- [Security](https://hanzo.network/security): The validator joins the mesh over a post-quantum handshake with ML-DSA-65 identities (Live, from the hanzoai/node README; the code is source-available, not open source). Proof of AI soundness bounds, 1/p per vector with p = 2^61 - 1 and at most 2^-122 for two vectors, are Designed. Security HIPs are listed with their own status.
+- Report a security problem: security@hanzo.ai (https://hanzo.network/.well-known/security.txt).
+- [Roadmap](https://hanzo.network/roadmap): Gates, not dates. Each item states what it is, its status (Live, In progress or Designed), the gate it must pass and the source.
