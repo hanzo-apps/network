@@ -1,31 +1,35 @@
-import type { ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { Link } from 'react-router'
-import Tag from '@/components/ui/tag'
 import { useChain } from '@/lib/chain'
-import { useCounts } from '@/lib/catalog'
+import { useCatalog } from '@/lib/catalog'
 import { Label } from '@/components/ui/section'
-import { count } from '@/lib/format'
+import { asOf, count } from '@/lib/format'
 import { STATUS } from '@/lib/links'
 import { NETWORKS } from '@/lib/networks'
-import { CAP, eraCap, short, shortAI } from '@/lib/supply'
 
 const link = 'inline-flex min-h-11 flex-wrap items-center gap-x-2 rounded-sm underline-offset-4 hover:underline'
 
-/** One label and one value. The value box is always 44px tall, so an empty one (still loading) is the same size as a full one. */
-const Cell = ({ label, children }: { label: string; children?: ReactNode }) => (
+/**
+ * One label, one value, one read time. The value box is always 44px tall and the time line always holds two lines on a phone
+ * (one from 640px), so an empty cell (still loading) is the same size as a full one and nothing jumps when answers arrive.
+ */
+const Cell = ({ label, at, children }: { label: string; at?: Date; children?: ReactNode }) => (
   <div className="min-w-0 border-border px-4 py-3 text-left [&:nth-child(n+3)]:border-t max-lg:[&:nth-child(even)]:border-l lg:[&:nth-child(n+3)]:border-t-0 lg:[&:not(:first-child)]:border-l">
     <Label as="dt">{label}</Label>
-    <dd className="flex min-h-11 items-center gap-2 break-words text-sm tabular-nums">{children}</dd>
+    <dd className="m-0">
+      <span className="flex min-h-11 items-center gap-2 break-words text-sm tabular-nums">{children}</span>
+      <span className="block min-h-8 break-words font-mono text-xs text-muted-foreground sm:min-h-4">{at && `as of ${asOf(at)}`}</span>
+    </dd>
   </div>
 )
 
-function ChainCell() {
-  const chain = useChain()
+function ChainCell({ network }: { network: 0 | 1 }) {
+  const { name, chainId, rpc } = NETWORKS[network]
+  const chain = useChain(rpc)
   const still = useReducedMotion()
   const dot = 'block h-2 w-2 shrink-0 rounded-full bg-foreground'
   return (
-    <Cell label={`Chain ${NETWORKS[0].chainId}`}>
+    <Cell label={`${name} ${chainId}`} at={chain.status === 'live' ? chain.at : undefined}>
       {chain.status === 'down' && 'unavailable'}
       {chain.status === 'live' && (
         <>
@@ -48,30 +52,27 @@ function ChainCell() {
   )
 }
 
+/** The read time is when the shared catalog request answered (the request is shared with /pricing and /inference). */
 function ModelsCell() {
-  const counts = useCounts()
+  const catalog = useCatalog()
+  const live = catalog.status === 'live' ? catalog : null
   return (
-    <Cell label="Models">
-      {counts.status === 'down' && 'unavailable'}
-      {counts.status === 'live' && `${count(counts.models)} · ${count(counts.zen)} Zen`}
+    <Cell label="Models served" at={live?.at}>
+      {catalog.status === 'down' && 'unavailable'}
+      {live && `${count(live.counts.models)} · ${count(live.counts.zen)} Zen`}
     </Cell>
   )
 }
 
-/** Four facts under the hero. Chain and Models are read live; Supply cap is a design, tagged so; Status links out because that page cannot be read from a browser. */
+/** Four facts under the hero: two block heights and the model count, read live with their read times, and a link to platform status (a page that cannot be read from a browser). */
 export default function Telemetry() {
   return (
     <div role="group" aria-label="Network telemetry" className="mx-auto w-full max-w-[1040px] overflow-hidden rounded-2xl border border-border">
-      <dl className="m-0 grid grid-cols-2 lg:grid-cols-[1fr_1fr_1.6fr_1.2fr]">
-        <ChainCell />
+      <dl className="m-0 grid grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr]">
+        <ChainCell network={0} />
+        <ChainCell network={1} />
         <ModelsCell />
-        <Cell label="Supply cap">
-          <Link to="/economics" className={link}>
-            {shortAI(CAP)} · {short(eraCap(0))} era 1
-            <Tag is="Designed" />
-          </Link>
-        </Cell>
-        <Cell label="Platform status">
+        <Cell label="Status">
           <a href={STATUS} className={link}>
             status.hanzo.network
           </a>

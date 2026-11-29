@@ -260,12 +260,30 @@ describe('loadModels', () => {
     expect(f).toHaveBeenCalledTimes(1)
     expect(a).toBe(b)
   })
+  it('stamps `at` when the answer arrived, not when a later caller asks', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-11-29T10:00:00Z'))
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ data: [raw()] }))))
+    const loadModels = await fresh()
+    const first = await loadModels()
+    vi.setSystemTime(new Date('2026-11-29T10:30:00Z'))
+    const later = await loadModels()
+    expect(first.at.toISOString()).toBe('2026-11-29T10:00:00.000Z')
+    expect(later.at).toBe(first.at)
+    expect(later.models.map((m) => m.id)).toEqual(['anthropic/claude-opus-5.5'])
+    vi.useRealTimers()
+  })
+  it('an empty catalog is an error, never a live zero', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ data: [] }))))
+    const loadModels = await fresh()
+    await expect(loadModels()).rejects.toThrow()
+  })
   it('forgets a failure so the next call tries again', async () => {
     const f = vi.fn().mockResolvedValueOnce(new Response('down', { status: 500 })).mockResolvedValue(new Response(JSON.stringify({ data: [raw()] })))
     vi.stubGlobal('fetch', f)
     const loadModels = await fresh()
     await expect(loadModels()).rejects.toThrow()
-    expect((await loadModels()).map((m) => m.id)).toEqual(['anthropic/claude-opus-5.5'])
+    expect((await loadModels()).models.map((m) => m.id)).toEqual(['anthropic/claude-opus-5.5'])
     expect(f).toHaveBeenCalledTimes(2)
   })
 })
@@ -289,5 +307,26 @@ describe('a models request that never answers', () => {
     expect(outcome).toBe('pending')
     await vi.advanceTimersByTimeAsync(1)
     expect(outcome).toBe('down')
+  })
+})
+
+describe('byLab', () => {
+  const m = (id: string, lab: string, o: Partial<Model> = {}): Model => ({ id, name: id, lab, input: 1, output: 2, context: 1000, free: false, variable: false, ...o })
+  it('counts distinct per-token models by lab, Hanzo first then most models, A-Z on ties', async () => {
+    const { byLab } = await import('./catalog')
+    const list = [m('a/1', 'Anthropic'), m('a/2', 'Anthropic'), m('o/1', 'OpenAI'), m('g/1', 'Google'), m('h/1', 'Hanzo')]
+    expect(byLab(list)).toEqual([
+      { lab: 'Hanzo', count: 1 },
+      { lab: 'Anthropic', count: 2 },
+      { lab: 'Google', count: 1 },
+      { lab: 'OpenAI', count: 1 },
+    ])
+  })
+  it('merges aliases and skips per-second models, so the counts add up to countModels', async () => {
+    const { byLab, countModels } = await import('./catalog')
+    const list = [m('x/1', 'Hanzo'), m('~x/1', 'Hanzo', { name: 'x/1' }), m('v/1', 'Hanzo', { variable: true }), m('n/1', '')]
+    const got = byLab(list)
+    expect(got.reduce((s, r) => s + r.count, 0)).toBe(countModels(list).models - 1) // the unnamed lab is left out of the list, not hidden in a total
+    expect(got).toEqual([{ lab: 'Hanzo', count: 1 }])
   })
 })

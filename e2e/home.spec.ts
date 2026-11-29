@@ -1,10 +1,16 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
-import { MODELS_URL, RPC_URL, axeViolations, serveChain, serveModels } from './helpers'
+import { MODELS_URL, RPC_TESTNET_URL, RPC_URL, axeViolations, serveChain, serveModels } from './helpers'
 
 // No test here may depend on the live chain or the live catalog: every one starts with a mocked answer.
+// Mainnet answers 0x101039 (1,052,729); testnet 0xff6c3 (1,046,211), so a swapped cell shows.
+const TESTNET_BODY = { jsonrpc: '2.0', id: 1, result: '0xff6c3' }
+const MAINNET_BODY = { jsonrpc: '2.0', id: 1, result: '0x101039' }
+const serveTestnet = (page: Page) => page.route(RPC_TESTNET_URL, (route) => route.fulfill({ json: TESTNET_BODY }))
+
 test.beforeEach(async ({ page }) => {
   await serveChain(page)
+  await serveTestnet(page)
   await serveModels(page)
 })
 
@@ -27,8 +33,10 @@ function counts(data: Raw[]) {
 const fixture = (JSON.parse(readFileSync('e2e/fixtures/models.json', 'utf8')) as { data: Raw[] }).data
 
 const telemetry = (page: Page) => page.getByRole('group', { name: 'Network telemetry' })
-/** The value beside a label, by the label's text. */
+/** The cell (label and value) of a label, by the label's text. */
 const cell = (page: Page, label: string) => telemetry(page).locator('dt', { hasText: label }).locator('xpath=..')
+const AS_OF = /as of \d{4}-\d\d-\d\d \d\d:\d\d:\d\d UTC/
+const LABELS = ['Mainnet 36963', 'Testnet 36962', 'Models served', 'Status']
 
 /** Scroll the whole page in steps so every reveal fires, then let the animations end. */
 async function scrollThrough(page: Page) {
@@ -38,6 +46,19 @@ async function scrollThrough(page: Page) {
     await page.waitForTimeout(60)
   }
   await page.waitForTimeout(1200)
+}
+
+/** Hold every telemetry answer until `answer()` is called. */
+async function holdAnswers(page: Page) {
+  await page.unroute(RPC_URL)
+  await page.unroute(RPC_TESTNET_URL)
+  await page.unroute(MODELS_URL)
+  let answer!: () => void
+  const held = new Promise<void>((r) => (answer = r))
+  await page.route(RPC_URL, async (route) => { await held; await route.fulfill({ json: MAINNET_BODY }) })
+  await page.route(RPC_TESTNET_URL, async (route) => { await held; await route.fulfill({ json: TESTNET_BODY }) })
+  await page.route(MODELS_URL, async (route) => { await held; await route.fulfill({ path: 'e2e/fixtures/models.json', contentType: 'application/json' }) })
+  return answer
 }
 
 for (const scheme of ['light', 'dark'] as const) {
@@ -61,93 +82,53 @@ for (const scheme of ['light', 'dark'] as const) {
       })
     })
   }
-
-  test(`home with the phone menu open is readable (axe, 375px, ${scheme})`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: scheme })
-    await page.setViewportSize({ width: 375, height: 812 })
-    await page.goto('/')
-    await page.getByRole('button', { name: 'Open menu' }).click()
-    await expect(page.getByRole('navigation', { name: 'Menu' })).toBeVisible()
-    expect(await axeViolations(page)).toEqual([])
-  })
 }
 
-test('the nav: Solutions, Build, Economics, Ecosystem, Pricing, Docs, in that order, and the invite button', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
+test('the hero: the h1, the sentence, and the three paths', async ({ page }) => {
   await page.goto('/')
-  const nav = page.getByRole('navigation', { name: 'Main' })
-  await expect(nav.getByRole('link')).toHaveText(['Solutions', 'Build', 'Economics', 'Ecosystem', 'Pricing', 'Docs'])
-  const hrefs = await nav.getByRole('link').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
-  expect(hrefs).toEqual(['/#solutions', '/build', '/economics', '/ecosystem', '/pricing', 'https://docs.hanzo.ai'])
-  await expect(page.locator('header, footer').getByText(/How it works|Providers/)).toHaveCount(0)
-  const invite = page.locator('header').getByRole('link', { name: 'Enter invite code' })
-  await expect(invite).toHaveAttribute('href', '/early')
-  await expect(page.locator('header').getByRole('link', { name: 'Get an API key' })).toHaveCount(0)
-})
-
-test('the nav link Solutions lands on the Solutions section', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/pricing')
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Solutions' }).click()
-  await expect(page).toHaveURL(/\/#solutions$/)
-  await expect(page.locator('#solutions')).toBeInViewport()
-})
-
-test('the header button reads "Invite code" from 768px and "Enter invite code" from 1024px, with one stable accessible name', async ({ page }) => {
-  for (const [width, text] of [[768, 'Invite code'], [900, 'Invite code'], [1023, 'Invite code'], [1024, 'Enter invite code'], [1440, 'Enter invite code']] as const) {
-    await page.setViewportSize({ width, height: 800 })
-    await page.goto('/')
-    const link = page.locator('header').getByRole('link', { name: 'Enter invite code' })
-    await expect(link, `accessible name at ${width}`).toHaveAttribute('aria-label', 'Enter invite code')
-    expect((await link.innerText()).trim(), `visible text at ${width}`).toBe(text)
-  }
-})
-
-test('phone menu: Escape closes it and returns focus to the toggle; the links are the same and the last is the invite', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 })
-  await page.goto('/')
-  const toggle = page.getByRole('button', { name: 'Open menu' })
-  await toggle.click()
-  const menu = page.getByRole('navigation', { name: 'Menu' })
-  await expect(menu.getByRole('link')).toHaveText(['Solutions', 'Build', 'Economics', 'Ecosystem', 'Pricing', 'Docs', 'Enter invite code'])
-  await expect(menu.getByRole('link').last()).toHaveAttribute('href', '/early')
-  for (const link of await menu.getByRole('link').all()) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44)
-  await page.keyboard.press('Escape')
-  await expect(menu).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused()
-})
-
-test('the hero: the new h1, sub and two buttons', async ({ page }) => {
-  await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The blockchain for global intelligence.')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Open compute for global intelligence.')
   const hero = page.locator('main section').first()
-  await expect(hero.getByText('Run real AI workloads through one API today. Proof of AI is designed to verify open-model work on ordinary CPUs and settle it with post-quantum finality.')).toBeVisible()
-  await expect(hero.getByRole('link', { name: 'Enter invite code' })).toHaveAttribute('href', '/early')
-  await expect(hero.getByRole('link', { name: 'Start building' })).toHaveAttribute('href', '/build')
-  await expect(page.getByText('Provable AI compute.')).toHaveCount(0)
+  await expect(hero.getByText('Deploy AI workloads, provide compute, build on the network. Inference runs through one API today; Proof of AI is designed to verify the work.')).toBeVisible()
+  const paths = hero.getByRole('link', { name: /^(Deploy|Provide|Build)$/ })
+  await expect(paths).toHaveText(['Deploy', 'Provide', 'Build'])
+  expect(await paths.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(['/deploy', '/providers', '/build'])
+  for (const a of await paths.all()) expect((await a.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+})
+
+test('no invite gate anywhere on home', async ({ page }) => {
+  await page.goto('/')
+  const main = page.locator('main')
+  await expect(main.getByText(/invite/i)).toHaveCount(0)
+  await expect(main.locator('a[href="/early"]')).toHaveCount(0)
 })
 
 test('home claims only what is live', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByText(/proved and paid|Every job is provable/)).toHaveCount(0)
   await expect(page.getByText(/operational/i)).toHaveCount(0)
+  await expect(page.getByText(/\b(beta|soon|coming)\b/i)).toHaveCount(0)
 })
 
-test('the telemetry strip has four cells with the right labels', async ({ page }) => {
+test('the telemetry strip has four cells with the right labels, and no supply cell', async ({ page }) => {
   await page.goto('/')
-  await expect(telemetry(page).locator('dt')).toHaveText(['Chain 36963', 'Models', 'Supply cap', 'Platform status'])
+  await expect(telemetry(page).locator('dt')).toHaveText(LABELS)
+  await expect(telemetry(page).getByText(/Supply cap|2T/)).toHaveCount(0)
 })
 
-test('telemetry, live: block height, model counts from the catalog, supply cap tagged Designed, status link', async ({ page }) => {
+test('telemetry, live: both block heights, the model counts, each with its read time, and the status link', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-11-29T14:05:09Z'))
   await page.goto('/')
-  await expect(cell(page, 'Chain 36963')).toContainText('block 1,052,729')
+  const read = 'as of 2026-11-29 14:05:09 UTC'
+  await expect(cell(page, 'Mainnet 36963')).toContainText('block 1,052,729')
+  await expect(cell(page, 'Mainnet 36963')).toContainText(read)
+  await expect(cell(page, 'Testnet 36962')).toContainText('block 1,046,211')
+  await expect(cell(page, 'Testnet 36962')).toContainText(read)
   const { models, zen } = counts(fixture)
-  await expect(cell(page, 'Models')).toHaveText(new RegExp(`${models}\\s*·\\s*${zen} Zen`))
-  const supply = cell(page, 'Supply cap')
-  await expect(supply).toContainText('2T AI · 500B era 1')
-  await expect(supply.getByText('Designed', { exact: true })).toBeVisible()
-  await expect(supply.getByRole('link')).toHaveAttribute('href', '/economics')
-  await expect(cell(page, 'Platform status').getByRole('link', { name: 'status.hanzo.network' })).toHaveAttribute('href', 'https://status.hanzo.network')
+  await expect(cell(page, 'Models served')).toContainText(new RegExp(`${models}\\s*·\\s*${zen} Zen`))
+  await expect(cell(page, 'Models served')).toContainText(read)
+  const status = cell(page, 'Status')
+  await expect(status.getByRole('link', { name: 'status.hanzo.network' })).toHaveAttribute('href', 'https://status.hanzo.network')
+  await expect(status).not.toContainText('as of')
 })
 
 test('the Models cell merges aliases and drops per-second and batch ids', async ({ page }) => {
@@ -164,31 +145,27 @@ test('the Models cell merges aliases and drops per-second and batch ids', async 
   await page.unroute(MODELS_URL)
   await page.route(MODELS_URL, (route) => route.fulfill({ json: { data } }))
   await page.goto('/')
-  await expect(cell(page, 'Models')).toHaveText(/3\s*·\s*1 Zen/)
+  await expect(cell(page, 'Models served')).toContainText(/3\s*·\s*1 Zen/)
 })
 
-test('telemetry, loading: empty reserved boxes, no "Live", nothing unavailable, and nothing jumps when the answers come', async ({ page }) => {
-  await page.unroute(RPC_URL)
-  await page.unroute(MODELS_URL)
-  let answer!: () => void
-  const held = new Promise<void>((r) => (answer = r))
-  await page.route(RPC_URL, async (route) => { await held; await route.fulfill({ json: { jsonrpc: '2.0', id: 1, result: '0x101039' } }) })
-  await page.route(MODELS_URL, async (route) => { await held; await route.fulfill({ path: 'e2e/fixtures/models.json', contentType: 'application/json' }) })
+test('telemetry, loading: empty cells, no 0, no "unavailable", no time, and nothing jumps when the answers come', async ({ page }) => {
+  const answer = await holdAnswers(page)
   await page.goto('/')
   const strip = telemetry(page)
   await expect(strip.locator('dt')).toHaveCount(4)
-  await expect(cell(page, 'Chain 36963').locator('dd')).toHaveText('')
-  await expect(cell(page, 'Models').locator('dd')).toHaveText('')
-  await expect(strip.getByText(/unavailable|Live/)).toHaveCount(0)
-  // Measured from the headline, which has its own entrance animation.
+  for (const label of LABELS.slice(0, 3)) {
+    await expect(cell(page, label).locator('dd')).not.toContainText(/\d|unavailable|as of/)
+  }
+  // Measured from the headline.
   const h1 = page.getByRole('heading', { level: 1 })
   const place = async () => ({ box: (await strip.boundingBox())!, below: (await strip.boundingBox())!.y - (await h1.boundingBox())!.y })
-  await page.waitForTimeout(1200)
   const before = await place()
   expect(before.box.height).toBeGreaterThan(40)
   answer()
-  await expect(cell(page, 'Chain 36963')).toContainText('block 1,052,729')
-  await expect(cell(page, 'Models')).toContainText('Zen')
+  await expect(cell(page, 'Mainnet 36963')).toContainText('block 1,052,729')
+  await expect(cell(page, 'Testnet 36962')).toContainText('block 1,046,211')
+  await expect(cell(page, 'Models served')).toContainText('Zen')
+  await expect(cell(page, 'Models served')).toContainText(AS_OF)
   const after = await place()
   expect(after.box.height).toBe(before.box.height)
   expect(after.below).toBe(before.below)
@@ -196,68 +173,78 @@ test('telemetry, loading: empty reserved boxes, no "Live", nothing unavailable, 
 
 const heights = (page: Page) => telemetry(page).locator('dt').locator('xpath=..').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)))
 
-for (const width of [1440, 700]) {
-  test(`telemetry at ${width}: the Designed tag sits after the supply value on one line`, async ({ page }) => {
+for (const width of [375, 768, 1440]) {
+  test(`telemetry at ${width}: the four cells are one height, and the same while loading, live and down`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
+    const answer = await holdAnswers(page)
     await page.goto('/')
-    const link = cell(page, 'Supply cap').getByRole('link')
-    const text = (await link.evaluate((e) => { const r = document.createRange(); r.selectNodeContents(e.firstChild!); const b = r.getBoundingClientRect(); return { x: b.right, y: b.top + b.height / 2 } }))
-    const tag = (await link.getByText('Designed', { exact: true }).boundingBox())!
-    expect(tag.x).toBeGreaterThanOrEqual(text.x)
-    expect(Math.abs(tag.y + tag.height / 2 - text.y)).toBeLessThan(6)
+    await page.waitForTimeout(500)
+    const loading = await heights(page)
+    // A cell in the second row has a 1px rule above it.
+    expect(Math.max(...loading) - Math.min(...loading)).toBeLessThanOrEqual(1)
+    answer()
+    await expect(cell(page, 'Models served')).toContainText(AS_OF)
+    await expect(cell(page, 'Mainnet 36963')).toContainText(AS_OF)
+    expect(await heights(page)).toEqual(loading)
+
+    await page.unroute(RPC_URL)
+    await page.unroute(RPC_TESTNET_URL)
+    await page.unroute(MODELS_URL)
+    await page.route(RPC_URL, (route) => route.fulfill({ status: 503, body: 'down' }))
+    await page.route(RPC_TESTNET_URL, (route) => route.fulfill({ status: 503, body: 'down' }))
+    await page.route(MODELS_URL, (route) => route.fulfill({ status: 500, body: 'down' }))
+    await page.reload()
+    await expect(cell(page, 'Models served')).toContainText('unavailable')
+    expect(await heights(page)).toEqual(loading)
   })
 }
 
-test('telemetry: the four cells are the same height, and the same in loading, live and down states', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await page.unroute(RPC_URL)
-  await page.unroute(MODELS_URL)
-  let answer!: () => void
-  const held = new Promise<void>((r) => (answer = r))
-  await page.route(RPC_URL, async (route) => { await held; await route.fulfill({ json: { jsonrpc: '2.0', id: 1, result: '0x101039' } }) })
-  await page.route(MODELS_URL, async (route) => { await held; await route.fulfill({ path: 'e2e/fixtures/models.json', contentType: 'application/json' }) })
+test('the as-of times stay inside their cells at 375', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
   await page.goto('/')
-  await page.waitForTimeout(800)
-  const loading = await heights(page)
-  expect(new Set(loading).size).toBe(1)
-  answer()
-  await expect(cell(page, 'Models')).toContainText('Zen')
-  expect(await heights(page)).toEqual(loading)
-
-  await page.unroute(RPC_URL)
-  await page.unroute(MODELS_URL)
-  await page.route(RPC_URL, (route) => route.fulfill({ status: 503, body: 'down' }))
-  await page.route(MODELS_URL, (route) => route.fulfill({ status: 500, body: 'down' }))
-  await page.reload()
-  await expect(cell(page, 'Models')).toContainText('unavailable')
-  await expect(cell(page, 'Chain 36963')).toContainText('unavailable')
-  expect(await heights(page)).toEqual(loading)
+  await expect(cell(page, 'Models served')).toContainText(AS_OF)
+  await expect(cell(page, 'Mainnet 36963')).toContainText(AS_OF)
+  const over = await page.evaluate(() => [...document.querySelectorAll('[aria-label="Network telemetry"] dd *')].filter((el) => el.scrollWidth > el.clientWidth + 1).length)
+  expect(over).toBe(0)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
 })
 
-test('telemetry, chain never answers: after 5 s the chain cell says unavailable', async ({ page }) => {
+test('telemetry, each source is independent: mainnet down leaves testnet and models live', async ({ page }) => {
+  await page.unroute(RPC_URL)
+  await page.route(RPC_URL, (route) => route.fulfill({ status: 503, body: 'down' }))
+  await page.goto('/')
+  await expect(cell(page, 'Mainnet 36963')).toContainText('unavailable')
+  await expect(cell(page, 'Mainnet 36963')).not.toContainText('as of')
+  await expect(cell(page, 'Testnet 36962')).toContainText('block 1,046,211')
+  await expect(cell(page, 'Models served')).toContainText('Zen')
+})
+
+test('telemetry, testnet down: only the testnet cell says unavailable', async ({ page }) => {
+  await page.unroute(RPC_TESTNET_URL)
+  await page.route(RPC_TESTNET_URL, (route) => route.fulfill({ status: 500, body: 'down' }))
+  await page.goto('/')
+  await expect(cell(page, 'Testnet 36962')).toContainText('unavailable')
+  await expect(cell(page, 'Mainnet 36963')).toContainText('block 1,052,729')
+  await expect(cell(page, 'Models served')).toContainText('Zen')
+})
+
+test('telemetry, catalog down: only the Models cell says unavailable', async ({ page }) => {
+  await page.unroute(MODELS_URL)
+  await page.route(MODELS_URL, (route) => route.fulfill({ status: 500, body: 'down' }))
+  await page.goto('/')
+  await expect(cell(page, 'Models served')).toContainText('unavailable')
+  await expect(cell(page, 'Models served')).not.toContainText('as of')
+  await expect(cell(page, 'Mainnet 36963')).toContainText('block 1,052,729')
+  await expect(cell(page, 'Testnet 36962')).toContainText('block 1,046,211')
+})
+
+test('telemetry, mainnet never answers: after 5 s that cell says unavailable', async ({ page }) => {
   await page.unroute(RPC_URL)
   await page.route(RPC_URL, () => {}) // never answers
   await page.goto('/')
-  await expect(cell(page, 'Chain 36963')).not.toContainText('unavailable')
-  await expect(cell(page, 'Chain 36963')).toContainText('unavailable', { timeout: 8000 })
-  await expect(cell(page, 'Models')).toContainText('Zen') // the other cells are independent
-})
-
-test('telemetry, chain down: the chain cell says unavailable and the rest still work', async ({ page }) => {
-  await page.unroute(RPC_URL)
-  await page.route(RPC_URL, (route) => route.fulfill({ status: 503, body: 'down' }))
-  await page.goto('/')
-  await expect(cell(page, 'Chain 36963')).toContainText('unavailable')
-  await expect(cell(page, 'Supply cap')).toContainText('2T AI')
-  await expect(cell(page, 'Platform status').getByRole('link')).toBeVisible()
-})
-
-test('telemetry, catalog down: the Models cell says unavailable and the chain cell still works', async ({ page }) => {
-  await page.unroute(MODELS_URL)
-  await page.route(MODELS_URL, (route) => route.fulfill({ status: 500, body: 'down' }))
-  await page.goto('/')
-  await expect(cell(page, 'Models')).toContainText('unavailable')
-  await expect(cell(page, 'Chain 36963')).toContainText('block 1,052,729')
+  await expect(cell(page, 'Mainnet 36963')).not.toContainText('unavailable')
+  await expect(cell(page, 'Mainnet 36963')).toContainText('unavailable', { timeout: 8000 })
+  await expect(cell(page, 'Models served')).toContainText('Zen') // the other cells are independent
 })
 
 test('the catalog is fetched once for the whole page', async ({ page }) => {
@@ -265,7 +252,7 @@ test('the catalog is fetched once for the whole page', async ({ page }) => {
   await page.unroute(MODELS_URL)
   await page.route(MODELS_URL, (route) => { asked++; return route.fulfill({ path: 'e2e/fixtures/models.json', contentType: 'application/json' }) })
   await page.goto('/')
-  await expect(cell(page, 'Models')).toContainText('Zen')
+  await expect(cell(page, 'Models served')).toContainText('Zen')
   await page.waitForLoadState('networkidle')
   expect(asked).toBe(1)
 })
@@ -293,8 +280,9 @@ test('home is calm under reduced motion', async ({ page }) => {
   await expect(page.locator('video')).toHaveCount(0)
 })
 
-test('the hero picture stays still under the mouse (James, 26 Nov)', async ({ page }) => {
+test('no pause button, and the hero picture stays still under the mouse (James, 26 Nov)', async ({ page }) => {
   await page.goto('/')
+  await expect(page.getByRole('button', { name: /pause|play/i })).toHaveCount(0)
   const art = page.locator('.hero-art')
   const before = await art.evaluate((el) => getComputedStyle(el).transform)
   await page.mouse.move(10, 10)
@@ -318,6 +306,15 @@ for (const [w, h] of [[1280, 720], [1366, 768], [1440, 900], [1920, 1080], [375,
   })
 }
 
+for (const width of [375, 768, 1440, 2560]) {
+  test(`no sideways scroll at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+    await scrollThrough(page)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+  })
+}
+
 // Claims audit, 26 Nov: hanzoai/node is under the "Hanzo Ecosystem License ... All rights reserved" (not open source);
 // Zoo is building on the network, not proven to run on it today.
 test('home makes no claim the sources do not back', async ({ page }) => {
@@ -328,24 +325,27 @@ test('home makes no claim the sources do not back', async ({ page }) => {
   await expect(main.getByText(/any chain/i)).toHaveCount(0)
   await expect(main.getByText(/paid only for work/i)).toHaveCount(0)
   await expect(main.getByText(/any model through one API/i)).toHaveCount(0)
-  await expect(main.getByText(/bittensor/i)).toHaveCount(1) // only in the Compare block (sections.spec holds it there)
+  await expect(main.getByText(/bittensor|fabric|subnet/i)).toHaveCount(0)
 })
 
-test('the headline enters without blur', async ({ page }) => {
-  await page.clock.install() // time stands still, so we see the very first frame of the entrance
+test('the headline enters without blur or fade', async ({ page }) => {
+  await page.clock.install() // time stands still, so we see the very first frame
   await page.goto('/')
   const h1 = page.getByRole('heading', { level: 1 })
   await expect(h1).toBeVisible()
-  // The blur sat on the block around the headline, so check the headline and every box it sits in.
-  const blur = await h1.evaluate((el) => {
-    for (let e: Element | null = el; e; e = e.parentElement) if (getComputedStyle(e).filter !== 'none') return getComputedStyle(e).filter
-    return 'none'
+  const seen = await h1.evaluate((el) => {
+    const bad: string[] = []
+    for (let e: Element | null = el; e; e = e.parentElement) {
+      if (getComputedStyle(e).filter !== 'none') bad.push('filter ' + e.tagName)
+      if (Number(getComputedStyle(e).opacity) < 1) bad.push('opacity ' + e.tagName)
+    }
+    return bad
   })
-  expect(blur).toBe('none')
+  expect(seen).toEqual([])
 })
 
 // Page buttons only: the floating chat launcher is a filled H mark by design, like hanzo.ai's (James liked it).
-test('one filled button in the first viewport at 1440 light', async ({ page }) => {
+test('one filled button in the first viewport of the page body at 1440 light', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' })
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
@@ -355,45 +355,10 @@ test('one filled button in the first viewport at 1440 light', async ({ page }) =
     document.body.append(probe)
     const primary = getComputedStyle(probe).backgroundColor
     probe.remove()
-    return [...document.querySelectorAll('header a, header button, main a, main button')].filter((el) => {
+    return [...document.querySelectorAll('main a, main button')].filter((el) => {
       const r = el.getBoundingClientRect()
       return r.width > 0 && r.top < innerHeight && r.bottom > 0 && getComputedStyle(el).backgroundColor === primary
     }).length
   })
   expect(filled).toBe(1)
 })
-
-test('the ecosystem stack strip and third-party ecosystem links are removed from home', async ({ page }) => {
-  await page.goto('/')
-  await expect(page.getByText('The Hanzo ecosystem', { exact: true })).toHaveCount(0)
-  await expect(page.getByRole('link', { name: /Lux Network/ })).toHaveCount(0)
-  await expect(page.getByRole('link', { name: /Zoo Labs/ })).toHaveCount(0)
-})
-
-test('top-left navbar uses lowercase hanzo wordmark only', async ({ page }) => {
-  await page.goto('/')
-  const wm = page.locator('header [data-slot="wordmark"]')
-  await expect(wm).toHaveText('hanzo')
-  await expect(wm.locator('svg')).toHaveCount(0)
-})
-
-// The sections the SECTIONS builder writes: they must exist, in this order, and clear the sticky nav.
-const ANCHORS = ['solutions', 'network', 'how', 'phases', 'latest']
-
-test('the sections come in the agreed order', async ({ page }) => {
-  await page.goto('/')
-  const order = await page.evaluate((ids) => ids.map((id) => document.getElementById(id)).map((el, i, all) => (el ? (i === 0 ? true : !!(all[i - 1]!.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) : false)), ANCHORS)
-  expect(order).toEqual(ANCHORS.map(() => true))
-})
-
-// The nav is 57px; one scroll-padding on <html> must clear it for every anchor.
-for (const hash of ANCHORS) {
-  test(`#${hash} lands its content below the sticky nav`, async ({ page }) => {
-    await page.goto('/')
-    await page.evaluate((h) => { location.hash = h }, hash)
-    const target = page.locator('#' + hash)
-    const nav = (await page.locator('header').first().boundingBox())!
-    await expect.poll(async () => (await target.boundingBox())!.y).toBeGreaterThanOrEqual(nav.y + nav.height - 1)
-    expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop)).toBe('64px')
-  })
-}

@@ -2,24 +2,15 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import Footer from './Footer'
 import Nav from './Nav'
-import { EARLY } from '@/lib/early'
+import { applyHead } from '@/lib/applyHead'
+import { headOf } from '@/lib/head'
 
-/** The browser title of each page. */
-const TITLES: Record<string, string> = {
-  '/': 'Hanzo Network: the blockchain for global intelligence',
-  '/build': 'Build on Hanzo Network',
-  '/economics': 'Economics of the AI token · Hanzo Network',
-  '/ecosystem': 'Ecosystem · Hanzo Network',
-  '/pricing': 'Pricing · Hanzo Network',
-  [EARLY]: 'Early access · Hanzo Network',
-}
-
-/** The page frame every route shares: skip link, nav, content, footer. Sets the browser title. */
-export default function Shell() {
+/** The page frame every route shares: skip link, nav, content, footer. Sets the head (title, description, canonical, share tags) from lib/routes.ts; `routed` is the pages that exist, any other path gets the 404's head. */
+export default function Shell({ routed }: { routed: readonly string[] }) {
   const { pathname } = useLocation()
   useEffect(() => {
-    document.title = TITLES[pathname] ?? TITLES['/']
-  }, [pathname])
+    applyHead(headOf(pathname, routed))
+  }, [pathname, routed])
   return (
     <>
       <a

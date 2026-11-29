@@ -1,6 +1,6 @@
 # hanzo.network
 
-The site for Hanzo Network: the blockchain for global intelligence (hanzo.network). Six routes: `/`, `/build`, `/economics`, `/ecosystem`, `/pricing`, `/early`.
+The site for Hanzo Network (hanzo.network): the open-compute portal. Deploy, Provide, Build first; the network, its research and governance behind them. Sixteen pages, listed once in `src/lib/routes.ts` and wired in `src/pages/index.ts`: `/`, `/deploy`, `/inference`, `/providers`, `/providers/join`, `/marketplace`, `/pricing`, `/network`, `/proof-of-ai`, `/security`, `/economics`, `/build`, `/ecosystem`, `/governance`, `/research`, `/roadmap`. An unknown path is a real 404 page. The header (`lib/menu.ts`) groups them as Compute, Network, Developers, Ecosystem, Resources, with a permanent Foundation link (zoo.ngo; it claims nothing about Zoo and Hanzo) and an outlined Console action (platform.hanzo.ai).
 
 ## Stack
 
@@ -14,28 +14,52 @@ The site for Hanzo Network: the blockchain for global intelligence (hanzo.networ
 
 ```
 src/
-  App.tsx                    the six routes inside Shell (nav, footer, browser title); the chain's old paths; `*` hands off to hanzo.ai
+  App.tsx                    every page in pages/index.ts inside Shell (case-sensitive), LEGACY from routes.ts, `*` is NotFound
+  pages/Home.tsx             `/`         hero (Deploy / Provide / Build) + live telemetry (mainnet and testnet block height, models served, each with its read time), Three ways in, how it fits (hanzod, chain, Proof of AI Designed), ecosystem strip, research, closing with one quiet genesis link
+
+  App.tsx                    the router: every page in `pages/index.ts` inside Shell (nav, footer, head), the LEGACY paths, `*` renders NotFound; Chat and Consent mount client-only
+  main.tsx                   hydrates the prerendered page when <html data-path> equals the address, otherwise clears the root and renders fresh
+  entry-server.tsx           the prerender's server entry: render(path) -> body, head tags, file name; sitemapXml()
+  pages/index.ts             COMPONENTS: path (from lib/routes.ts) -> page component; ROUTED is its keys. One line adds a page; a PAGES entry with no line here has no route, no sitemap entry and no link
+  pages/NotFound.tsx         `*`         "Page not found", links to Home and the pages that exist; noindex
   pages/Home.tsx             `/`         hero + live telemetry, solutions, the six-part loop (lib/pillars.ts), how Proof of AI checks, gated phases, token, sources, closing
-  pages/Build.tsx            `/build`     connect an agent, network details (with the native currency), run a validator, a first call, what builders can earn
+  pages/Build.tsx            `/build`     connect an agent, network details (with the native currency), the validator status (the current release refuses `hanzo chain up`), a first call, what builders can earn
   pages/Economics.tsx        `/economics` the 2T cap, halving eras (a bar list under 640px), fee burn, a Designed market section, rules, an illustrative calculator
   pages/Ecosystem.tsx        `/ecosystem` what exists around the network: three groups of cards from lib/ecosystem.ts
+  pages/Network.tsx          `/network`   (integrator wires) live RPC height per network with an as-of time (components/network/Chains), hanzod and the sovereign L1 (Runs), the designed settlement path (Settlement)
+  pages/ProofOfAI.tsx        `/proof-of-ai` (integrator wires) Implemented today (components/poai/Implemented: the Go verifier) apart from Designed (components/poai/Designed: lifecycle, P3Q boundary, anti-farming, cap, Compare)
+
+  pages/Deploy.tsx           `/deploy`    the keyed inference API (Start), the published GPU price list (components/deploy/Gpus.tsx, lib/gpu.ts), console hand-offs, the CLI commands (lib/deploy-commands.ts)
+  pages/Inference.tsx        `/inference` the live catalog counts by lab (components/inference/Catalog.tsx, catalog.ts byLab), the endpoints, the first call
+
+  pages/Governance.tsx       `/governance` how changes are proposed and decided: the HIP lifecycle (HIP-0000), then four parts as cards (lib/governance.ts)
+  pages/Research.tsx         `/research`   the papers and the HIPs the design rests on (lib/research.ts); the tag is how real what each describes is
   pages/Pricing.tsx          `/pricing`   live model catalog from api.hanzo.ai/v1/models
-  pages/Early.tsx            `/early`     the invite gate (components/early/Gate.tsx), the queue (Queue.tsx), where invites come from (see below)
-  components/early/          the gate (Gate), the queue (Queue), the shared slots and segments
+  components/home/           Hero, HeroArt, Telemetry, Ways, Architecture, Around, Research, Closing
+
   components/home/           home sections
   components/build/          /build sections; components/economics/ the chart and calculator
   components/pricing/        /pricing sections: Models (the table)
   components/ui/             button (buttonClass, inlineLink, textLink, navLink), card, tag, code (copyable block), section (container, Section, Eyebrow, H1, H2, Label, Disc), reveal, glow, live (the polite status region), start (the three-step first call)
+  pages/Security.tsx         `/security`  node transport (README quotes, In progress: in the public code, not confirmed on the wire), PoAI soundness bounds (Designed), security HIPs (lib/security.ts), disclosure from security.txt; components/security/
+  pages/Roadmap.tsx          `/roadmap`   gates not dates: running today, the PoAI phases and monetary activation (lib/roadmap.ts, tested), the six parts (PILLARS); components/roadmap/
   components/Compare.tsx     the proof-versus-votes table, shared by home and /economics
+  components/Nav.tsx         the header: the wordmark, the mega-menu (nav/Mega.tsx, lg and up) or the drawer (nav/Drawer.tsx, below lg), Foundation, Console
+  components/nav/            Mega (five group buttons, one panel each), Drawer (disclosures), Item (label and one line), Chevron
+  components/Footer.tsx      six link groups and the small Hanzo group from lib/menu.ts, the socials, the legal row, Your Privacy Choices
   components/Shell.tsx       the frame every route shares (Nav, Footer, Scroll); sets the browser title (one map)
   components/Measure.tsx     @hanzo/event: the first-party stream and the tag manager, one pageview per route
   components/Consent.tsx     the cookie bar and sheet, and "Your Privacy Choices" (the footer links to #choices)
   components/Away.tsx        /login and /signup: replaces the location with LOGIN (from links.ts) carrying the visitor's id
   components/Chat.tsx        the chat dialog
   lib/links.ts               every outbound URL, once (LOGIN, the chat lane and the models URL stay whole strings: scripts/check.mjs looks for them in the build)
-  lib/solutions.ts           the five home solutions, once (also held to public/llms.txt by a test)
+  lib/entry.ts               Item (the card shape of /governance and /research) and llmsLine(): the one line public/llms.txt carries for an item
+  lib/governance.ts          HIP stages, types, roles, decision rule and the four parts, once; held to public/llms.txt by a test
+  lib/research.ts            the papers and HIPs, once; held to public/llms.txt by a test
+
   lib/pillars.ts             the six pillars, once (held to public/llms.txt by a test; the words are the CTO's spec: sovereign per-model chains, never "subnet")
   lib/ecosystem.ts           the /ecosystem entries, once, tagged by what each page showed; the home strip picks four; held to public/llms.txt by a test
+  lib/menu.ts                the header groups (Compute, Network, Developers, Ecosystem, Resources) and footer groups (those, Governance, plus the small Hanzo group), once: pages come from PAGES in routes.ts by group, outside links are links.ts constants, and the one-line blurbs live here
   lib/status.ts              the three status words (a type; no component imports)
   lib/quickstart.ts          the first-call curl shown on /pricing and /build
   lib/request.ts             request(url, init, ms): the one way a network call is made; a deadline, the caller's cancel, no cookies, a typed RequestError (timeout, aborted, status, network)
@@ -45,7 +69,12 @@ src/
   lib/networks.ts            Mainnet, Testnet, Devnet: RPC and chain id
   lib/supply.ts              the whitepaper's supply formulas (eras, allowance, net change) and the short forms 2T AI, 500B
   lib/chat.ts                ask(): the public chat lane (30 s deadline)
-  lib/invite.ts              verify() and join(): the whole contract of the invite and queue endpoints
+  lib/routes.ts              PAGES (path, title, description, group) and LEGACY (every old path and where it goes)
+  lib/head.ts                the head of each page from routes.ts (title, description, canonical, og, twitter, robots), fileOf(path), sitemap(paths); pure
+  lib/applyHead.ts           the client's move of the document head (Shell)
+  lib/visitorLink.ts         useVisitorLink(url): the url with the visitor's id, added after mount (never call `useAnalytics().link()` in render: the id exists only in the browser, so it would not match the prerendered HTML)
+  scripts/prerender.mjs      after `vite build`: builds entry-server, writes dist/<path>.html per page (index.html, build.html, providers/join.html), 404.html, sitemap.xml
+  public/prerender.js        hides the document when <html data-path> is not the address (the host's SPA fallback is the home page's markup)
 docs/proof-of-ai.md          the Proof of AI spec: designed, not live
 ```
 
@@ -53,21 +82,22 @@ docs/proof-of-ai.md          the Proof of AI spec: designed, not live
 
 - `Tag` (`<Tag is="Designed" />`) is the only status marker. Its one prop is `Live`, `In progress` or `Designed`.
 - `links.ts` is the only place a URL is written; pages import the constant. `src/lib/links.test.ts` fails on any `https://` literal in `src/` outside `links.ts`, tests and two files (`Consent.tsx` and `Measure.tsx` keep their own: they must stay byte-identical to the upstream hanzo-apps/network copies they mirror, so upstream changes merge cleanly; that allow-list is exactly those two plus `links.ts`).
-- Never link `github.com/luxfi/*`: that organisation is hidden on GitHub and 404s for visitors. Link Lux code at `https://git.hanzo.ai/luxfi/*` or `https://github.com/luxdao/*`; the same test fails on `github.com/luxfi` anywhere in `src/` or `public/` (including `llms.txt`).
-- `solutions.ts` holds the five home solutions once; the cards draw them and a test holds `public/llms.txt` to the same titles, statuses and addresses.
-- "Get an API key" goes through `useAnalytics().link()` in `ui/start.tsx`, so the visitor's id travels, as it does for `/login`.
+- Never link `github.com/luxfi/*`: that organisation is hidden on GitHub and 404s for visitors. Link Lux code at `https://forge.hanzo.ai/luxfi/*` (git.hanzo.ai answers 301 there) or `https://github.com/luxdao/*`; the same test fails on `github.com/luxfi` anywhere in `src/` or `public/` (including `llms.txt`).
+- "Get an API key" goes through `useVisitorLink()` (`lib/visitorLink.ts`, used in `ui/start.tsx`), so the visitor's id travels, as it does for `/login`.
 - `Code` (`components/ui/code.tsx`) is the one copyable block; Pricing and /build both use it. `commands.ts` holds /build's commands, and `public/llms.txt` must contain every one (a unit test checks).
+- `gpu.ts`: `loadGpuPrices(signal)` reads `GPU_PRICES` (api.hanzo.ai/v1/pricing/gpu, anonymous, 10 s deadline through `request()`), checks every field and throws on any bad shape, never filling a default; `useGpuPrices()` is loading, live (tiers and the read time) or down. It is Hanzo's published price list, not stock; launching is the console (`CONSOLE_MACHINES`). No GPU price is ever written in the source.
 - `Compare` is the one proof-versus-votes table.
 - `request.ts` is the one place a network call is made (chain, models, chat); each caller names its own deadline and the timeout never lives in a component.
 - `format.ts` is the one number formatter; `supply.ts` is the one place the supply formulas and their short forms live; the calculator and chart call them.
 - `networks.ts` is the one list of chains, with each chain's native currency (mainnet "AI"; none for testnet and devnet, which no source names); /build and `llms.txt` agree with it (a unit test checks).
 - The validator command (`hanzo chain up testnet`) is `VALIDATOR_COMMAND` in `commands.ts`; `hanzo fabric` is a deprecated alias and is never printed.
 - Numbers become text in `format.ts` (`count`, `decimals`, `significant`) and `supply.ts` (`short`, `shortAI`); components do not retype chain ids or supply figures.
-- One style per thing: `H1` and `H2` (the home `H1` has a `big` size), `Label` (small mono uppercase), `Glow`, `Live` (every polite announcement), `textLink` (a link on its own line; it composes `inlineLink`, a link inside a sentence), `navLink` (Nav and Footer). Do not retype them.
+- One style per thing: `H1` and `H2` (the home `H1` has a `big` size), `Label` (small mono uppercase), `Glow`, `Live` (every polite announcement), `textLink` (a link on its own line; it composes `inlineLink`, a link inside a sentence), `navLink` (the header). Do not retype them.
 - Page heads and the first section of each page have no entrance animation (`e2e/site.spec.ts`), so the heading paints in the first frame.
 - `chat.ts` is the one place the chat endpoint is called.
-- `catalog.ts`: Home's telemetry and Pricing both call `loadModels()` (one request) and `countModels()` (one number).
-- The browser title of each route is one map in `Shell.tsx`.
+- `catalog.ts`: Home's telemetry, Inference and Pricing all use `useCatalog()` (one `/v1/models` request per page; `at` is when the answer arrived; an empty catalog is unavailable, never a live zero).
+- Each page's title, description, canonical and share tags come from `routes.ts` through `head.ts` (prerender and client moves alike). The footer prints no year, so a page built one year still hydrates the next.
+- The header and footer list pages from `menu.ts`, which reads `PAGES` in `routes.ts`: a page appears in the menus by being given a group there. Outside destinations are named in `menu.ts` from `links.ts` constants. The header has no invite button; "Foundation" (`ZOO_FOUNDATION`, zoo.ngo) says nothing more than that name, and "Console" (`CONSOLE`) is the one outlined header action. The mega-menu opens from `lg` (1024px) up; below it the drawer holds the same groups as disclosures. Genesis (`TOKEN_SITE`) is one small secondary link in the footer's Resources and nowhere else. `e2e/nav.spec.ts` holds the header and footer.
 
 ## The honesty rule
 
@@ -75,30 +105,40 @@ Every status on the site is `Live`, `In progress` or `Designed`; no other word (
 
 ## `/build` proof
 
-On 26 Nov 2026 `npx -y hanzo mcp` (npm `hanzo` 9.0.3) answered MCP `initialize` as server "hanzo-mcp" version 1.1.40 and `tools/list` with 19 tools. The locally installed hanzo 8.5 CLI has no stdio `mcp` command, so the page prints the `npx` form.
+`/build` is the developer portal: an index, then Quickstart, Connect an agent, Endpoints, Network details, Validators (the command named, the current release's refusal quoted, nothing to copy), Your own machine, Docs and code, What builders can earn (`src/pages/Build.tsx`). Only commands and endpoints that exist and are tested in CI.
 
-## `/early`
+Verified on 29 Nov 2026:
 
-The invite gate. A code input is checked by `POST https://api.hanzo.ai/v1/network/invite/verify`; a queue form posts to `POST https://api.hanzo.ai/v1/network/waitlist`. Both are anonymous JSON (`credentials: 'omit'`, no Authorization), built by the backend in another repo. **This branch is merged only after both endpoints are live.** The page never answers for them: accepted shows only on `{"valid":true}`, "not valid" only on `{"valid":false}`, and anything else (a 503, a 500, a 200 without a boolean, a timeout, no network) says "Invite checking is not available right now", never that the code is wrong, and offers the queue and where invites come from. The backend answers 503 on both endpoints until a Hanzo admin has issued the first code, so this is the expected state at launch, and it is not reported as drift. A 429 reads its `Retry-After` (whole seconds or an HTTP date; the API exposes it to pages) and says "Try again in N minutes" (`wait()` in `invite.ts`), or "Try again later" when it names none. A queue that answers anything but 202 says "Your entry could not be saved", never that you are on the list.
+- `npx -y hanzo@9.0.3 mcp --help` runs ("Hanzo MCP Server"); the page prints no tool count (the help line and other sources disagree). On 26 Nov 2026 `npx -y hanzo mcp` answered MCP `initialize` as "hanzo-mcp" 1.1.40 and `tools/list` with 19 tools; the installed hanzo 8.5 CLI has no stdio `mcp` command, so the page prints the `npx` form.
+- `npx -y hanzo@9.0.3 chain --help` lists `up`, `status`, `down`; `chain up --help` takes `<NETWORK>`. `link --help` lists host, dial, status, rm, grant, revoke, folders; `login --help` exists. `hanzo link` joins the signed-in organisation's own fleet; it is not a provider marketplace and earns nothing today.
+- Anonymous GET, 200, JSON: `/v1/models`, `/v1/pricing/gpu` (the published price list, not stock), `/v1/marketplace/shop` (agents and MCP tools, not machines). `POST /v1/chat/completions` without a key: 401 with `WWW-Authenticate: Bearer` and `keysUrl` https://platform.hanzo.ai/api-keys, which is why `API_KEYS` stays `/api-keys` (the console is a single-page app that serves the same HTML for every path, so a 200 proves nothing; its own "Get API key" action points at `/api-keys`). Chain RPC, mainnet and testnet: `eth_blockNumber` and `eth_chainId` answer 200 hex; chain ids 0x9063 and 0x9062 match `networks.ts`.
+- Referral (15%, 12 months) and open-source payout (25% pool) sentences re-read on their docs pages; HIP-1000 gives no percentage and the site gives none.
 
-The contract lives in `src/lib/invite.ts` and nowhere else (codes are `HNZ-XXXXX-XXXXX`, ten characters of the server's Crockford alphabet (no U; I and L fold to 1, O to 0): `normalize()` before sending, and a code it refuses is not sent, `body()` for the input; the queue body is `{email|xHandle, role, source}`; verify reads only a boolean `valid`, never who issued a code; the page route and the button label are `EARLY` and `INVITE_LABEL` in `early.ts`); Both calls go through `request()` in `request.ts` (the one fetch helper; its `RequestError` carries the refused answer's headers); `src/lib/invite.test.ts` pins the URLs, headers, bodies and every outcome (429 is `limited` with its wait, anything unexpected is `unavailable`, 15 s timeout, ASCII-only like the server). The URLs are `INVITE_VERIFY` and `WAITLIST` in `links.ts`. An accepted code lives in component state only: it is never written to `sessionStorage`, `localStorage`, a cookie or the URL (any script on the page could read it, and the backend treats it as the key), and a reload asks the server again. Editing the input clears what was said about the previous text (a rate-limit wait stays). "Use a different code" returns to the empty input. Nothing is unlocked by a code yet; the page says so, and promises nothing else about codes (no wallet, no terminal, no dates; a forbidden-words test holds it). The queue keeps an email or an X handle, a role (miner, builder, researcher, staker: `ROLES` in `invite.ts`) and the source, and the page says so beside a Privacy link. A 400 from the queue is shown as a field error (kind `rejected`), never as "did not answer". An unexpected status from either endpoint is reported through `@hanzo/event` `captureError` as the endpoint name and the status only (`drift()` in `invite.ts`), never a body, code, email or handle. Each form has one polite live region outside any `aria-busy` element. The nav, hero and closing buttons read "Enter invite code" and go to `/early`; `public/llms.txt` names both endpoints. Tests: `e2e/early.spec.ts` mocks both endpoints with `page.route` and never reaches the real ones.
+How each is held in CI: `src/components/build/commands.test.ts` pins every command to its text and to `public/llms.txt`; `src/components/build/endpoints.test.ts` holds each endpoint's documented shape (`ENDPOINTS` in `endpoints.ts`) to an answer recorded from curl in `src/lib/__fixtures__/`; `e2e/build.spec.ts` covers the page. `pnpm endpoints` (`e2e/endpoints.spec.ts`, all `@network`, so excluded from CI) calls each live endpoint and checks status and shape; that is how existence is proven without CI depending on the internet. When a documented shape changes, re-record the fixture and change `endpoints.ts` together.
 
-## Redirects
+## `/early` (removed)
 
-`/login` and `/signup` render `Away` (`Away.tsx`), which replaces the location with LOGIN (`https://hanzo.ai/login`) carrying the visitor's anonymous id. `/index`, `/home2` and `/original` (old copies of this site's home page) stay on this site and go to `/`. The chain's own paths stay with the chain: `/status` goes to status.hanzo.network, `/explorer` to explore.hanzo.network, and `/blockchain`, `/blockchain/*` and `/web3` go to this site's `/`. Every other path hands off to `https://hanzo.ai<path>` from the client (`ToHanzo` in `App.tsx`), rendered outside the page frame so nothing flashes. They are client-side because hanzoai/static serves the SPA fallback (`-spa`) for every path. A real server 301 belongs in the static server or the ingress config if Hanzo wants one.
+The invite gate (code check, queue, `lib/invite.ts`, `components/early/`, `pages/Early.tsx`, `lib/auction.ts`, the `INVITE_VERIFY`, `WAITLIST`, `TOKEN_PURCHASE` and `TOKEN_AUCTION_URL` constants, `e2e/early.spec.ts`) was removed: the site is the open-compute portal and nothing is unlocked by a code. `/early` redirects to `/` (a client `Navigate`, replace). `lib/early.ts` is gone too; no page may print "invite code" (`scripts/check.mjs` fails a prerendered page that does). The two `/v1/network/*` endpoints are not called and `llms.txt` does not name them.
+
+## Routes, redirects and prerendering
+
+`lib/routes.ts` is the one table: `PAGES` (what exists, with its title and description) and `LEGACY` (old paths). `pages/index.ts` wires a page to a component; only wired pages are routed, prerendered, in the sitemap and linked from the 404. Each `LEGACY` entry is one of: `home` (`/early`, `/index`, `/home2`, `/original`, `/blockchain`, `/blockchain/*`, `/web3`: a client `Navigate` to `/`, replace), `leave` (`/status` to STATUS, `/explorer` to EXPLORER: `window.location.replace`, rendered outside Shell so nothing flashes), `account` (`/login`, `/signup`: `Away`, which replaces the location with LOGIN (`https://hanzo.ai/login`) carrying the visitor's anonymous id) and `hanzo` (`/team`, `/zen`, `/contact`, `/dashboard`: the same path on hanzo.ai, from the client, outside Shell). There is no catch-all to hanzo.ai: every other path is `NotFound` inside Shell (title "Page not found · Hanzo Network", `noindex`), so an unknown address says so. A real server 301 belongs in the static server or the ingress config if Hanzo wants one.
+
+`pnpm build` is `vite build && node scripts/prerender.mjs`. The prerender renders each routed page with `react-dom/server` in a `StaticRouter` into the built `index.html` shell and writes it where hanzoai/ingress staticfiles looks first (`<path>.html`, then `<path>/index.html`, before its SPA fallback): `dist/index.html`, `dist/build.html`, `dist/providers/join.html`; also `dist/404.html`, `dist/sitemap.xml`; `public/robots.txt` allows all and names the sitemap. Each file has its own head (`lib/head.ts`) and `<html data-path="/build">`. `Measure` stays mounted (it only runs effects), `Chat` and `Consent` mount after the first client render, and live data renders its loading state on the server, so the server HTML is the first client render and `hydrateRoot` is clean (`e2e/site.spec.ts` fails on any hydration console message). A page must therefore never read `window`, `document`, storage or `navigator` in render, nor call `useAnalytics().link()` in render (use `useVisitorLink`). The fallback `index.html` is the home page's markup: `public/prerender.js` hides the document until `main.tsx` has cleared it when the address is not the marked path.
 
 ## Commands
 
 ```bash
 pnpm install
 pnpm dev
-pnpm build
+pnpm build                                          # vite build, then the prerender (dist/*.html, 404.html, sitemap.xml)
+node scripts/check.mjs                              # the gate over dist/ (the prerendered pages, sitemap, no invite code)
 pnpm typecheck && pnpm lint && pnpm test
 pnpm exec playwright test --grep-invert @network   # e2e on the production build
-pnpm links                                          # live-internet link check (on demand; covers all six routes)
+pnpm links                                          # live-internet link check (on demand; covers every page)
 ```
 
-Tests: vitest for `src/lib` and CSS variables (`test/`); Playwright (`e2e/`: home, sections, build, economics, early, pricing, chat, site, privacy) for axe (WCAG 2.2 AA), phone width, the font shipping, redirects, the live telemetry strip, the still hero, the page titles, no console errors, and privacy (`e2e/privacy.spec.ts`: Your Privacy Choices in the footer, the opt-in bar, no hanzo.id link, sign-in to hanzo.ai/login). The home specs mock the chain, so CI never depends on it.
+Tests: vitest for `src/lib` and CSS variables (`test/`); Playwright (`e2e/`: home, sections, build, economics, pricing, chat, site, privacy) for axe (WCAG 2.2 AA), phone width, the font shipping, redirects, the live telemetry strip, the still hero, the page titles, no console errors, and privacy (`e2e/privacy.spec.ts`: Your Privacy Choices in the footer, the opt-in bar, no hanzo.id link, sign-in to hanzo.ai/login). The home specs mock the chain, so CI never depends on it.
 
 The chat widget answers in place. `src/lib/chat.ts` `ask(messages, signal)` POSTs `{messages}` to `https://api.hanzo.ai/v1/chat/public` (keyless, `credentials: 'omit'`, no Authorization) and returns only `choices[0].message.content`; it throws a `RequestError` on non-200, a timeout or a cancel, throws on an empty answer, and never reads `reasoning_content`. Every request opens with a fixed system message (`SYSTEM` in `chat.ts`: what is live, what is designed, never a price or a date for the AI token) and sets `max_tokens`; the message is never shown or counted in the 10. The widget keeps the conversation in component state (gone on reload), sends the last 10 messages, shows "Thinking…" in a polite status region, and on failure (a 30 s timeout is one, set in `chat.ts` through `request.ts`) says so with Retry and a hanzo.chat link; a 429 says to wait a minute. "Open in Hanzo Chat" (`https://hanzo.chat/?q=<last question>`) is always in the dialog. Tests: `src/lib/chat.test.ts`, `e2e/chat.spec.ts` (endpoint mocked with `page.route`).
 
@@ -123,14 +163,32 @@ Checked on 26 Nov 2026 against Hanzo's repos and the public `hanzoai/papers` rep
 | hanzod is one Rust daemon per machine; the post-quantum handshake and ML-DSA validator identities | `hanzoai/node` (public): `daemon/src/main.rs` lines 4 to 10 ("the single unified Hanzo daemon per machine", "One Rust binary for": the Dev runtime, local inference, the opt-in blockchain validator) and `bot` and `team` subsystems built in `main.rs` (lines 189 and 190); `README.md` line 8 ("post-quantum handshake") and line 47 ("ML-DSA-65 identity") |
 | The six pillars and their tags: Live for "Maximum utility per node" (the node operator guide and `hanzoai/node`), Designed for "Multi-intelligence consensus" (HIP-0901, a draft), In progress for agentic commerce (docs.hanzo.ai/docs/agents) and for research (HIP-1334, a draft partly built), Designed for the DAO work board (work.hanzo.network says no bounties are live) | each page named; checked 26 Nov 2026 |
 | "Sovereign per-model chains" is Designed | No public page describes per-model chains. The source is the CTO's redesign handoff spec (`docs/redesign-handoff-spec.md`, branch `feat/network-v2` of hanzo-apps/network). HIP-0024 (https://hips.hanzo.ai/docs/hip-0024-hanzo-sovereign-l1-chain-architecture/) describes only the live chain as a sovereign L1 with its own validator set, so the pillar links the explorer for that half |
-| Phase 0: a Go verifier for the matrix checks, 22 tests | `luxfi/crypto`, `poi/`, on the Hanzo forge (https://git.hanzo.ai/luxfi/crypto/src/branch/main/poi): 22 `func Test` counted from a shallow clone on 26 Nov 2026. No claim of a Rust or Solidity implementation |
+| hanzod's children (Live), the validator mesh (In progress), chain 36963 answering with client hanzod (Live, `web3_clientVersion`), the sovereign L1 (Designed: HIP-0024 specifies it, HIP-0000 says the live chain is not yet one), settlement stages on /network | `hanzoai/node` `daemon/src/main.rs` lines 4 to 10 and README lines 3 to 8; HIP-0024; HIP-0000. Stage roles and P3Q: `docs/proof-of-ai.md`. Designed |
+| /proof-of-ai lifecycle, P3Q maturity boundary, anti-farming rules, cap 2T AI | `docs/proof-of-ai.md` (copy at https://github.com/hanzo-apps/network/blob/main/docs/proof-of-ai.md, public on 29 Nov 2026); the maths lines are the Proof of AI paper. Designed |
+| Phase 0: a Go verifier for the matrix checks, 22 tests | `luxfi/crypto`, `poi/`, on the Hanzo forge (https://forge.hanzo.ai/luxfi/crypto/src/branch/main/poi): 22 `func Test` counted from a shallow clone on 26 Nov 2026. No claim of a Rust or Solidity implementation |
 | /ecosystem entries and tags | Each link loaded and read on 26 Nov 2026. hanzo.vote was opened in a browser: it shows a dashboard that says no address is on record for the Governor (so In progress). work.hanzo.network's board is up; the site's own earlier check found no Hanzo bounties (so Designed). Lux Network and Zoo Labs are tagged Live as sites only; nothing the Lux site says about its chains is repeated as fact. `github.com/luxdao/contracts` is a public repo whose README describes the Lux Governor Protocol, a Safe Zodiac module |
 | Author royalty: prove control of a repository; a ledger; payouts settled by hand | HIP-1000, https://hips.hanzo.ai/docs/hip-1000-author-royalty. The public page gives no percentage, so the site gives none |
+| Node transport: post-quantum handshake, ML-DSA-65 identities (/security, In progress; vendor/lux-node/README.md lines 31-34 calls the handshake's identity a claim, not a proof) | `hanzoai/node` README lines 7 to 9 and 47 to 48, quoted unchanged (raw README, 29 Nov 2026); present tense, build and run steps given. Licence: Hanzo Ecosystem License (source-available) |
+| Security HIPs on /security (0005, 0084, 0085, 0086, 0088, 0098) | Front matter on hanzoskills.com/skills/hip-XXXX/SKILL.md, 29 Nov 2026: all `status: Final`; implementation fields as printed (0005 Rust and Go partial, 0084 Go partial, 0085 and 0086 Go shipped, 0088 Go shipped and Rust none, 0098 none). Our tag: In progress when an implementation is reported, Designed when none. Pages at hips.hanzo.ai/docs/ load (200) |
+| Reporting address security@hanzo.ai | `/.well-known/security.txt` on hanzo.network and hanzo.ai (RFC 9116, 29 Nov 2026); policy hanzo.ai/security. `hanzoai/node` has no SECURITY.md (404) |
+| /roadmap phase gates | Whitepaper sections 9.8 and 10.1 to 10.6 (papers.hanzo.ai/pdfs/hanzo-ai-chain.pdf), matching the P3Q maturity boundary in `docs/proof-of-ai.md` |
+
+| GPU tiers and hourly prices on /deploy | Read live from `GET https://api.hanzo.ai/v1/pricing/gpu` (anonymous; checked 29 Nov 2026: three H100 tiers, 200). Not availability |
+| `hanzo pricing gpu` (works signed out) and `hanzo compute machines --help` | Run as `npx -y hanzo@9.0.3 <command> --help` on 29 Nov 2026 |
+| Launch a machine in the console | https://platform.hanzo.ai/machines and /gpus/pricing, both 200 on 29 Nov 2026 |
+
+| Governance: the HIP lifecycle (Idea, Draft, Review, Last Call of 14 days, Final, Superseded), types, roles, "rough consensus" | HIP-0000, a Living Meta proposal, https://hips.hanzo.ai/docs/hip-0000-hanzo-ai-architecture-framework (the same text as hanzoskills.com/skills/hip-0000/SKILL.md). Only its process section is used; its architecture text (an L2 on Lux, Proof of Compute) disagrees with the rest of this site and is not repeated |
+| Hanzo Vote is In progress; the Work board is Designed | Loaded in a browser on 29 Nov 2026: hanzo.vote says "No address on record for the Governor"; work.hanzo.network shows "0 open tasks" in each of its six areas |
+| DAO treasury is Designed, with no figure | `docs/proof-of-ai.md` and the AI Chain paper abstract set part of the supply aside for the DAO; the amount conflicts with HIP-0001 (1B), so none is printed |
+| /research papers and their dates | The PDFs read on 29 Nov 2026: AI Chain "Working draft: 18 August 2026"; Proof of AI "June 2026". Each sentence is from the abstract. The Oct 2024 Network Whitepaper links to a GitHub raw file the build environment could not load, so it is left off |
+| HIP statuses on /research | Each HIP page, 29 Nov 2026: 0000 Living (Meta); 0001, 0024 and 1000 Final; 0901 and 1334 Draft (Standards Track). HIP-0001's page title is "AI Token - Hanzo's Native Currency" (its address says ai-coin) |
+| `github.com/hanzoai/papers` is the papers' source | Linked as "GitHub" from the papers index; github.com answered 403 to the build environment's proxy, so it was not loaded there |
 
 Left off the site on purpose:
 
 - `hanzo fabric` is a deprecated alias of `hanzo chain`. The site prints `hanzo chain` only, and a test forbids "fabric".
 - Hosted MCP tool counts differ by source (115, 127, 128), so the site prints no count.
+- `/v1/models/providers` (returns bare names such as enso, kai, speech; no source explains them) is not shown.
 - Named hardware tiers, an invite points programme and Phase 1 "early miners" have no source and stay off the site.
 - The token sale (`hanzo-inc/token`) is legal-gated and must not be mentioned.
 
@@ -152,7 +210,7 @@ push to main (hanzo-apps/network, GitHub is home)
 ```
 
 No image and no pod. Cloudflare proxies hanzo.network to the AWS balancer. The
-`@network` link check (all six routes) runs on demand (`pnpm links`), not in CI.
+`@network` link check (every page) runs on demand (`pnpm links`), not in CI.
 
 ## Sign-in and measurement
 
@@ -176,3 +234,32 @@ No image and no pod. Cloudflare proxies hanzo.network to the AWS balancer. The
   in the footer (every page shares it); a page without one gets it fixed to the foot of the window. Theme tokens for every colour and state, 12px buttons in a
   16px card, 13px type.
 - API calls go to api.hanzo.ai/v1 (models, event, tags); the block height comes from api.hanzo.network.
+
+## Providers and marketplace
+
+- `/providers` (`pages/Providers.tsx`): three Tagged rows: `hanzo link` joins the signed-in org's own fleet (In progress: --help read, not run with an account; not a public provider market, earns nothing), a node and, later, a validator (In progress; the current release refuses `hanzo chain up`, quoted), Proof of AI rewards (Designed; no numbers, dates or returns). CTA to `/providers/join` and `CONSOLE_NODES`.
+- `/providers/join` (`pages/ProvidersJoin.tsx`): four steps from `lib/provider-commands.ts` (`npm install -g hanzo`, `hanzo login`, `hanzo link`, `hanzo link status`; no validator step, because the current release refuses `hanzo chain up`). Each was run with `--help` from npm `hanzo` 9.0.3 on 29 Nov 2026. `hanzo.sh` is not printed: it could not be fetched to verify it is a script. `provider-commands.test.ts` holds `public/llms.txt` to every command and forbids "fabric".
+- `/marketplace` (`pages/Marketplace.tsx`, `lib/marketplace.ts`): `loadListings(signal)` reads `MARKETPLACE_SHOP` (10 s deadline). A malformed listing is dropped and counted (`dropped`, shown on the page); an answer without a `listings` array is down. States: loading, live with `asOf`, empty ("No public listings right now"), unavailable. A card links only to the listing's own `/docs/...` path resolved against docs.hanzo.ai; the console has no proven per-listing URL, so only the general `CONSOLE_MARKETPLACE` is linked. Fixture: `e2e/fixtures/marketplace.json` (real answer, 29 Nov 2026).
+- The "How it works" steps on `/marketplace` (hire, accept, deliver, release or dispute; what an org may list) are the summaries of `POST /v1/marketplace/jobs`, `/jobs/{id}/accept`, `/deliver`, `/release`, `/dispute` and `POST /v1/marketplace/listings` in https://api.hanzo.ai/v1/openapi.json (read 29 Nov 2026). The page tags none of it: those calls need an account and were not exercised here.
+
+## Compute backends (audited 29 Nov 2026)
+
+What the site can show is decided by what api.hanzo.ai answers anonymously (production ran hanzo-inc/cloud at aa371943). Read this before adding a compute feature.
+
+| Need | Endpoint | Anonymous? | On the site |
+|---|---|---|---|
+| Machine and GPU inventory, sizes, regions | `/v1/compute/sizes`, `/regions`, `/gpus`, `/machines`, `/fleet` | No (401, org-gated on purpose: hanzoai/cloud `apps/compute/compute.go` 472-486) | Hand-off to `CONSOLE_MACHINES` |
+| Price quotes | `GET /v1/pricing/gpu` | Yes, CORS `*` | `/deploy` shows it live as the published price list, never as stock. `POST /v1/compute/machines` with `dryRun` quotes but needs a key. `/v1/pricing/compute` presets price the "GPU" preset like a CPU size: not used |
+| Provisioning | `POST /v1/compute/machines` | No | Hand-off to the console, or `hanzo compute machines` |
+| Provider registration | none public; `hanzo link` joins the signed-in org's own fleet | No | `/providers/join` prints the commands; nothing pays out |
+| Network-wide compute counts | none (`/v1/ai/router/stats`, `/v1/explorer/indexers` 401; `/v1/platform/fleet` 403) | No | No machine, GPU or provider count anywhere on the site |
+
+## Open blockers and gaps
+
+- **Validators cannot be started.** On 29 Nov 2026 `hanzo chain up testnet` (npm hanzo 9.0.3, after `hanzo host start`) answered `hanzod refused (422): no pinned digest for linux-amd64`: hanzod's release pins no chain build. The site names the command and quotes the refusal; it offers nothing to copy until a release pins one.
+
+- **AI supply conflict (blocker).** The site's design figure is a 2T cap (`docs/proof-of-ai.md`, `supply.ts`); HIP-0001 says 1,000,000,000 AI. Figures are unchanged and labelled Designed; no page remarks on the difference. Hanzo must pick one before anything about supply is called final.
+- **No HTTP 404 status.** Unknown paths render the 404 page (noindex) but answer 200: the ingress serves `index.html` for them (`spaMode`). Every page is now a prerendered file, so the `hanzo-network-static` staticFiles entry in universe `infra/aws/routes/sites.yaml` can set `errorPage404: 404.html` and drop `spaMode`; that is a change to the infra repo, not this one.
+- **Machine marketplace.** There is no public inventory, quote-without-account, provisioning or provider-registration endpoint; `/deploy`, `/providers` and `/providers/join` hand off to platform.hanzo.ai. Build an in-site compute market only after such endpoints exist.
+- **MCP tool count.** `hanzo mcp --help` says 13 HIP-0300 tools; on 26 Nov `tools/list` answered 19; hosted counts differ again. The site prints none.
+- **hanzo.sh installer** is not printed: it could not be fetched from the build sandbox to confirm it serves a script. `npm install -g hanzo` is printed instead.

@@ -57,7 +57,7 @@ export default function Earn() {
       </ul>
       <p className="mt-10 max-w-[60ch] text-muted-foreground">
         Rewards in AI for builders are not designed yet. Mining rewards are for proved compute.{' '}
-        <Link to="/#phases" className={inlineLink}>
+        <Link to="/roadmap" className={inlineLink}>
           Activation phases
         </Link>
       </p>

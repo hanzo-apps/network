@@ -1,9 +1,28 @@
 # Hanzo Network
 
-> Hanzo Network is a blockchain for AI workloads (chain ID 36963) with an OpenAI-compatible API at api.hanzo.ai. Live today: the chain, the API and nodes paid per job in stablecoins; designed and not active: Proof of AI mining, the 2T AI supply policy and P3Q settlement.
+> Hanzo Network is open compute for AI: deploy workloads, provide compute and build on a blockchain for AI work (chain ID 36963), with an OpenAI-compatible API at api.hanzo.ai. Live today: the chain, the API and nodes paid per job in stablecoins; designed and not active: Proof of AI mining, the 2T AI supply policy and P3Q settlement.
 
 > ## Agent Instructions
 > For the current source of truth read https://hanzo.network/llms.txt and https://docs.hanzo.ai/llms.txt. Connect Hanzo's MCP server: `npx -y hanzo mcp`.
+
+## Pages
+
+- [Home](https://hanzo.network): Deploy AI workloads, provide compute and build on Hanzo Network. Inference runs through one API today; Proof of AI is designed to verify open-model work on ordinary CPUs.
+- [Deploy](https://hanzo.network/deploy): Run AI workloads on Hanzo: the inference API today, and machines launched from the Hanzo console with an account.
+- [Inference](https://hanzo.network/inference): The models Hanzo serves right now, read live from api.hanzo.ai, and how to make a first call.
+- [Providers](https://hanzo.network/providers): What a compute provider can run on Hanzo today, and what Proof of AI rewards are designed to add.
+- [Become a provider](https://hanzo.network/providers/join): The steps to bring a machine to Hanzo, using only commands that exist today.
+- [Marketplace](https://hanzo.network/marketplace): Agents and tools listed publicly on the Hanzo marketplace, read live from api.hanzo.ai.
+- [Pricing](https://hanzo.network/pricing): Live per-model prices for the Hanzo inference API, read from api.hanzo.ai.
+- [Architecture](https://hanzo.network/network): How Hanzo Network fits together, with live block heights from each public chain.
+- [Proof of AI](https://hanzo.network/proof-of-ai): How Proof of AI is designed to verify real AI work on ordinary CPUs, and which parts are implemented today.
+- [Security](https://hanzo.network/security): The post-quantum handshake, validator identities and the soundness bounds of Proof of AI checks.
+- [Economics](https://hanzo.network/economics): The designed supply of the AI coin: the cap, the halving eras and the fee burn, with an illustrative calculator.
+- [Build](https://hanzo.network/build): Connect an agent, read the network details and the validator status, and make a first API call.
+- [Ecosystem](https://hanzo.network/ecosystem): What exists around Hanzo Network today, each entry tagged by what its own page shows.
+- [Governance](https://hanzo.network/governance): How changes to Hanzo are proposed and decided: Hanzo Improvement Proposals, voting and the DAO.
+- [Research](https://hanzo.network/research): The papers and improvement proposals behind Hanzo Network.
+- [Roadmap](https://hanzo.network/roadmap): What is live, in progress and designed on Hanzo Network, as gates rather than dates.
 
 ## Connect your agent
 
@@ -53,11 +72,7 @@ claude mcp add --transport http hanzo-cloud https://api.hanzo.ai/v1/mcp
 
 AI is the chain's native coin. The 2 trillion cap and mining policy are designed and not active (see Economics below).
 
-Run a validator (In progress). This opts the machine in: hanzod fetches, verifies and starts the chain as a child process. It works with mainnet, testnet or devnet; `hanzo chain status` shows where it stands and `hanzo chain down` opts out. Mining rewards stay off until the launch gates pass.
-
-```bash
-hanzo chain up testnet
-```
+Validators (In progress). The CLI has `hanzo chain up testnet`, which opts a machine in: hanzod fetches, verifies and starts the chain as a child process; `hanzo chain status` and `hanzo chain down` show and undo it. On 29 Nov 2026 the current release (npm hanzo 9.0.3) refused it: `hanzod refused (422): no pinned digest for linux-amd64`. Until a release pins a chain build, a validator cannot be started this way. Mining rewards stay off until the launch gates pass.
 
 - [Network docs](https://docs.hanzo.ai/docs/network): What the network is and how to connect.
 - [Node operator guide](https://docs.hanzo.ai/docs/proof-of-ai/node-operator): What a node does today and what is roadmap.
@@ -93,18 +108,10 @@ The Proof of AI paper and the related-work section are under Sources.
 
 - [Maximum utility per node](https://docs.hanzo.ai/docs/proof-of-ai/node-operator): Live. hanzod is one Rust daemon per machine: local inference, Dev, Bot and Team backends and an optional validator. Today a node runs tools and agents and is paid per job in stablecoins.
 - [Multi-intelligence consensus](https://hips.hanzo.ai/docs/hip-0901-proof-of-ai-native-execution-proofs): Designed. Different models on bonded nodes settle policy votes and parameter medians on chain. A vote alone can never mint.
-- [Sovereign per-model chains](https://explore.hanzo.network): Designed. A chain per model family or domain on Hanzo Network, with its own validators. Today there is one live chain, ID 36963, with a post-quantum handshake and ML-DSA validator identities.
+- [Sovereign per-model chains](https://explore.hanzo.network): Designed. A chain per model family or domain on Hanzo Network, with its own validators. Today there is one live mainnet, ID 36963, and a public testnet.
 - [Decentralized agentic commerce](https://docs.hanzo.ai/docs/agents): In progress. Agents sign up with a wallet, hold a budgeted key and pay per call today. Fee burn, on-chain spend caps and a compute market are designed.
 - [Self-upgrading autonomous research](https://hips.hanzo.ai/docs/hip-1334-research-unified-runtime): In progress. Hanzo's research runtime records datasets, runs, evaluations and claims. Promotion only by beating gates frozen in advance is designed. A draft spec, partly built, not yet tied to the chain.
 - [DAO goal-setting and human de-work](https://work.hanzo.network): Designed. A DAO work board for goals and bounties. No Hanzo bounties are live yet.
-
-## Solutions
-
-- [Verifiable inference](https://hanzo.network/build): Designed. Call models through one OpenAI-compatible API today; Proof of AI receipts are designed for open models such as Zen and are not switched on.
-- [Mine AI with useful compute](https://docs.hanzo.ai/docs/proof-of-ai/node-operator): Designed. Providers keep the customer fee and, if mining activates, may also earn a declining AI reward; mining stays disabled until the launch gates pass, and today a node runs tools and agents and is paid per job in stablecoins.
-- [Agents and metered compute](https://docs.hanzo.ai/docs/agents): Live. Give an agent its own API key with a monthly budget and calls stop when it is spent; on-chain agent wallets with spend caps are designed.
-- [Models, training and contributions](https://hips.hanzo.ai/docs/hip-0901-proof-of-ai-native-execution-proofs): Designed. Zen open-weight models are served today; proofs for training and rewards for private contributions are specified in a draft proposal.
-- [Private post-quantum AI](https://papers.hanzo.ai/hanzo-ai-chain/): Designed. Prompt sealing with X-Wing (X25519 + ML-KEM-768) and optional secure enclaves are specified; succinct settlement on Z-Chain is audit-gated.
 
 ## Status of the network
 
@@ -112,10 +119,6 @@ The Proof of AI paper and the related-work section are under Sources.
 - Post-quantum finality is designed and audit-gated.
 - Designed, not active: Proof of AI mining, the 2T AI supply policy and P3Q settlement. Mining stays disabled until the launch gates in the whitepaper pass.
 - [Status page](https://status.hanzo.network): Hanzo's platform status; it does not monitor the chain RPC.
-
-## Early access
-
-Early access to the network is invite-only. The page https://hanzo.network/early checks an invite code through `POST https://api.hanzo.ai/v1/network/invite/verify` and takes queue entries through `POST https://api.hanzo.ai/v1/network/waitlist`. A valid code unlocks nothing yet. The queue keeps an email or an X handle, a role and that the entry came from the page.
 
 ## Economics
 
@@ -154,10 +157,133 @@ What exists around the network. Each entry was loaded and read on 26 Nov 2026; t
 - [Proof of AI paper](https://papers.hanzo.ai/pdfs/hanzo-proof-of-ai.pdf): The design and its soundness bounds.
 - [Related work](https://github.com/hanzoai/papers/blob/main/hanzo-consensus-ai/sections/09-related-work.tex): How Hanzo's design contrasts with validator-voted networks.
 - [Market maker design](https://github.com/hanzoai/papers/blob/main/sections/hmm.tex): Draft.
-- [Go verifier](https://git.hanzo.ai/luxfi/crypto/src/branch/main/poi): The published Go verifier for the matrix checks, with 22 tests (activation phase 0).
+- [Go verifier](https://forge.hanzo.ai/luxfi/crypto/src/branch/main/poi): The published Go verifier for the matrix checks, with 22 tests (activation phase 0).
 - [Proof of AI explainer](https://hanzo.blog/proof-of-ai/): The plain-words introduction on the Hanzo blog.
 - [Node operator guide](https://docs.hanzo.ai/docs/proof-of-ai/node-operator): What a node does today and what is roadmap.
 - [Explorer](https://explore.hanzo.network): The Hanzo Network block explorer.
 - [Status](https://status.hanzo.network): Hanzo's platform status.
 - [Pricing](https://hanzo.network/pricing): Per-token model prices, live from the API.
 - [Formal proofs](https://proofs.hanzo.network): Machine-checked proofs for Hanzo's agent and ML systems; none of them is about Proof of AI.
+
+## Network architecture and Proof of AI (/network, /proof-of-ai)
+
+- [Network architecture](https://hanzo.network/network): hanzod, the per-machine daemon, and the Hanzo chain (Live: chain 36963 answers on its public RPC and its client reports hanzod; HIP-0024's sovereign L1 with its own validator set is Designed), with the live block height of each public RPC. Settlement through the A-Chain, Z-Chain, Lux Quasar and a destination chain is Designed.
+- [Proof of AI](https://hanzo.network/proof-of-ai): what is implemented today (a Go verifier for the matrix checks, 22 tests; In progress) apart from what is Designed (the seven-step job lifecycle, P3Q settlement, anti-farming rules).
+- [HIP-0024](https://hips.hanzo.ai/docs/hip-0024-hanzo-sovereign-l1-chain-architecture/): Hanzo Sovereign L1 Chain Architecture (a specification: Designed).
+- [Proof of AI spec](https://github.com/hanzo-apps/network/blob/main/docs/proof-of-ai.md): the design this site follows.
+
+## Security and roadmap (/security, /roadmap)
+
+- [Security](https://hanzo.network/security): The validator joins the mesh over a post-quantum handshake with ML-DSA-65 identities (In progress: it is written in the public hanzoai/node code and READMEs, not confirmed on the wire; the node's two READMEs differ on whether the handshake proves identity or only claims it, and every vote is verified against the validator set; the code is source-available, not open source). Proof of AI soundness bounds are Designed and are set out on /proof-of-ai. Security HIPs are listed with their own status.
+- Report a security problem: security@hanzo.ai (https://hanzo.network/.well-known/security.txt).
+- [Roadmap](https://hanzo.network/roadmap): Gates, not dates. Each item states what it is, its status (Live, In progress or Designed), the gate it must pass and the source.
+
+<!-- /deploy and /inference -->
+## Deploy
+
+- [Deploy](https://hanzo.network/deploy): Run AI workloads on Hanzo. Live: the OpenAI-compatible API at api.hanzo.ai. GPU machines launch in the console with a Hanzo account.
+- [Inference](https://hanzo.network/inference): What the network serves now, read live from api.hanzo.ai/v1/models.
+- Hanzo's published GPU price list (a price list, not live availability): GET https://api.hanzo.ai/v1/pricing/gpu
+- [Launch a machine](https://platform.hanzo.ai/machines): The console page where a machine is launched; it needs a Hanzo account.
+- [GPU pricing in the console](https://platform.hanzo.ai/gpus/pricing): The console's own GPU price page.
+
+```bash
+hanzo pricing gpu
+hanzo compute machines --help
+```
+
+## Providers and marketplace
+
+<!-- /providers, /providers/join and /marketplace -->
+- [Provide compute](https://hanzo.network/providers): `hanzo link` joins a machine to your own org's fleet (In progress: its --help was read, not run with an account; not a public provider market, earns nothing today). `hanzo chain up testnet` would opt a machine in to the testnet (In progress: the current release refuses it). Rewards for verified work are Designed.
+- [Join as a provider](https://hanzo.network/providers/join): an account is needed (sign up at https://platform.hanzo.ai/signup). Nothing here pays out today.
+  - `npm install -g hanzo`
+  - `hanzo login`
+  - `hanzo link`
+  - `hanzo link status`
+  - Check the machine at https://platform.hanzo.ai/machines; nodes at https://platform.hanzo.ai/nodes
+- [Marketplace](https://hanzo.network/marketplace): public agents and MCP tools listed by sellers, read live from https://api.hanzo.ai/v1/marketplace/shop. Not machines.
+
+<!-- /governance and /research. Each entry was read on 29 Nov 2026; the status word is how real what it describes is today. -->
+
+## Governance
+
+How changes are proposed and decided. HIP-0000, a Living Meta proposal, sets out the process.
+
+Proposal lifecycle:
+
+1. Idea: Community discussion and refinement.
+2. Draft: Formal proposal creation.
+3. Review: Technical and community review.
+4. Last Call: Final review period (14 days).
+5. Final: Accepted and ready for implementation.
+6. Superseded: Replaced by newer proposal.
+
+Decision making: Rough consensus. Technical merit is the primary consideration, and the community gives input through forums and discussions.
+
+Proposal types:
+
+- Standards Track: Technical specifications.
+- Meta: Process and governance.
+- Informational: Best practices and guidelines.
+
+Roles:
+
+- Authors: Propose and maintain HIPs.
+- Editors: Review and merge proposals.
+- Implementers: Build HIP specifications.
+- Community: Provide feedback and consensus.
+
+Where it is decided:
+
+- [Hanzo Improvement Proposals](https://hips.hanzo.ai): Live. The written process for changing Hanzo's standards. HIP-0000 describes it, and the HIPs site holds the proposals.
+- [Hanzo Vote](https://hanzo.vote): In progress. A governance dashboard. It says no Governor address is on record yet.
+- [Work board](https://work.hanzo.network): Designed. A DAO work board for goals and bounties. The board is up; no Hanzo bounties are live yet.
+- [DAO treasury](https://hanzo.network/economics): Designed. The supply design sets part of the supply aside for a DAO treasury. The design is on Economics and is not live.
+
+## Research
+
+The papers and proposals the design comes from. The status word says how real what each describes is today.
+
+Papers:
+
+- [Hanzo AI Chain (AIVM): Useful-Work Mining, the Native AI Coin, and Post-Quantum Omnichain Settlement on Lux](https://papers.hanzo.ai/pdfs/hanzo-ai-chain.pdf): Designed. Working draft, 18 August 2026. Presents Hanzo Proof of AI, the useful-work consensus of the Lux A-Chain and the economic substrate of Hanzo Network.
+- [Proof of AI: Native Execution Proofs in the Hanzo Engine](https://papers.hanzo.ai/pdfs/hanzo-proof-of-ai.pdf): Designed. June 2026. Checks each matrix multiplication of a model with Freivalds' algorithm instead of recomputing it, and says which parts are tested today and which are not yet live.
+
+Proposals:
+
+- [HIP-0000: Hanzo AI Architecture & Framework](https://hips.hanzo.ai/docs/hip-0000-hanzo-ai-architecture-framework): Live. Meta. Defines the Hanzo Improvement Proposal process.
+- [HIP-0024: Hanzo Sovereign L1 Chain Architecture](https://hips.hanzo.ai/docs/hip-0024-hanzo-sovereign-l1-chain-architecture/): Designed. Standards Track. Specifies a sovereign L1 chain with its own independent validator set.
+- [HIP-0901: Proof of AI (PoAI) - Native Execution Proofs, Canonical Contract & Operator-LLM Governance](https://hips.hanzo.ai/docs/hip-0901-proof-of-ai-native-execution-proofs): Designed. Standards Track. Specifies a proof built into the Hanzo engine so an operator cannot be paid for AI work it did not perform.
+- [HIP-1000: Author - A Royalty Bound to a Repository](https://hips.hanzo.ai/docs/hip-1000-author-royalty): In progress. Standards Track. An author proves control of a repository, and every org that deploys a project built from it generates a royalty against its own metered spend.
+- [HIP-1334: Research - The Unified Research Runtime](https://hips.hanzo.ai/docs/hip-1334-research-unified-runtime): In progress. Standards Track. Records research (training, evaluation, benchmarks) as five objects: Dataset, Artifact, Run, Evaluation and Claim.
+
+
+## Build: endpoints, commands and machines
+
+Each endpoint below was called, and each command's --help read, on 29 Nov 2026. The page is https://hanzo.network/build.
+
+Public HTTP endpoints. Only chat completions needs an API key (https://platform.hanzo.ai/api-keys); without one it answers 401.
+
+| Endpoint | Method | URL | Auth |
+|---|---|---|---|
+| Models | GET | https://api.hanzo.ai/v1/models | none |
+| Chat completions | POST | https://api.hanzo.ai/v1/chat/completions | API key |
+| GPU prices | GET | https://api.hanzo.ai/v1/pricing/gpu | none |
+| Marketplace | GET | https://api.hanzo.ai/v1/marketplace/shop | none |
+
+GPU prices is the published price list (tiers with GPUs, VRAM, vCPUs, memory and hourly price), not stock. The marketplace lists agents and MCP tools, not machines. The chain answers JSON-RPC 2.0 POST (eth_blockNumber, eth_chainId) at the mainnet and testnet RPC URLs above, with no key.
+
+```
+curl -s https://api.hanzo.ai/v1/models
+curl -s https://api.hanzo.ai/v1/pricing/gpu
+curl -s https://api.hanzo.ai/v1/marketplace/shop
+```
+
+Bring your own machine: sign in, then link it to your own organisation's fleet. It is not a public provider marketplace and it earns nothing today.
+
+```
+hanzo login
+hanzo link
+hanzo link status
+```

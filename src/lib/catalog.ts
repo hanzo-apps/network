@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { MODELS_URL } from './links'
 import { request } from './request'
 
@@ -79,7 +79,10 @@ export async function fetchModels(signal?: AbortSignal): Promise<Model[]> {
   const res = await request(MODELS_URL, { signal }, WAIT_MS)
   const body = (await res.json()) as { data?: Raw[] }
   if (!Array.isArray(body.data)) throw new Error('bad models response')
-  return body.data.filter((r) => !r.id.endsWith(':batch')).map(toModel)
+  const models = body.data.filter((r) => !r.id.endsWith(':batch')).map(toModel)
+  // An empty catalog is not "0 models, live": nothing was served, so nothing is claimed.
+  if (models.length === 0) throw new Error('empty models response')
+  return models
 }
 
 export function price(n: number, free = false) {
@@ -142,27 +145,49 @@ export function countModels(models: Model[]) {
   return { models: rows.length, zen: rows.filter((r) => r.ids.some(isZen)).length }
 }
 
-let catalog: Promise<Model[]> | undefined
+/** Distinct per-token models by lab (aliases merged), Hanzo first, then most models, then A-Z. Models with no named lab are left out. */
+export function byLab(models: Model[]): { lab: string; count: number }[] {
+  const count = new Map<string, number>()
+  for (const r of group(perToken(models))) if (r.lab) count.set(r.lab, (count.get(r.lab) ?? 0) + 1)
+  return [...count]
+    .map(([lab, n]) => ({ lab, count: n }))
+    .sort((a, b) => Number(b.lab === 'Hanzo') - Number(a.lab === 'Hanzo') || b.count - a.count || a.lab.localeCompare(b.lab))
+}
 
-/** The catalog, fetched once for the whole page however many callers ask. A failure is forgotten so the next call tries again. */
-export function loadModels(): Promise<Model[]> {
-  catalog ??= fetchModels().catch((e) => {
-    catalog = undefined
-    throw e
-  })
+/** The catalog and the moment its answer arrived (not the moment a page asked for it). */
+export type Catalog = { models: Model[]; at: Date }
+
+let catalog: Promise<Catalog> | undefined
+
+/** The catalog, fetched once for the whole page however many callers ask; `at` is set when the answer arrived. A failure is forgotten so the next call tries again. */
+export function loadModels(): Promise<Catalog> {
+  catalog ??= fetchModels()
+    .then((models) => ({ models, at: new Date() }))
+    .catch((e) => {
+      catalog = undefined
+      throw e
+    })
   return catalog
 }
 
-export type Counts = { status: 'loading' } | { status: 'live'; models: number; zen: number } | { status: 'down' }
+export type CatalogState =
+  | { status: 'loading' }
+  | { status: 'live'; models: Model[]; at: Date; counts: ReturnType<typeof countModels> }
+  | { status: 'down' }
 
-/** loading until the catalog answers, then live with the counts or down. Waits for the page to finish loading before asking, so it never competes with first paint. */
-export function useCounts(): Counts {
-  const [state, setState] = useState<Counts>({ status: 'loading' })
+/**
+ * The one catalog hook: loading until the catalog answers, then live (the models, when the answer arrived, the counts) or down.
+ * `retry` asks again. Waits for the page to finish loading before asking, so it never competes with first paint.
+ */
+export function useCatalog(): CatalogState & { retry: () => void } {
+  const [state, setState] = useState<CatalogState>({ status: 'loading' })
+  const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     let gone = false
+    setState({ status: 'loading' })
     const ask = () =>
       loadModels().then(
-        (m) => gone || setState({ status: 'live', ...countModels(m) }),
+        ({ models, at }) => gone || setState({ status: 'live', models, at, counts: countModels(models) }),
         () => gone || setState({ status: 'down' }),
       )
     if (document.readyState === 'complete') ask()
@@ -171,6 +196,7 @@ export function useCounts(): Counts {
       gone = true
       window.removeEventListener('load', ask)
     }
-  }, [])
-  return state
+  }, [attempt])
+  const retry = useCallback(() => setAttempt((n) => n + 1), [])
+  return { ...state, retry }
 }

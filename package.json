@@ -6,13 +6,14 @@
   "packageManager": "pnpm@12.12.1",
   "scripts": {
     "dev": "NODE_OPTIONS='--no-warnings' vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "lint": "eslint .",
     "typecheck": "node_modules/tsgo/bin/tsc --noEmit --incremental false -p tsconfig.app.json && node_modules/tsgo/bin/tsc --noEmit --incremental false -p tsconfig.node.json",
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "links": "playwright test --grep @network"
+    "links": "playwright test --grep @network",
+    "endpoints": "playwright test e2e/endpoints.spec.ts --grep @network"
   },
   "dependencies": {
     "@hanzo/event": "0.3.66",

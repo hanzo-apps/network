@@ -38,3 +38,17 @@ test('significant keeps the first digits and drops the rest', () => {
   expect(significant(1234567, 3)).toBe('1,230,000')
   expect(() => significant(NaN, 3)).toThrow(RangeError)
 })
+
+test('asOf names a read time in UTC, to the second', async () => {
+  const { asOf } = await import('./format')
+  expect(asOf(new Date(Date.UTC(2026, 10, 29, 14, 5, 9, 700)))).toBe('2026-11-29 14:05:09 UTC')
+  expect(() => asOf(new Date('nope'))).toThrow(RangeError)
+})
+
+test('usd writes dollars with two decimals and refuses a non-number', async () => {
+  const { usd } = await import('./format')
+  expect(usd(3.48)).toBe('$3.48')
+  expect(usd(13.9)).toBe('$13.90')
+  expect(usd(1234.5)).toBe('$1,234.50')
+  expect(() => usd(Number.NaN)).toThrow(RangeError)
+})
