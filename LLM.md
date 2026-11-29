@@ -1,6 +1,6 @@
 # hanzo.network
 
-The site for Hanzo Network: the blockchain for global intelligence (hanzo.network). Five pages today (`/`, `/build`, `/economics`, `/ecosystem`, `/pricing`), listed in `src/lib/routes.ts`; more are added there and in `src/pages/index.ts`. An unknown path is a real 404 page.
+The site for Hanzo Network (hanzo.network): the open-compute portal. Deploy, Provide, Build first; the network, its research and governance behind them. Sixteen pages, listed once in `src/lib/routes.ts` and wired in `src/pages/index.ts`: `/`, `/deploy`, `/inference`, `/providers`, `/providers/join`, `/marketplace`, `/pricing`, `/network`, `/proof-of-ai`, `/security`, `/economics`, `/build`, `/ecosystem`, `/governance`, `/research`, `/roadmap`. An unknown path is a real 404 page. The header (`lib/menu.ts`) groups them as Compute, Network, Developers, Ecosystem, Resources, with a permanent Foundation link (zoo.ngo; it claims nothing about Zoo and Hanzo) and an outlined Console action (platform.hanzo.ai).
 
 ## Stack
 
@@ -122,7 +122,7 @@ How each is held in CI: `src/components/build/commands.test.ts` pins every comma
 
 ## `/early` (removed)
 
-The invite gate (code check, queue, `lib/invite.ts`, `components/early/`, `pages/Early.tsx`, `lib/auction.ts`, the `INVITE_VERIFY`, `WAITLIST`, `TOKEN_PURCHASE` and `TOKEN_AUCTION_URL` constants, `e2e/early.spec.ts`) was removed: the site is the open-compute portal and nothing is unlocked by a code. `/early` redirects to `/` (a client `Navigate`, replace). `lib/early.ts` (`EARLY`, `INVITE_LABEL`) still exists only until Nav and Hero stop importing it; no page may print "invite code" (`scripts/check.mjs` fails a prerendered page that does). The two `/v1/network/*` endpoints are not called and `llms.txt` does not name them.
+The invite gate (code check, queue, `lib/invite.ts`, `components/early/`, `pages/Early.tsx`, `lib/auction.ts`, the `INVITE_VERIFY`, `WAITLIST`, `TOKEN_PURCHASE` and `TOKEN_AUCTION_URL` constants, `e2e/early.spec.ts`) was removed: the site is the open-compute portal and nothing is unlocked by a code. `/early` redirects to `/` (a client `Navigate`, replace). `lib/early.ts` is gone too; no page may print "invite code" (`scripts/check.mjs` fails a prerendered page that does). The two `/v1/network/*` endpoints are not called and `llms.txt` does not name them.
 
 ## Routes, redirects and prerendering
 
@@ -239,9 +239,29 @@ No image and no pod. Cloudflare proxies hanzo.network to the AWS balancer. The
   16px card, 13px type.
 - API calls go to api.hanzo.ai/v1 (models, event, tags); the block height comes from api.hanzo.network.
 
-## Providers and marketplace (ws/providers; the integrator wires the routes)
+## Providers and marketplace
 
 - `/providers` (`pages/Providers.tsx`): three Tagged rows: `hanzo link` joins the signed-in org's own fleet (Live; not a public provider market, earns nothing), `hanzo chain up testnet` (In progress, as /build tags it), Proof of AI rewards (Designed; no numbers, dates or returns). CTA to `/providers/join` and `CONSOLE_NODES`.
 - `/providers/join` (`pages/ProvidersJoin.tsx`): five steps from `lib/provider-commands.ts` (`npm install -g hanzo`, `hanzo login`, `hanzo link`, `hanzo link status`, `VALIDATOR_COMMAND` re-exported from /build's commands). Each was run with `--help` from npm `hanzo` 9.0.3 on 29 Nov 2026. `hanzo.sh` is not printed: it could not be fetched to verify it is a script. `provider-commands.test.ts` holds `public/llms.txt` to every command and forbids "fabric".
 - `/marketplace` (`pages/Marketplace.tsx`, `lib/marketplace.ts`): `loadListings(signal)` reads `MARKETPLACE_SHOP` (10 s deadline). A malformed listing is dropped and counted (`dropped`, shown on the page); an answer without a `listings` array is down. States: loading, live with `asOf`, empty ("No public listings right now"), unavailable. A card links only to the listing's own `/docs/...` path resolved against docs.hanzo.ai; the console has no proven per-listing URL, so only the general `CONSOLE_MARKETPLACE` is linked. Fixture: `e2e/fixtures/marketplace.json` (real answer, 29 Nov 2026).
 - The "How it works" steps on `/marketplace` (hire, accept, deliver, release or dispute; what an org may list) are the summaries of `POST /v1/marketplace/jobs`, `/jobs/{id}/accept`, `/deliver`, `/release`, `/dispute` and `POST /v1/marketplace/listings` in https://api.hanzo.ai/v1/openapi.json (read 29 Nov 2026). The page tags none of it: those calls need an account and were not exercised here.
+
+## Compute backends (audited 29 Nov 2026)
+
+What the site can show is decided by what api.hanzo.ai answers anonymously (production ran hanzo-inc/cloud at aa371943). Read this before adding a compute feature.
+
+| Need | Endpoint | Anonymous? | On the site |
+|---|---|---|---|
+| Machine and GPU inventory, sizes, regions | `/v1/compute/sizes`, `/regions`, `/gpus`, `/machines`, `/fleet` | No (401, org-gated on purpose: hanzoai/cloud `apps/compute/compute.go` 472-486) | Hand-off to `CONSOLE_MACHINES` |
+| Price quotes | `GET /v1/pricing/gpu` | Yes, CORS `*` | `/deploy` shows it live as the published price list, never as stock. `POST /v1/compute/machines` with `dryRun` quotes but needs a key. `/v1/pricing/compute` presets price the "GPU" preset like a CPU size: not used |
+| Provisioning | `POST /v1/compute/machines` | No | Hand-off to the console, or `hanzo compute machines` |
+| Provider registration | none public; `hanzo link` joins the signed-in org's own fleet | No | `/providers/join` prints the commands; nothing pays out |
+| Network-wide compute counts | none (`/v1/ai/router/stats`, `/v1/explorer/indexers` 401; `/v1/platform/fleet` 403) | No | No machine, GPU or provider count anywhere on the site |
+
+## Open blockers and gaps
+
+- **AI supply conflict (blocker).** The site's design figure is a 2T cap (`docs/proof-of-ai.md`, `supply.ts`); HIP-0001 says 1,000,000,000 AI. Figures are unchanged and labelled Designed; no page remarks on the difference. Hanzo must pick one before anything about supply is called final.
+- **No HTTP 404 status.** Unknown paths render the 404 page (noindex) but answer 200: the ingress serves `index.html` for them (`spaMode`). Every page is now a prerendered file, so the `hanzo-network-static` staticFiles entry in universe `infra/aws/routes/sites.yaml` can set `errorPage404: 404.html` and drop `spaMode`; that is a change to the infra repo, not this one.
+- **Machine marketplace.** There is no public inventory, quote-without-account, provisioning or provider-registration endpoint; `/deploy`, `/providers` and `/providers/join` hand off to platform.hanzo.ai. Build an in-site compute market only after such endpoints exist.
+- **MCP tool count.** `hanzo mcp --help` says 13 HIP-0300 tools; on 26 Nov `tools/list` answered 19; hosted counts differ again. The site prints none.
+- **hanzo.sh installer** is not printed: it could not be fetched from the build sandbox to confirm it serves a script. `npm install -g hanzo` is printed instead.
