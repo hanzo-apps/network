@@ -9,12 +9,12 @@ for (const colorScheme of ['light', 'dark'] as const) {
   })
 }
 
-test('providers says what is live, in progress and designed', async ({ page }) => {
+test('providers says what is in progress and what is designed', async ({ page }) => {
   await page.goto('/providers')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   const cards = page.locator('#ways li')
   await expect(cards).toHaveCount(3)
-  await expect(cards.nth(0)).toContainText('Live')
+  await expect(cards.nth(0)).toContainText('In progress')
   await expect(cards.nth(0)).toContainText('earns nothing today')
   await expect(cards.nth(0)).toContainText('not a public provider market')
   await expect(cards.nth(1)).toContainText('hanzo chain up testnet')

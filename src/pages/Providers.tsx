@@ -13,7 +13,7 @@ type Row = { tag: Status; title: string; body: React.ReactNode; command?: string
 
 const ROWS: Row[] = [
   {
-    tag: 'Live',
+    tag: 'In progress',
     title: 'Bring your own machine to your org',
     body: (
       <>

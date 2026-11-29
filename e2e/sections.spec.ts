@@ -39,7 +39,7 @@ const tags = (root: Locator) => root.locator('span.h-6.rounded-full')
 test.describe('Three ways in', () => {
   const WAYS = [
     { title: 'Deploy', link: 'Deploy on Hanzo', href: '/deploy', tags: ['Live'] },
-    { title: 'Provide', link: 'Provide compute', href: '/providers', tags: ['Live', 'Designed'] },
+    { title: 'Provide', link: 'Provide compute', href: '/providers', tags: ['In progress', 'Designed'] },
     { title: 'Build', link: 'Start building', href: '/build', tags: ['Live', 'In progress'] },
   ]
 
@@ -96,7 +96,8 @@ test.describe('Architecture', () => {
   test('the chain is named from networks.ts and Proof of AI is not written as live', async ({ page }) => {
     await page.goto('/')
     const s = section(page, 'architecture')
-    await expect(s).toContainText('chain 36963')
+    await expect(s).toContainText(/chain 36963/i)
+    await expect(s).not.toContainText('sovereign')
     await expect(item(s, 'Proof of AI settlement')).toContainText('Rewards stay off until the launch gates pass')
     await expect(s.getByText(/subnet|fabric|open[- ]source/i)).toHaveCount(0)
   })

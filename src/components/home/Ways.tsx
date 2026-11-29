@@ -24,7 +24,7 @@ const WAYS: Way[] = [
     to: '/providers',
     cta: 'Provide compute',
     lines: [
-      { tag: 'Live', text: "Bring your own machine into your organization's fleet. It earns nothing yet." },
+      { tag: 'In progress', text: "Bring your own machine into your organization's fleet. It earns nothing yet." },
       { tag: 'Designed', text: 'Proof of AI rewards for providers, once the launch gates pass.' },
     ],
   },
