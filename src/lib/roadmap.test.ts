@@ -34,7 +34,7 @@ test('the security HIPs link to constants, with a status word of ours', () => {
   for (const h of SECURITY_HIPS) {
     expect(urls).toContain(h.href)
     expect(['Live', 'In progress', 'Designed']).toContain(h.tag)
-    expect(h.hipStatus).toBe('Final')
+    expect(JSON.stringify(h), "a HIP's own status word is not one of ours").not.toMatch(/\b(Final|Draft|Living|Last Call|Withdrawn)\b/)
   }
 })
 

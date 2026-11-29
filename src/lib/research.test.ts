@@ -21,14 +21,11 @@ test('every entry has a status word, a title, one sentence and an address that i
   expect(new Set(ITEMS.map((e) => e.href)).size).toBe(ITEMS.length)
 })
 
-test('each HIP shows the status its page shows', () => {
-  const status = (n: string) => HIP_ENTRIES.find((h) => h.name.startsWith(n))!.meta
-  expect(status('HIP-0000')).toBe('Living, Meta')
-  expect(status('HIP-0001')).toBe('Final, Standards Track')
-  expect(status('HIP-0024')).toBe('Final, Standards Track')
-  expect(status('HIP-0901')).toBe('Draft, Standards Track')
-  expect(status('HIP-1000')).toBe('Final, Standards Track')
-  expect(status('HIP-1334')).toBe('Draft, Standards Track')
+test('each HIP shows its type, and never its own status word: the site has three (Live, In progress, Designed)', () => {
+  for (const h of HIP_ENTRIES) {
+    expect(['Meta', 'Standards Track']).toContain(h.meta)
+    expect(JSON.stringify(h)).not.toMatch(/\b(Final|Draft|Living|Last Call|Withdrawn)\b/)
+  }
 })
 
 test('a designed thing is not written as live, and no figure, sale or date beyond a paper’s own appears', () => {

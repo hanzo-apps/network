@@ -30,12 +30,12 @@ export const PAPERS: Item[] = [
  * the tag is how real the thing is. HIP-0001 is held at Designed: its supply differs from the whitepaper's, and no figure is printed here.
  */
 export const HIP_ENTRIES: Item[] = [
-  { tag: 'Live', name: 'HIP-0000: Hanzo AI Architecture & Framework', meta: 'Living, Meta', text: 'Outlines the Hanzo AI architecture and the Hanzo Improvement Proposal process.', host: 'hips.hanzo.ai', href: HIP_0000 },
-  { tag: 'Designed', name: "HIP-0001: AI Token - Hanzo's Native Currency", meta: 'Final, Standards Track', text: "Defines the AI token, Hanzo's native currency. Its supply differs from the whitepaper's design, and neither is live.", host: 'hips.hanzo.ai', href: HIP_0001 },
-  { tag: 'Live', name: 'HIP-0024: Hanzo Sovereign L1 Chain Architecture', meta: 'Final, Standards Track', text: 'Hanzo operates as a sovereign L1 chain with its own independent validator set.', host: 'hips.hanzo.ai', href: HIP_0024 },
-  { tag: 'Designed', name: 'HIP-0901: Proof of AI (PoAI) - Native Execution Proofs, Canonical Contract & Operator-LLM Governance', meta: 'Draft, Standards Track', text: 'Specifies a proof built into the Hanzo engine so an operator cannot be paid for AI work it did not perform.', host: 'hips.hanzo.ai', href: HIP_0901 },
-  { tag: 'In progress', name: 'HIP-1000: Author - A Royalty Bound to a Repository', meta: 'Final, Standards Track', text: 'An author proves control of a repository, and every org that deploys a project built from it generates a royalty against its own metered spend.', host: 'hips.hanzo.ai', href: HIP_1000 },
-  { tag: 'In progress', name: 'HIP-1334: Research - The Unified Research Runtime', meta: 'Draft, Standards Track', text: 'Records research (training, evaluation, benchmarks) as five objects: Dataset, Artifact, Run, Evaluation and Claim.', host: 'hips.hanzo.ai', href: HIP_1334 },
+  { tag: 'Live', name: 'HIP-0000: Hanzo AI Architecture & Framework', meta: 'Meta', text: 'Outlines the Hanzo AI architecture and the Hanzo Improvement Proposal process.', host: 'hips.hanzo.ai', href: HIP_0000 },
+  { tag: 'Designed', name: "HIP-0001: AI Token - Hanzo's Native Currency", meta: 'Standards Track', text: "Defines the AI token, Hanzo's native currency.", host: 'hips.hanzo.ai', href: HIP_0001 },
+  { tag: 'Live', name: 'HIP-0024: Hanzo Sovereign L1 Chain Architecture', meta: 'Standards Track', text: 'Hanzo operates as a sovereign L1 chain with its own independent validator set.', host: 'hips.hanzo.ai', href: HIP_0024 },
+  { tag: 'Designed', name: 'HIP-0901: Proof of AI (PoAI) - Native Execution Proofs, Canonical Contract & Operator-LLM Governance', meta: 'Standards Track', text: 'Specifies a proof built into the Hanzo engine so an operator cannot be paid for AI work it did not perform.', host: 'hips.hanzo.ai', href: HIP_0901 },
+  { tag: 'In progress', name: 'HIP-1000: Author - A Royalty Bound to a Repository', meta: 'Standards Track', text: 'An author proves control of a repository, and every org that deploys a project built from it generates a royalty against its own metered spend.', host: 'hips.hanzo.ai', href: HIP_1000 },
+  { tag: 'In progress', name: 'HIP-1334: Research - The Unified Research Runtime', meta: 'Standards Track', text: 'Records research (training, evaluation, benchmarks) as five objects: Dataset, Artifact, Run, Evaluation and Claim.', host: 'hips.hanzo.ai', href: HIP_1334 },
 ]
 
 export const ITEMS = [...PAPERS, ...HIP_ENTRIES]

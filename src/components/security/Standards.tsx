@@ -12,7 +12,7 @@ export default function Standards() {
         <Eyebrow>Security standards</Eyebrow>
         <H2>The proposals behind the keys.</H2>
         <p className="mt-4 max-w-[64ch] text-xl leading-relaxed text-muted-foreground">
-          Each HIP&rsquo;s own status and implementation field is shown as written. The tag is ours: In progress when the HIP reports an implementation we have not confirmed on this chain, Designed when it reports none.
+          Each HIP&rsquo;s implementation field is shown as written. The tag is ours: In progress when the HIP reports an implementation we have not confirmed on this chain, Designed when it reports none.
         </p>
       </Reveal>
       <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -26,7 +26,7 @@ export default function Standards() {
                 </div>
                 <h3 className="mt-5 text-balance text-xl font-semibold tracking-[-0.01em]">{h.title}</h3>
                 <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                  HIP status: {h.hipStatus}.{h.implementation && ` Implementation: ${h.implementation}.`}
+                  {h.implementation ? `Implementation: ${h.implementation}.` : 'No implementation stated.'}
                 </p>
                 <a href={h.href} className={`${textLink} mt-2`}>{h.id}</a>
               </Card>
