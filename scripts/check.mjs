@@ -64,6 +64,19 @@ const notFound = fs.readFileSync(path.join(dist, '404.html'), 'utf8')
 if (!notFound.includes('name="robots" content="noindex"') || !/<h1[^>]*>Page not found/.test(notFound)) fail.push('404.html is not the noindex "Page not found" page')
 if (!fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8').includes(`Sitemap: ${SITE}/sitemap.xml`)) fail.push('robots.txt does not name the sitemap')
 
+// Speed (LCP on a phone): the heading's face is fetched with the HTML, not after the stylesheet names it,
+// and only the home page asks early for the hero picture, which no other page shows.
+const zen = fs.readdirSync(path.join(dist, 'assets')).find((n) => /^Zen-Variable-[\w-]+\.woff2$/.test(n))
+if (!zen) fail.push('no Zen-Variable woff2 in dist/assets')
+for (const f of walk(dist).filter((n) => n.endsWith('.html'))) {
+  const page = fs.readFileSync(f, 'utf8')
+  const name = path.relative(dist, f)
+  if (zen && !page.includes(`<link rel="preload" as="font" type="font/woff2" href="/assets/${zen}" crossorigin />`)) fail.push(`${name} does not preload the Zen font`)
+  const poster = /<link rel="preload" as="image" href="\/hero\/poster/.test(page)
+  if (name === 'index.html' && !page.includes('href="/hero/poster-1280.webp" media="(max-width: 767px)"')) fail.push('index.html does not preload the phone copy of the hero picture')
+  if (name === 'index.html' ? !poster : poster) fail.push(`${name} ${poster ? 'preloads the hero picture it does not show' : 'does not preload the hero picture'}`)
+}
+
 const keys = [...new Set(js.match(/pk-[A-Za-z0-9_-]{20,}/g) ?? [])]
 if (!keys.length) fail.push('no pk- ingest key in the bundle: every anonymous event would be refused')
 for (const key of keys) {

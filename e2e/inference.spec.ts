@@ -87,3 +87,20 @@ test('an empty catalog is unavailable, never zero live', async ({ page }) => {
   await expect(page.getByText('Model catalog unavailable right now.', { exact: true })).toBeVisible()
   await expect(page.getByText('models, live')).toHaveCount(0)
 })
+
+test('nothing below the catalog moves when it goes from loading to live (no layout shift)', async ({ page }) => {
+  let release!: () => void
+  const gate = new Promise<void>((r) => (release = r))
+  await page.route(MODELS_URL, async (route) => {
+    await gate
+    await route.fulfill({ path: 'e2e/fixtures/models.json', contentType: 'application/json' })
+  })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/inference')
+  const endpoint = page.locator('#endpoint')
+  const before = (await endpoint.boundingBox())!.y
+  release()
+  await expect(page.getByText(/Catalog read/)).toBeVisible()
+  const after = (await endpoint.boundingBox())!.y
+  expect(after).toBe(before)
+})

@@ -58,7 +58,8 @@ export default function Catalog() {
               )}
             </ul>
             <Label className="mb-4 mt-12">Models by lab</Label>
-            <Card className="px-4 py-2 md:px-6">
+            {/* One height whether loading or live, however many labs answer, so nothing below moves (CLS); the list scrolls inside it. */}
+            <Card className="h-80 overflow-y-auto px-4 py-2 md:px-6" tabIndex={0} role="region" aria-label="Models by lab, scrollable">
               <ul aria-label="Models by lab">
                 {labs
                   ? labs.map((l) => (
@@ -74,7 +75,7 @@ export default function Catalog() {
                     ))}
               </ul>
             </Card>
-            {live && <p className="mt-4 text-sm text-muted-foreground">Catalog read {asOf(live.at)}. Per-token models only; aliases of one model count once.</p>}
+            <p className="mt-4 min-h-10 text-sm text-muted-foreground">{live ? `Catalog read ${asOf(live.at)}. Per-token models only; aliases of one model count once.` : ''}</p>
           </>
         )}
       </div>
