@@ -19,6 +19,8 @@ src/
   pages/Build.tsx            `/build`     connect an agent, network details (with the native currency), run a validator, a first call, what builders can earn
   pages/Economics.tsx        `/economics` the 2T cap, halving eras (a bar list under 640px), fee burn, a Designed market section, rules, an illustrative calculator
   pages/Ecosystem.tsx        `/ecosystem` what exists around the network: three groups of cards from lib/ecosystem.ts
+  pages/Deploy.tsx           `/deploy`    the keyed inference API (Start), the published GPU price list (components/deploy/Gpus.tsx, lib/gpu.ts), console hand-offs, the CLI commands (lib/deploy-commands.ts)
+  pages/Inference.tsx        `/inference` the live catalog counts by lab (components/inference/Catalog.tsx, catalog.ts byLab), the endpoints, the first call
   pages/Pricing.tsx          `/pricing`   live model catalog from api.hanzo.ai/v1/models
   pages/Early.tsx            `/early`     the invite gate (components/early/Gate.tsx), the queue (Queue.tsx), where invites come from (see below)
   components/early/          the gate (Gate), the queue (Queue), the shared slots and segments
@@ -57,6 +59,7 @@ docs/proof-of-ai.md          the Proof of AI spec: designed, not live
 - `solutions.ts` holds the five home solutions once; the cards draw them and a test holds `public/llms.txt` to the same titles, statuses and addresses.
 - "Get an API key" goes through `useAnalytics().link()` in `ui/start.tsx`, so the visitor's id travels, as it does for `/login`.
 - `Code` (`components/ui/code.tsx`) is the one copyable block; Pricing and /build both use it. `commands.ts` holds /build's commands, and `public/llms.txt` must contain every one (a unit test checks).
+- `gpu.ts`: `loadGpuPrices(signal)` reads `GPU_PRICES` (api.hanzo.ai/v1/pricing/gpu, anonymous, 10 s deadline through `request()`), checks every field and throws on any bad shape, never filling a default; `useGpuPrices()` is loading, live (tiers and the read time) or down. It is Hanzo's published price list, not stock; launching is the console (`CONSOLE_MACHINES`). No GPU price is ever written in the source.
 - `Compare` is the one proof-versus-votes table.
 - `request.ts` is the one place a network call is made (chain, models, chat); each caller names its own deadline and the timeout never lives in a component.
 - `format.ts` is the one number formatter; `supply.ts` is the one place the supply formulas and their short forms live; the calculator and chart call them.
@@ -126,11 +129,15 @@ Checked on 26 Nov 2026 against Hanzo's repos and the public `hanzoai/papers` rep
 | Phase 0: a Go verifier for the matrix checks, 22 tests | `luxfi/crypto`, `poi/`, on the Hanzo forge (https://git.hanzo.ai/luxfi/crypto/src/branch/main/poi): 22 `func Test` counted from a shallow clone on 26 Nov 2026. No claim of a Rust or Solidity implementation |
 | /ecosystem entries and tags | Each link loaded and read on 26 Nov 2026. hanzo.vote was opened in a browser: it shows a dashboard that says no address is on record for the Governor (so In progress). work.hanzo.network's board is up; the site's own earlier check found no Hanzo bounties (so Designed). Lux Network and Zoo Labs are tagged Live as sites only; nothing the Lux site says about its chains is repeated as fact. `github.com/luxdao/contracts` is a public repo whose README describes the Lux Governor Protocol, a Safe Zodiac module |
 | Author royalty: prove control of a repository; a ledger; payouts settled by hand | HIP-1000, https://hips.hanzo.ai/docs/hip-1000-author-royalty. The public page gives no percentage, so the site gives none |
+| GPU tiers and hourly prices on /deploy | Read live from `GET https://api.hanzo.ai/v1/pricing/gpu` (anonymous; checked 29 Nov 2026: three H100 tiers, 200). Not availability |
+| `hanzo pricing gpu` (works signed out) and `hanzo compute machines --help` | Run as `npx -y hanzo@9.0.3 <command> --help` on 29 Nov 2026 |
+| Launch a machine in the console | https://platform.hanzo.ai/machines and /gpus/pricing, both 200 on 29 Nov 2026 |
 
 Left off the site on purpose:
 
 - `hanzo fabric` is a deprecated alias of `hanzo chain`. The site prints `hanzo chain` only, and a test forbids "fabric".
 - Hosted MCP tool counts differ by source (115, 127, 128), so the site prints no count.
+- `/v1/models/providers` (returns bare names such as enso, kai, speech; no source explains them) is not shown.
 - Named hardware tiers, an invite points programme and Phase 1 "early miners" have no source and stay off the site.
 - The token sale (`hanzo-inc/token`) is legal-gated and must not be mentioned.
 

@@ -161,3 +161,17 @@ What exists around the network. Each entry was loaded and read on 26 Nov 2026; t
 - [Status](https://status.hanzo.network): Hanzo's platform status.
 - [Pricing](https://hanzo.network/pricing): Per-token model prices, live from the API.
 - [Formal proofs](https://proofs.hanzo.network): Machine-checked proofs for Hanzo's agent and ML systems; none of them is about Proof of AI.
+
+<!-- /deploy and /inference -->
+## Deploy
+
+- [Deploy](https://hanzo.network/deploy): Run AI workloads on Hanzo. Live: the OpenAI-compatible API at api.hanzo.ai. GPU machines launch in the console with a Hanzo account.
+- [Inference](https://hanzo.network/inference): What the network serves now, read live from api.hanzo.ai/v1/models.
+- Hanzo's published GPU price list (a price list, not live availability): GET https://api.hanzo.ai/v1/pricing/gpu
+- [Launch a machine](https://platform.hanzo.ai/machines): The console page where a machine is launched; it needs a Hanzo account.
+- [GPU pricing in the console](https://platform.hanzo.ai/gpus/pricing): The console's own GPU price page.
+
+```bash
+hanzo pricing gpu
+hanzo compute machines --help
+```

@@ -1,0 +1,31 @@
+{
+    "tiers": [
+        {
+            "gpus": "1x H100",
+            "id": "gpu-h100x1-80gb",
+            "memoryGB": 240,
+            "name": "GPU Basic",
+            "priceHourly": 3.48,
+            "vcpus": 16,
+            "vram": "80 GB"
+        },
+        {
+            "gpus": "2x H100",
+            "id": "gpu-h100x2-160gb",
+            "memoryGB": 480,
+            "name": "GPU Pro",
+            "priceHourly": 6.96,
+            "vcpus": 32,
+            "vram": "160 GB"
+        },
+        {
+            "gpus": "4x H100",
+            "id": "gpu-h100x4-320gb",
+            "memoryGB": 960,
+            "name": "GPU Max",
+            "priceHourly": 13.92,
+            "vcpus": 64,
+            "vram": "320 GB"
+        }
+    ]
+}

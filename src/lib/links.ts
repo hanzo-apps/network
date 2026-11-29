@@ -89,3 +89,11 @@ export const INSTAGRAM = 'https://www.instagram.com/hanzoinc'
 export const TOKEN_SITE = 'https://ico.hanzo.network'
 export const TOKEN_PURCHASE = 'https://ico.hanzo.network/purchase'
 export const TOKEN_AUCTION_URL = 'https://ico.hanzo.network/v1/auction'
+
+/* /deploy and /inference */
+/** Hanzo's published GPU price list; read when /deploy loads. Anonymous. Not stock. */
+export const GPU_PRICES = `${API}/v1/pricing/gpu`
+/** The console page where a signed-in visitor launches a machine. */
+export const CONSOLE_MACHINES = 'https://platform.hanzo.ai/machines'
+/** The console's own GPU price page. */
+export const CONSOLE_GPU_PRICING = 'https://platform.hanzo.ai/gpus/pricing'

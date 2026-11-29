@@ -142,6 +142,15 @@ export function countModels(models: Model[]) {
   return { models: rows.length, zen: rows.filter((r) => r.ids.some(isZen)).length }
 }
 
+/** Distinct per-token models by lab (aliases merged), Hanzo first, then most models, then A-Z. Models with no named lab are left out. */
+export function byLab(models: Model[]): { lab: string; count: number }[] {
+  const count = new Map<string, number>()
+  for (const r of group(perToken(models))) if (r.lab) count.set(r.lab, (count.get(r.lab) ?? 0) + 1)
+  return [...count]
+    .map(([lab, n]) => ({ lab, count: n }))
+    .sort((a, b) => Number(b.lab === 'Hanzo') - Number(a.lab === 'Hanzo') || b.count - a.count || a.lab.localeCompare(b.lab))
+}
+
 let catalog: Promise<Model[]> | undefined
 
 /** The catalog, fetched once for the whole page however many callers ask. A failure is forgotten so the next call tries again. */

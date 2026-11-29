@@ -27,3 +27,8 @@ export async function axeViolations(page: Page): Promise<string[]> {
     (v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`,
   )
 }
+
+export const GPU_URL = 'https://api.hanzo.ai/v1/pricing/gpu'
+export const serveGpu = (page: Page) =>
+  page.route(GPU_URL, (route) => route.fulfill({ path: 'e2e/fixtures/gpu.json', contentType: 'application/json' }))
+export const failGpu = (page: Page) => page.route(GPU_URL, (route) => route.fulfill({ status: 500, body: 'down' }))
