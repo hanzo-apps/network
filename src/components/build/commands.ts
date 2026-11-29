@@ -1,4 +1,4 @@
-import { API_MARKETPLACE_SHOP, API_MCP, API_PRICING_GPU, MODELS_URL, RPC_MAINNET } from '../../lib/links'
+import { MARKETPLACE_SHOP, API_MCP, GPU_PRICES, MODELS_URL, RPC_MAINNET } from '../../lib/links'
 
 /** The commands the Build page prints. public/llms.txt must carry every one (src/lib/networks.test.ts). */
 export const COMMANDS = [
@@ -28,8 +28,8 @@ export const CHAIN_CURL = `curl -s -X POST ${RPC_MAINNET} -H 'content-type: appl
 
 /** Read the anonymous endpoints the Endpoints section lists (checked live by e2e/endpoints.spec.ts). */
 export const READ_MODELS = `curl -s ${MODELS_URL}`
-export const READ_GPU_PRICES = `curl -s ${API_PRICING_GPU}`
-export const READ_MARKETPLACE = `curl -s ${API_MARKETPLACE_SHOP}`
+export const READ_GPU_PRICES = `curl -s ${GPU_PRICES}`
+export const READ_MARKETPLACE = `curl -s ${MARKETPLACE_SHOP}`
 
 /** Bring your own machine: sign in, then link it to your own organisation (`hanzo link --help` and `hanzo login --help`, hanzo 9.0.3). */
 export const LOGIN_COMMAND = 'hanzo login'

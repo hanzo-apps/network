@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { chainHex, ENDPOINTS, missing, RPC_METHODS, RPCS, rpcBody, rpcHex } from './endpoints'
-import { API_CHAT, API_MARKETPLACE_SHOP, API_PRICING_GPU, MODELS_URL, RPC_MAINNET, RPC_TESTNET } from '../../lib/links'
+import { API_CHAT, MARKETPLACE_SHOP, GPU_PRICES, MODELS_URL, RPC_MAINNET, RPC_TESTNET } from '../../lib/links'
 import { NETWORKS } from '../../lib/networks'
 
 // Answers recorded from the live endpoints on 29 Nov 2026 (curl; the lists cut to a few items).
@@ -13,8 +13,8 @@ describe('ENDPOINTS', () => {
     expect(ENDPOINTS.map((e) => [e.method, e.url])).toEqual([
       ['GET', MODELS_URL],
       ['POST', API_CHAT],
-      ['GET', API_PRICING_GPU],
-      ['GET', API_MARKETPLACE_SHOP],
+      ['GET', GPU_PRICES],
+      ['GET', MARKETPLACE_SHOP],
     ])
   })
 

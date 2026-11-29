@@ -1,4 +1,4 @@
-import { API_CHAT, API_MARKETPLACE_SHOP, API_PRICING_GPU, MODELS_URL } from '../../lib/links'
+import { API_CHAT, MARKETPLACE_SHOP, GPU_PRICES, MODELS_URL } from '../../lib/links'
 import { NETWORKS } from '../../lib/networks'
 
 /** What the page says an answer holds: top-level keys, and for a list the keys every item has. */
@@ -39,7 +39,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     id: 'gpu',
     name: 'GPU prices',
     method: 'GET',
-    url: API_PRICING_GPU,
+    url: GPU_PRICES,
     auth: 'None',
     returns: 'The published GPU price list: each tier with its GPUs, VRAM, vCPUs, memory and hourly price. A price list, not stock.',
     shape: { keys: ['tiers'], list: { at: 'tiers', keys: ['id', 'name', 'gpus', 'vram', 'vcpus', 'memoryGB', 'priceHourly'] } },
@@ -48,7 +48,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     id: 'shop',
     name: 'Marketplace',
     method: 'GET',
-    url: API_MARKETPLACE_SHOP,
+    url: MARKETPLACE_SHOP,
     auth: 'None',
     returns: 'Public listings of agents and MCP tools, with a total and facets. Not machines.',
     shape: { keys: ['listings', 'total', 'facets'], list: { at: 'listings', keys: ['id', 'kind', 'title', 'description', 'category', 'price', 'currency', 'seller', 'reputation'] } },

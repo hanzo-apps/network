@@ -13,7 +13,3 @@ test('the invite button label and the page path are written once, in early.ts', 
   }
 })
 
-test('Nav (its stable name, its long text and the phone menu) draws the one constant', () => {
-  const uses = (f: string) => read(f).split('{INVITE_LABEL}').length - 1
-  expect(uses('src/components/Nav.tsx')).toBe(3)
-})

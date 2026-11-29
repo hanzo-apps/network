@@ -95,8 +95,6 @@ export const TOKEN_AUCTION_URL = 'https://ico.hanzo.network/v1/auction'
 export const ZOO_FOUNDATION = 'https://zoo.ngo'
 /** The Hanzo console, the header's Console action; read 29 Nov 2026 (200). */
 export const CONSOLE = 'https://platform.hanzo.ai'
-/** The console's API keys page (listed in its manifest); read 29 Nov 2026 (200). */
-export const CONSOLE_API_KEYS = 'https://platform.hanzo.ai/settings/api-keys'
 
 // /network and /proof-of-ai
 /** HIP-0024, the sovereign L1 (read 29 Nov 2026). */
@@ -128,24 +126,16 @@ export const CONSOLE_GPU_PRICING = 'https://platform.hanzo.ai/gpus/pricing'
 
 // /providers, /providers/join and /marketplace (read 29 Nov 2026; each console path is in platform.hanzo.ai's manifest and answered 200)
 export const CONSOLE_NODES = 'https://platform.hanzo.ai/nodes'
-export const CONSOLE_MACHINES = 'https://platform.hanzo.ai/machines'
 export const CONSOLE_MARKETPLACE = 'https://platform.hanzo.ai/marketplace'
 export const CONSOLE_SIGNUP = 'https://platform.hanzo.ai/signup'
 export const MARKETPLACE_SHOP = `${API}/v1/marketplace/shop`
-export const NPM_HANZO = 'https://www.npmjs.com/package/hanzo'
 
 // /governance and /research. Each address was loaded and read on 29 Nov 2026.
 /** HIP-0000, a Living Meta proposal: the HIP process (lifecycle, types, decision making, roles). */
 export const HIP_0000 = 'https://hips.hanzo.ai/docs/hip-0000-hanzo-ai-architecture-framework'
 /** HIP-0001, Final: its page title is "AI Token - Hanzo's Native Currency". */
 export const HIP_0001 = 'https://hips.hanzo.ai/docs/hip-0001-ai-coin-hanzos-native-currency'
-/** HIP-0024, Final: Hanzo as a sovereign L1 with its own validator set. */
-export const HIP_0024 = 'https://hips.hanzo.ai/docs/hip-0024-hanzo-sovereign-l1-chain-architecture'
 /** The papers' LaTeX and PDFs, linked from the papers index as "GitHub". */
 export const PAPERS_REPO = 'https://github.com/hanzoai/papers'
 
 // /build, the developer portal. Each was fetched on 29 Nov 2026 (200, anonymous).
-/** The published GPU price list. A price list, not stock. */
-export const API_PRICING_GPU = `${API}/v1/pricing/gpu`
-/** Public marketplace listings: agents and MCP tools, not machines. */
-export const API_MARKETPLACE_SHOP = `${API}/v1/marketplace/shop`

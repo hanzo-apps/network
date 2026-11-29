@@ -4,7 +4,7 @@
  * and nowhere else, and every address is a constant from links.ts.
  */
 import {
-  CONSOLE_API_KEYS,
+  API_KEYS,
   DOCS,
   DOCS_OPENAPI,
   EXPLORER,
@@ -127,7 +127,7 @@ export const HANZO_GROUP: MenuGroup = {
   items: [
     link('hanzo.ai', 'Hanzo AI', HANZO),
     link('Hanzo Chat', 'Chat with Hanzo models', HANZO_CHAT),
-    link('API keys', 'Create a key in the console', CONSOLE_API_KEYS),
+    link('API keys', 'Create a key in the console', API_KEYS),
     link('Plans', 'Hanzo plans and prices', PLANS),
   ],
 }
