@@ -52,7 +52,7 @@ const BLURBS: Record<string, string> = {
   '/proof-of-ai': 'How the work is designed to be verified',
   '/security': 'Handshake, identities and soundness',
   '/economics': 'The designed supply of the AI coin',
-  '/build': 'Connect an agent, run a validator',
+  '/build': 'Connect an agent, read the network details',
   '/ecosystem': 'What exists around the network',
   '/governance': 'How changes are proposed and decided',
   '/research': 'The papers and proposals behind it',

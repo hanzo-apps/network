@@ -14,8 +14,8 @@ export default function Soundness() {
       <Reveal>
         <Eyebrow>Proof of AI soundness</Eyebrow>
         <div className="mb-6"><Tag is="Designed" /></div>
-        <H2>A wrong product is caught, with a bound.</H2>
-        <p className="mt-4 max-w-[64ch] text-xl leading-relaxed text-muted-foreground">The protocol is designed and not active. The error bound is the paper&rsquo;s, and the list beside it is what the rest of the security story still needs.</p>
+        <H2>What the check needs around it.</H2>
+        <p className="mt-4 max-w-[64ch] text-xl leading-relaxed text-muted-foreground">The protocol is designed and not active. The check itself is on Proof of AI; the list beside it is what production security still needs around it.</p>
       </Reveal>
       <div className="mt-12 grid gap-4 lg:grid-cols-2">
         <Reveal className="h-full">

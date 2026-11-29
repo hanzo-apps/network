@@ -107,7 +107,7 @@ export default function Marketplace() {
         <Eyebrow>How it works</Eyebrow>
         <H2>Hire, deliver, release.</H2>
         <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">
-          These are the steps the Hanzo API documents for a marketplace job. The Hanzo API documents each step; both sides need a Hanzo account.
+          These are the steps the Hanzo API documents for a marketplace job. Both sides need a Hanzo account.
         </p>
         <ol className="mt-10 grid gap-4 md:grid-cols-2">
           {STEPS.map((step, i) => (

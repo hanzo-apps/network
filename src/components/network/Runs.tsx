@@ -26,8 +26,11 @@ export default function Runs() {
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
               The single unified Hanzo daemon per machine, one Rust binary for the Dev runtime, local inference and an opt-in blockchain validator.
             </p>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              The validator lives in <code className={code}>chain/</code> and runs as hanzod's child on opt-in. It joins the validator mesh over a post-quantum handshake, decides blocks under the committee the network published, executes them and serves JSON-RPC.
+            <p className="mt-4 flex flex-wrap items-center gap-3 text-base leading-relaxed text-muted-foreground">
+              <Tag is="In progress" />
+              <span>
+                The validator lives in <code className={code}>chain/</code> and runs as hanzod's child on opt-in. The repo describes it joining the validator mesh over a post-quantum handshake; that is not confirmed on the wire (see <Link to="/security" className={inlineLink}>Security</Link>), and the current release does not start one yet.
+              </span>
             </p>
             <p className="mt-2 flex flex-wrap gap-x-6">
               <a href={NODE_REPO} className={textLink}>Node on GitHub</a>
@@ -47,7 +50,7 @@ export default function Runs() {
               <span>HIP-0024 specifies a sovereign L1 with its own validator set.</span>
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              Opting in is one command, and <code className={code}>hanzo chain status</code> shows where it stands. The steps are on <Link to="/build" className={inlineLink}>Build</Link>.
+              The CLI command to opt a machine in exists, but the current release refuses it, so no one can start a validator yet. Where it stands is on <Link to="/build" className={inlineLink}>Build</Link>.
             </p>
             <p className="mt-2 flex flex-wrap gap-x-6">
               <a href={HIP_0024} className={textLink}>HIP-0024</a>

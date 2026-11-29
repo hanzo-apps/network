@@ -114,7 +114,7 @@ export const CONSOLE_MACHINES = 'https://platform.hanzo.ai/machines'
 /** The console's own GPU price page. */
 export const CONSOLE_GPU_PRICING = 'https://platform.hanzo.ai/gpus/pricing'
 
-// /providers and /providers/join (read 29 Nov 2026; each console path is in platform.hanzo.ai's manifest at /_site/manifest.txt). The manifest has no /marketplace page, so the marketplace links the console itself (CONSOLE).
+// /providers and /providers/join (read 29 Nov 2026; each console path is in platform.hanzo.ai's manifest at /_site/manifest.txt). /marketplace links the console itself (CONSOLE): the manifest lists /marketplace, but it serves the same shell as every console path, and only a signed-in visit would show what it holds.
 export const CONSOLE_NODES = 'https://platform.hanzo.ai/nodes'
 export const CONSOLE_SIGNUP = 'https://platform.hanzo.ai/signup'
 export const MARKETPLACE_SHOP = `${API}/v1/marketplace/shop`

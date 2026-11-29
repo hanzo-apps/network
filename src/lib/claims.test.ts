@@ -118,3 +118,16 @@ test('`hanzo link` is not tagged Live on its help text alone', () => {
 test('the prose uses inlineLink inside a sentence', () => {
   expect(src('components/security/Disclosure.tsx')).not.toMatch(/href=\{SECURITY_EMAIL\} className=\{textLink\}/)
 })
+
+test('no page or menu offers to run a validator: the current release refuses the command', () => {
+  const files = ['lib/menu.ts', 'components/network/Runs.tsx', 'components/home/Architecture.tsx', 'pages/Providers.tsx', 'components/home/Ways.tsx']
+  for (const f of files) expect(src(f), f).not.toMatch(/run a validator|Opting in is one command|can opt in to run|Run a node or a testnet validator/i)
+  expect(llms).not.toMatch(/run a (testnet )?validator/i)
+})
+
+test('the validator mesh handshake is In progress wherever it is described, never under a bare Live', () => {
+  const runs = src('components/network/Runs.tsx')
+  const at = runs.indexOf('validator mesh')
+  expect(at).toBeGreaterThan(0)
+  expect(runs.lastIndexOf('<Tag is="In progress" />', at)).toBeGreaterThan(runs.lastIndexOf('<Tag is="Live" />', at))
+})

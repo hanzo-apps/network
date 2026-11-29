@@ -25,7 +25,7 @@ const ROWS: Row[] = [
   },
   {
     tag: 'In progress',
-    title: 'Run a node or a testnet validator',
+    title: 'Run a node; a validator later',
     body: (
       <>
         hanzod is one daemon per machine; <code className="font-mono text-[0.9em]">{VALIDATOR_COMMAND}</code> opts it in to fetch, verify and start the chain. On 29 Nov 2026 the current release refused it (<span className="font-mono text-[0.9em]">{VALIDATOR_REFUSAL}</span>), so a validator cannot be started yet. Mining rewards stay off until the launch gates pass.{' '}

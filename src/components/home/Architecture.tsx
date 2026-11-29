@@ -13,7 +13,7 @@ type Part = { n: string; name: string; tag: Status; text: string }
 
 /** hanzod and the chain from the public hanzoai/node repo (its README and daemon); Proof of AI from docs/proof-of-ai.md. */
 const PARTS: Part[] = [
-  { n: '1', name: 'hanzod', tag: 'Live', text: 'One daemon on each machine. It runs the dev runtime and local inference, and can opt in to run a chain validator.' },
+  { n: '1', name: 'hanzod', tag: 'Live', text: 'One daemon on each machine. It runs the dev runtime and local inference; its opt-in chain validator is not started by the current release yet.' },
   { n: '2', name: 'The Hanzo chain', tag: 'Live', text: `Chain ${MAIN.chainId} answers on its public RPC, with ${MAIN.currency} as its native coin; its client is hanzod.` },
   { n: '3', name: 'Proof of AI settlement', tag: 'Designed', text: 'A provider commits a job’s output and ordinary CPUs check the matrix products. The receipt settles on the chain. Rewards stay off until the launch gates pass.' },
 ]
