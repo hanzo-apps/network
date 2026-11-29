@@ -28,9 +28,17 @@ if (head < 0 || headEnd < head) throw new Error('dist/index.html has no <!--head
 if (!shell.includes('<html lang="en">')) throw new Error('dist/index.html has no <html lang="en"> to mark')
 if (!shell.includes('<div id="root"></div>')) throw new Error('dist/index.html has no empty root to fill')
 
+// The heading's face starts loading with the HTML rather than after the stylesheet names it (LCP on a phone).
+const zen = fs.readdirSync(path.join(dist, 'assets')).find((n) => /^Zen-Variable-[\w-]+\.woff2$/.test(n))
+if (!zen) throw new Error('dist/assets has no Zen-Variable woff2 to preload')
+const FONT = `<link rel="preload" as="font" type="font/woff2" href="/assets/${zen}" crossorigin />`
+// Only the home page shows the hero picture, so only it asks for it early.
+const POSTER = /\s*<link rel="preload" as="image" href="\/hero\/poster[\w-]*\.webp"[^>]*>/g
+
 const page = ({ body, head: tags }, mark) =>
   shell
-    .replace(shell.slice(head, headEnd + END.length), () => `${START}\n    ${tags}\n    ${END}`)
+    .replace(POSTER, (m) => (mark === '/' ? m : ''))
+    .replace(shell.slice(head, headEnd + END.length), () => `${START}\n    ${tags}\n    ${FONT}\n    ${END}`)
     .replace('<html lang="en">', () => `<html lang="en" data-path="${mark}">`)
     .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
 

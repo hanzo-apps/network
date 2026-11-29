@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useInView, useReducedMotion } from 'motion/react'
 
 const POSTER = '/hero/poster.webp'
+/** A phone draws the picture at 220vw; this copy is enough for that and less than half the bytes (LCP on a phone). index.html preloads the same pair, by the same media queries. */
+const POSTER_PHONE = '/hero/poster-1280.webp'
 
 /** The hero stage's picture: a still poster, and a short loop that fades in over it once the poster is in and it can play. */
 export default function HeroArt() {
@@ -27,6 +29,8 @@ export default function HeroArt() {
         style={{ left: 'calc(50% - var(--w) / 2)', top: 'calc(28px - 0.3375 * var(--w))' }}
       >
       {posterOk && (
+        <picture>
+        <source media="(max-width: 767px)" srcSet={POSTER_PHONE} />
         <img
           src={POSTER}
           alt=""
@@ -35,6 +39,7 @@ export default function HeroArt() {
           onError={() => setPosterOk(false)}
           className="absolute inset-0 h-full w-full object-cover"
         />
+        </picture>
       )}
       {posterOk && posterLoaded && !still && (
         <video
