@@ -1,9 +1,28 @@
 # Hanzo Network
 
-> Hanzo Network is a blockchain for AI workloads (chain ID 36963) with an OpenAI-compatible API at api.hanzo.ai. Live today: the chain, the API and nodes paid per job in stablecoins; designed and not active: Proof of AI mining, the 2T AI supply policy and P3Q settlement.
+> Hanzo Network is open compute for AI: deploy workloads, provide compute and build on a blockchain for AI work (chain ID 36963), with an OpenAI-compatible API at api.hanzo.ai. Live today: the chain, the API and nodes paid per job in stablecoins; designed and not active: Proof of AI mining, the 2T AI supply policy and P3Q settlement.
 
 > ## Agent Instructions
 > For the current source of truth read https://hanzo.network/llms.txt and https://docs.hanzo.ai/llms.txt. Connect Hanzo's MCP server: `npx -y hanzo mcp`.
+
+## Pages
+
+- [Home](https://hanzo.network): Deploy AI workloads, provide compute and build on Hanzo Network. Inference runs through one API today; Proof of AI is designed to verify open-model work on ordinary CPUs.
+- [Deploy](https://hanzo.network/deploy): Run AI workloads on Hanzo: the inference API today, and machines launched from the Hanzo console with an account.
+- [Inference](https://hanzo.network/inference): The models Hanzo serves right now, read live from api.hanzo.ai, and how to make a first call.
+- [Providers](https://hanzo.network/providers): What a compute provider can run on Hanzo today, and what Proof of AI rewards are designed to add.
+- [Become a provider](https://hanzo.network/providers/join): The steps to bring a machine to Hanzo, using only commands that exist today.
+- [Marketplace](https://hanzo.network/marketplace): Agents and tools listed publicly on the Hanzo marketplace, read live from api.hanzo.ai.
+- [Pricing](https://hanzo.network/pricing): Live per-model prices for the Hanzo inference API, read from api.hanzo.ai.
+- [Architecture](https://hanzo.network/network): How Hanzo Network fits together, with live block heights from each public chain.
+- [Proof of AI](https://hanzo.network/proof-of-ai): How Proof of AI is designed to verify real AI work on ordinary CPUs, and which parts are implemented today.
+- [Security](https://hanzo.network/security): The post-quantum handshake, validator identities and the soundness bounds of Proof of AI checks.
+- [Economics](https://hanzo.network/economics): The designed supply of the AI coin: the cap, the halving eras and the fee burn, with an illustrative calculator.
+- [Build](https://hanzo.network/build): Connect an agent, read the network details, run a testnet validator and make a first API call.
+- [Ecosystem](https://hanzo.network/ecosystem): What exists around Hanzo Network today, each entry tagged by what its own page shows.
+- [Governance](https://hanzo.network/governance): How changes to Hanzo are proposed and decided: Hanzo Improvement Proposals, voting and the DAO.
+- [Research](https://hanzo.network/research): The papers and improvement proposals behind Hanzo Network.
+- [Roadmap](https://hanzo.network/roadmap): What is live, in progress and designed on Hanzo Network, as gates rather than dates.
 
 ## Connect your agent
 
