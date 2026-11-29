@@ -99,7 +99,17 @@ describe('watchChain', () => {
     slowFetch([{ ms: 10, result: '0x10' }])
     stop = watchChain((s) => seen.push(s))
     await tick(20)
-    expect(seen).toEqual([{ status: 'live', height: 16 }])
+    expect(seen).toMatchObject([{ status: 'live', height: 16 }])
+  })
+
+  test('a live answer carries the time it was read', async () => {
+    vi.setSystemTime(new Date('2026-11-29T14:05:09Z'))
+    slowFetch([{ ms: 10, result: '0x10' }])
+    stop = watchChain((s) => seen.push(s))
+    await tick(20)
+    const live = seen[0]
+    if (live.status !== 'live') throw new Error('not live')
+    expect(live.at.toISOString()).toBe('2026-11-29T14:05:09.010Z')
   })
 
   test('reports down when the chain fails, then live when it returns', async () => {
@@ -108,7 +118,7 @@ describe('watchChain', () => {
     await tick(20)
     expect(seen).toEqual([{ status: 'down' }])
     await tick(6000)
-    expect(seen.at(-1)).toEqual({ status: 'live', height: 17 })
+    expect(seen.at(-1)).toMatchObject({ status: 'live', height: 17 })
   })
 
   test('a request that never answers is "down" after 5 s', async () => {
@@ -127,6 +137,6 @@ describe('watchChain', () => {
     const onVisible = vi.mocked(document.addEventListener).mock.calls.find((c) => c[0] === 'visibilitychange')![1] as () => void
     onVisible() // newer poll aborts the first
     await tick(20)
-    expect(seen).toEqual([{ status: 'live', height: 2 }])
+    expect(seen).toMatchObject([{ status: 'live', height: 2 }])
   })
 })
