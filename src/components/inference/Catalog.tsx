@@ -75,7 +75,7 @@ export default function Catalog() {
                     ))}
               </ul>
             </Card>
-            <p className="mt-4 min-h-10 text-sm text-muted-foreground">{live ? `Catalog read ${asOf(live.at)}. Per-token models only; aliases of one model count once.` : ''}</p>
+            <p className="mt-4 min-h-[3.75rem] text-sm text-muted-foreground">{live ? `Catalog read ${asOf(live.at)}. Per-token models only; aliases of one model count once.` : ''}</p>
           </>
         )}
       </div>
