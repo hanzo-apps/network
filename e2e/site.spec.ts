@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+import { page as routePage } from '../src/lib/routes'
 import { CHAT_URL, MODELS_URL, RPC_TESTNET_URL, serveChain, serveModels } from './helpers'
 
 // Nothing here may depend on the live chain or the live catalog (the link check below is the one @network test).
@@ -7,7 +8,15 @@ test.beforeEach(async ({ page }) => {
   await serveModels(page)
 })
 
-const PAGES = ['/', '/build', '/economics', '/ecosystem', '/pricing', '/early']
+// The pages that exist (the ones wired in src/pages/index.ts), each with its h1.
+const H1 = {
+  '/': 'The blockchain for global intelligence.',
+  '/build': 'Start building.',
+  '/economics': 'A hard cap of two trillion AI.',
+  '/ecosystem': 'The ecosystem.',
+  '/pricing': 'Pay per token.',
+} as const
+const PAGES = Object.keys(H1) as (keyof typeof H1)[]
 
 // Hosts that answer automated requests with 403/429 although a person gets in.
 // Add one only after seeing it block a bot, and say which host and why.
@@ -55,13 +64,14 @@ for (const path of ['/team', '/zen', '/contact', '/dashboard']) {
   })
 }
 
-test('an unknown path hands off to hanzo.ai without drawing our page frame', async ({ page }) => {
+test('a hand-off path goes to hanzo.ai without drawing our page frame', async ({ page }) => {
   let drawn = false
   await page.exposeFunction('frameDrawn', () => (drawn = true))
   await page.addInitScript(() => {
     if (location.hostname !== 'localhost') return
     new MutationObserver(() => {
-      if (document.querySelector('header, footer, main')) (window as unknown as { frameDrawn(): void }).frameDrawn()
+      // The host answers /team with index.html (the home markup); the page hides it until the app clears it, so "drawn" means visible.
+      if (!document.documentElement.hidden && document.querySelector('header, footer, main')) (window as unknown as { frameDrawn(): void }).frameDrawn()
     }).observe(document, { childList: true, subtree: true })
   })
   await page.route('https://hanzo.ai/**', (route) => route.fulfill({ body: 'hanzo.ai', contentType: 'text/html' }))
@@ -88,6 +98,12 @@ for (const path of ['/blockchain', '/blockchain/anything/at/all', '/web3']) {
     expect(new URL(page.url()).pathname).toBe('/')
   })
 }
+
+test('/early, the removed invite gate, lands on the home page in the app', async ({ page }) => {
+  await page.goto('/early')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(H1['/'])
+  expect(new URL(page.url()).pathname).toBe('/')
+})
 
 test('footer year is current', async ({ page }) => {
   await page.goto('/')
@@ -142,8 +158,7 @@ test('share tags are absolute so link previews work off-site', async ({ page }) 
 
 test('title and description say what the network is, in the page, the share tags and the twitter tags', async ({ page }) => {
   await page.goto('/')
-  const title = 'Hanzo Network: the blockchain for global intelligence'
-  const description = 'Run real AI workloads through one API today. Proof of AI is designed to verify open-model work on ordinary CPUs and settle it with post-quantum finality.'
+  const { title, description } = routePage('/')!
   const meta = (k: string) => page.locator(`head meta[property="${k}"], head meta[name="${k}"]`).getAttribute('content')
   await expect(page).toHaveTitle(title)
   expect(await meta('description')).toBe(description)
@@ -163,8 +178,8 @@ test('the footer matches hanzo.ai columns, socials, and privacy choices', async 
   await expect(footer.getByRole('link', { name: 'Privacy choices' })).toHaveAttribute('href', '#choices')
 })
 
-// Routes the other builders write: each must draw a page with one h1 inside the shared frame.
-for (const [path, h1] of [['/build', 'Start building.'], ['/economics', 'A hard cap of two trillion AI.'], ['/ecosystem', 'The ecosystem.'], ['/early', 'Enter your invite code.']] as const) {
+// Each page draws one h1 inside the shared frame.
+for (const [path, h1] of Object.entries(H1)) {
   test(`${path} is a page of this site with the h1 "${h1}"`, async ({ page }) => {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1)
@@ -199,28 +214,28 @@ test('home and pricing share one models request and show the same count', async 
   expect(onPricing).toBe(onHome)
 })
 
-const TITLES = {
-  '/': 'Hanzo Network: the blockchain for global intelligence',
-  '/build': 'Build on Hanzo Network',
-  '/economics': 'Economics of the AI token · Hanzo Network',
-  '/ecosystem': 'Ecosystem · Hanzo Network',
-  '/pricing': 'Pricing · Hanzo Network',
-  '/early': 'Early access · Hanzo Network',
-} as const
+const meta = (page: Page, k: string) => page.locator(`head meta[property="${k}"], head meta[name="${k}"]`).getAttribute('content')
 
-for (const [path, title] of Object.entries(TITLES)) {
-  test(`${path} has its own browser title`, async ({ page }) => {
+for (const path of PAGES) {
+  const { title, description } = routePage(path)!
+  test(`${path} has its own browser title, description and canonical`, async ({ page }) => {
     await page.goto(path)
     await expect(page).toHaveTitle(title)
+    expect(await meta(page, 'description')).toBe(description)
+    expect(await page.locator('head link[rel="canonical"]').getAttribute('href')).toBe(`https://hanzo.network${path}`)
+    expect(await meta(page, 'og:url')).toBe(`https://hanzo.network${path}`)
+    expect(await meta(page, 'og:title')).toBe(title)
+    expect(await meta(page, 'twitter:title')).toBe(title)
+    expect(await page.locator('head meta[name="robots"]').count()).toBe(0)
   })
 }
 
 test('the browser title follows an in-app move between pages', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: 'Build', exact: true }).first().click()
-  await expect(page).toHaveTitle(TITLES['/build'])
+  await expect(page).toHaveTitle(routePage('/build')!.title)
   await page.getByRole('link', { name: 'Economics', exact: true }).first().click()
-  await expect(page).toHaveTitle(TITLES['/economics'])
+  await expect(page).toHaveTitle(routePage('/economics')!.title)
 })
 
 test('no page logs a console error or throws, with the network mocked', async ({ page }) => {
@@ -232,7 +247,7 @@ test('no page logs a console error or throws, with the network mocked', async ({
   await serveChain(page, RPC_TESTNET_URL)
   await serveModels(page)
   await page.route(CHAT_URL, (route) => route.fulfill({ json: { choices: [{ message: { content: 'Hello.' } }] } }))
-  for (const path of Object.keys(TITLES)) {
+  for (const path of PAGES) {
     await page.goto(path)
     await page.waitForLoadState('networkidle')
   }
@@ -250,7 +265,7 @@ for (const path of ['/pricing', '/build']) {
 }
 
 // A page head must paint in the first frame: LCP on a throttled phone waited on a fade-in (26 Nov 2026).
-for (const path of ['/build', '/economics', '/ecosystem', '/early', '/pricing']) {
+for (const path of PAGES.filter((p) => p !== '/')) {
   test(`the head of ${path} has no entrance animation`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 })
     await page.goto(path)
@@ -293,4 +308,73 @@ test('the header fits at every width: a menu button below 768px, the links from 
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth), `sideways scroll at ${width}`).toBeLessThanOrEqual(width)
   }
+})
+
+test('the head moves with an in-app navigation: canonical, og:url and description, not just the title', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Build', exact: true }).first().click()
+  await expect(page).toHaveTitle(routePage('/build')!.title)
+  expect(await page.locator('head link[rel="canonical"]').getAttribute('href')).toBe('https://hanzo.network/build')
+  expect(await meta(page, 'og:url')).toBe('https://hanzo.network/build')
+  expect(await meta(page, 'description')).toBe(routePage('/build')!.description)
+  expect(await page.locator('head link[rel="canonical"]').count()).toBe(1)
+})
+
+for (const path of ['/no-such-page', '/team/who', '/build/extra']) {
+  test(`${path} is this site's 404: noindex, its own title, links home, never hanzo.ai`, async ({ page }) => {
+    const leftSite: string[] = []
+    page.on('request', (r) => r.isNavigationRequest() && !r.url().startsWith('http://localhost') && leftSite.push(r.url()))
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found')
+    await expect(page).toHaveTitle('Page not found · Hanzo Network')
+    expect(await meta(page, 'robots')).toBe('noindex')
+    expect(await page.locator('head link[rel="canonical"]').count()).toBe(0)
+    await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
+    const home = page.locator('main').getByRole('link', { name: 'Home', exact: true })
+    await expect(home).toHaveAttribute('href', '/')
+    // Every link it offers is a page that exists.
+    for (const href of await page.locator('main a[href^="/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) expect(['/', ...PAGES]).toContain(href)
+    expect(new URL(page.url()).pathname).toBe(path)
+    await home.click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(H1['/'])
+    expect(await page.locator('head meta[name="robots"]').count()).toBe(0)
+    expect(leftSite).toEqual([])
+  })
+}
+
+// Every page is prerendered: a crawler, or a browser with scripts off, reads the page itself.
+for (const path of PAGES) {
+  test(`${path} is in the HTML with JavaScript off: its h1, title, canonical and a filled main`, async ({ browser }, info) => {
+    const context = await browser.newContext({ baseURL: info.project.use.baseURL, javaScriptEnabled: false })
+    const page = await context.newPage()
+    const res = await page.goto(path)
+    expect(res!.status()).toBe(200)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(H1[path])
+    await expect(page).toHaveTitle(routePage(path)!.title)
+    expect(await page.locator('head link[rel="canonical"]').getAttribute('href')).toBe(`https://hanzo.network${path}`)
+    expect((await page.locator('main').innerText()).length).toBeGreaterThan(500)
+    await context.close()
+  })
+
+  test(`${path} hydrates without a console error or a warning about the markup`, async ({ page }) => {
+    const problems: string[] = []
+    page.on('console', (m) => (m.type() === 'error' || m.type() === 'warning') && problems.push(`console.${m.type()}: ${m.text()}`))
+    page.on('pageerror', (e) => problems.push(`uncaught: ${e.message}`))
+    await page.route((url) => url.hostname !== 'localhost', (route) => route.fulfill({ status: 204 }))
+    await serveChain(page)
+    await serveModels(page)
+    await page.goto(path)
+    await page.waitForLoadState('networkidle')
+    await expect(page.locator('html')).toHaveAttribute('data-path', path)
+    expect(problems).toEqual([])
+  })
+}
+
+test('robots.txt allows all and names the sitemap; the sitemap lists exactly the pages that exist', async ({ request }) => {
+  const robots = await (await request.get('/robots.txt')).text()
+  expect(robots).toContain('User-agent: *')
+  expect(robots).toContain('Sitemap: https://hanzo.network/sitemap.xml')
+  const xml = await (await request.get('/sitemap.xml')).text()
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+  expect(locs).toEqual(PAGES.map((p) => `https://hanzo.network${p}`))
 })
