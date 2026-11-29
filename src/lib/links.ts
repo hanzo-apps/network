@@ -97,3 +97,9 @@ export const ZOO_FOUNDATION = 'https://zoo.ngo'
 export const CONSOLE = 'https://platform.hanzo.ai'
 /** The console's API keys page (listed in its manifest); read 29 Nov 2026 (200). */
 export const CONSOLE_API_KEYS = 'https://platform.hanzo.ai/settings/api-keys'
+
+// /network and /proof-of-ai
+/** HIP-0024, the sovereign L1 (read 29 Nov 2026). */
+export const HIP_0024 = 'https://hips.hanzo.ai/docs/hip-0024-hanzo-sovereign-l1-chain-architecture/'
+/** The Proof of AI spec in this site's public repo (docs/proof-of-ai.md; the repo answered unauthenticated on 29 Nov 2026). */
+export const POAI_SPEC = 'https://github.com/hanzo-apps/network/blob/main/docs/proof-of-ai.md'

@@ -161,3 +161,10 @@ What exists around the network. Each entry was loaded and read on 26 Nov 2026; t
 - [Status](https://status.hanzo.network): Hanzo's platform status.
 - [Pricing](https://hanzo.network/pricing): Per-token model prices, live from the API.
 - [Formal proofs](https://proofs.hanzo.network): Machine-checked proofs for Hanzo's agent and ML systems; none of them is about Proof of AI.
+
+## Network architecture and Proof of AI (/network, /proof-of-ai)
+
+- [Network architecture](https://hanzo.network/network): hanzod, the per-machine daemon, and the Hanzo chain as a sovereign L1 (HIP-0024), with the live block height of each public RPC. Settlement through the A-Chain, Z-Chain, Lux Quasar and a destination chain is Designed.
+- [Proof of AI](https://hanzo.network/proof-of-ai): what is implemented today (a Go verifier for the matrix checks, 22 tests; In progress) apart from what is Designed (the seven-step job lifecycle, P3Q settlement, anti-farming rules).
+- [HIP-0024](https://hips.hanzo.ai/docs/hip-0024-hanzo-sovereign-l1-chain-architecture/): Hanzo Sovereign L1 Chain Architecture.
+- [Proof of AI spec](https://github.com/hanzo-apps/network/blob/main/docs/proof-of-ai.md): the design this site follows.
