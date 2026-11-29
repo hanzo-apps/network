@@ -28,6 +28,7 @@ export default function Standards() {
                 <p className="mt-3 text-base leading-relaxed text-muted-foreground">
                   {h.implementation ? `Implementation: ${h.implementation}.` : 'No implementation stated.'}
                 </p>
+                {h.note && <p className="mt-2 text-base leading-relaxed text-muted-foreground">{h.note}</p>}
                 <a href={h.href} className={`${textLink} mt-2`}>{h.id}</a>
               </Card>
             </Reveal>

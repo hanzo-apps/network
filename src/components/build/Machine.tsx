@@ -17,7 +17,7 @@ export default function Machine() {
       </Reveal>
       <Reveal className="mt-10 grid items-start gap-6 md:grid-cols-2 md:gap-10">
         <div>
-          <Tag is="Live" />
+          <Tag is="In progress" />
           <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">
             <code className={cmd}>hanzo link</code> joins this machine to your own organisation's fleet, on its private network, with a shell the console can drive. Sign in first. It is not a public provider marketplace, and it earns nothing today.
           </p>

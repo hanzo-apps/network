@@ -24,7 +24,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     url: MODELS_URL,
     auth: 'None',
     returns: "The catalog: each model's id, owner, context window and price per million tokens.",
-    shape: { keys: ['object', 'data'], list: { at: 'data', keys: ['id', 'object', 'owned_by'] } },
+    shape: { keys: ['object', 'data'], list: { at: 'data', keys: ['id', 'object', 'owned_by', 'context_window', 'pricing'] } },
   },
   {
     id: 'chat',

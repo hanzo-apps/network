@@ -13,6 +13,9 @@ export type Item = {
   also?: { name: string; href: string }
 }
 
+/** The tests in the published Go verifier (luxfi/crypto, poi), counted once: the roadmap and /proof-of-ai both say it. */
+export const GO_VERIFIER_TESTS = 22
+
 /** What runs today. Each is read live somewhere on this site. */
 export const RUNNING: Item[] = [
   { label: 'Running today', title: 'The Hanzo chain', tag: 'Live', text: 'Mainnet answers on chain RPC; the home page reads its block height.', gates: [], source: { name: 'Explorer', href: EXPLORER } },
@@ -25,7 +28,7 @@ export const GATED: Item[] = [
     label: 'Phase 0',
     title: 'Arithmetic and wire freeze',
     tag: 'In progress',
-    text: 'Freeze the field, formats and challenge rules. A Go verifier for the matrix checks is published, with 22 tests.',
+    text: `Freeze the field, formats and challenge rules. A Go verifier for the matrix checks is published, with ${GO_VERIFIER_TESTS} tests.`,
     gates: [
       'Field, serialization, domain tags, accumulator and overflow rules, graph operations and challenge derivation frozen.',
       'Byte-identical CPU and GPU vectors for every activated operation.',
@@ -74,7 +77,7 @@ export const GATED: Item[] = [
   },
   {
     label: 'Phase 4',
-    title: 'Succinct-proof settlement',
+    title: 'Succinct-proof authority',
     tag: 'Designed',
     text: 'P3Q replaces the optimistic path as the Z-Chain settlement rollup. Until then Z-Chain only checkpoints an already-final A-Chain receipt root.',
     gates: [

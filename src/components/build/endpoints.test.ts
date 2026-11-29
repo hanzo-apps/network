@@ -68,3 +68,9 @@ describe('chain JSON-RPC', () => {
     expect(rpcHex(null)).toBeNull()
   })
 })
+
+describe('the models shape', () => {
+  it('checks what the page promises: context window and pricing, not just id and owner', () => {
+    expect(ENDPOINTS.find((e) => e.id === 'models')!.shape!.list!.keys).toEqual(expect.arrayContaining(['context_window', 'pricing']))
+  })
+})
