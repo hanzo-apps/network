@@ -174,3 +174,17 @@ What exists around the network. Each entry was loaded and read on 26 Nov 2026; t
 - [Security](https://hanzo.network/security): The validator joins the mesh over a post-quantum handshake with ML-DSA-65 identities (Live, from the hanzoai/node README; the code is source-available, not open source). Proof of AI soundness bounds, 1/p per vector with p = 2^61 - 1 and at most 2^-122 for two vectors, are Designed. Security HIPs are listed with their own status.
 - Report a security problem: security@hanzo.ai (https://hanzo.network/.well-known/security.txt).
 - [Roadmap](https://hanzo.network/roadmap): Gates, not dates. Each item states what it is, its status (Live, In progress or Designed), the gate it must pass and the source.
+
+<!-- /deploy and /inference -->
+## Deploy
+
+- [Deploy](https://hanzo.network/deploy): Run AI workloads on Hanzo. Live: the OpenAI-compatible API at api.hanzo.ai. GPU machines launch in the console with a Hanzo account.
+- [Inference](https://hanzo.network/inference): What the network serves now, read live from api.hanzo.ai/v1/models.
+- Hanzo's published GPU price list (a price list, not live availability): GET https://api.hanzo.ai/v1/pricing/gpu
+- [Launch a machine](https://platform.hanzo.ai/machines): The console page where a machine is launched; it needs a Hanzo account.
+- [GPU pricing in the console](https://platform.hanzo.ai/gpus/pricing): The console's own GPU price page.
+
+```bash
+hanzo pricing gpu
+hanzo compute machines --help
+```

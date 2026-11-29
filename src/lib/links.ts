@@ -117,3 +117,11 @@ export const HIP_0085 = 'https://hips.hanzo.ai/docs/hip-0085-wallet-pq-account-t
 export const HIP_0086 = 'https://hips.hanzo.ai/docs/hip-0086-tx-auth-envelope'
 export const HIP_0088 = 'https://hips.hanzo.ai/docs/hip-0088-session-kem'
 export const HIP_0098 = 'https://hips.hanzo.ai/docs/hip-0098-governance-upgrade-keys'
+
+/* /deploy and /inference */
+/** Hanzo's published GPU price list; read when /deploy loads. Anonymous. Not stock. */
+export const GPU_PRICES = `${API}/v1/pricing/gpu`
+/** The console page where a signed-in visitor launches a machine. */
+export const CONSOLE_MACHINES = 'https://platform.hanzo.ai/machines'
+/** The console's own GPU price page. */
+export const CONSOLE_GPU_PRICING = 'https://platform.hanzo.ai/gpus/pricing'
