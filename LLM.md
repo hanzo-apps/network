@@ -27,6 +27,9 @@ src/
   components/pricing/        /pricing sections: Models (the table)
   components/ui/             button (buttonClass, inlineLink, textLink, navLink), card, tag, code (copyable block), section (container, Section, Eyebrow, H1, H2, Label, Disc), reveal, glow, live (the polite status region), start (the three-step first call)
   components/Compare.tsx     the proof-versus-votes table, shared by home and /economics
+  components/Nav.tsx         the header: the wordmark, the mega-menu (nav/Mega.tsx, lg and up) or the drawer (nav/Drawer.tsx, below lg), Foundation, Console
+  components/nav/            Mega (five group buttons, one panel each), Drawer (disclosures), Item (label and one line), Chevron
+  components/Footer.tsx      six link groups and the small Hanzo group from lib/menu.ts, the socials, the legal row, Your Privacy Choices
   components/Shell.tsx       the frame every route shares (Nav, Footer, Scroll); sets the browser title (one map)
   components/Measure.tsx     @hanzo/event: the first-party stream and the tag manager, one pageview per route
   components/Consent.tsx     the cookie bar and sheet, and "Your Privacy Choices" (the footer links to #choices)
@@ -36,6 +39,7 @@ src/
   lib/solutions.ts           the five home solutions, once (also held to public/llms.txt by a test)
   lib/pillars.ts             the six pillars, once (held to public/llms.txt by a test; the words are the CTO's spec: sovereign per-model chains, never "subnet")
   lib/ecosystem.ts           the /ecosystem entries, once, tagged by what each page showed; the home strip picks four; held to public/llms.txt by a test
+  lib/menu.ts                the header groups (Compute, Network, Developers, Ecosystem, Resources) and footer groups (those, Governance, plus the small Hanzo group), once: pages come from PAGES in routes.ts by group, outside links are links.ts constants, and the one-line blurbs live here
   lib/status.ts              the three status words (a type; no component imports)
   lib/quickstart.ts          the first-call curl shown on /pricing and /build
   lib/request.ts             request(url, init, ms): the one way a network call is made; a deadline, the caller's cancel, no cookies, a typed RequestError (timeout, aborted, status, network)
@@ -68,6 +72,7 @@ docs/proof-of-ai.md          the Proof of AI spec: designed, not live
 - `chat.ts` is the one place the chat endpoint is called.
 - `catalog.ts`: Home's telemetry and Pricing both call `loadModels()` (one request) and `countModels()` (one number).
 - The browser title of each route is one map in `Shell.tsx`.
+- The header and footer list pages from `menu.ts`, which reads `PAGES` in `routes.ts`: a page appears in the menus by being given a group there. Outside destinations are named in `menu.ts` from `links.ts` constants. The header has no invite button; "Foundation" (`ZOO_FOUNDATION`, zoo.ngo) says nothing more than that name, and "Console" (`CONSOLE`) is the one outlined header action. The mega-menu opens from `lg` (1024px) up; below it the drawer holds the same groups as disclosures. Genesis (`TOKEN_SITE`) is one small secondary link in the footer's Resources and nowhere else. `e2e/nav.spec.ts` holds the header and footer.
 
 ## The honesty rule
 

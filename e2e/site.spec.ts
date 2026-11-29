@@ -153,12 +153,13 @@ test('title and description say what the network is, in the page, the share tags
   expect(await meta('twitter:description')).toBe(description)
 })
 
-test('the footer matches hanzo.ai columns, socials, and privacy choices', async ({ page }) => {
+test('the footer has the six groups, the small Hanzo group, socials, and privacy choices', async ({ page }) => {
   await page.goto('/')
   const footer = page.getByRole('contentinfo')
-  for (const col of ['Models', 'Apps', 'Creative AI', 'API Platform', 'Cloud', 'Developers', 'Solutions', 'Teams', 'Industries', 'Programs', 'Learn', 'Company']) {
-    await expect(footer.getByRole('navigation', { name: col })).toBeVisible()
+  for (const col of ['Compute', 'Network', 'Developers', 'Ecosystem', 'Governance', 'Resources', 'Hanzo']) {
+    await expect(footer.getByRole('navigation', { name: col, exact: true })).toBeVisible()
   }
+  await expect(footer.getByRole('navigation', { name: 'Models' })).toHaveCount(0)
   await expect(footer.getByRole('navigation', { name: 'Hanzo Social Channels' })).toBeVisible()
   await expect(footer.getByRole('link', { name: 'Privacy choices' })).toHaveAttribute('href', '#choices')
 })
@@ -268,29 +269,15 @@ for (const path of ['/build', '/economics', '/ecosystem', '/early', '/pricing'])
   })
 }
 
-test('the header fits at every width: a menu button below 768px, the links from 768px, and nothing touches or scrolls sideways', async ({ page }) => {
-  for (const width of [640, 700, 768, 900, 1024]) {
+test('the header fits at every width: a menu button below 1024px, the groups from 1024px, and nothing scrolls sideways', async ({ page }) => {
+  for (const width of [640, 768, 1023, 1024, 1280]) {
     await page.setViewportSize({ width, height: 800 })
     await page.goto('/')
     await page.evaluate(() => document.fonts.ready)
     const header = page.locator('header')
-    const main = header.getByRole('navigation', { name: 'Main' })
-    const menu = header.getByRole('button', { name: 'Open menu' })
     const home = (await header.getByRole('link', { name: 'Hanzo home' }).boundingBox())!
     expect(home.height, `the name stays on one line at ${width}`).toBeLessThan(40)
-    if (width < 768) {
-      await expect(menu, `menu button at ${width}`).toBeVisible()
-      await expect(main, `no row of links at ${width}`).toBeHidden()
-    } else {
-      await expect(menu, `no menu button at ${width}`).toBeHidden()
-      const links = main.getByRole('link')
-      const first = (await links.first().boundingBox())!
-      const last = (await links.last().boundingBox())!
-      const invite = (await header.getByRole('link', { name: 'Enter invite code' }).boundingBox())!
-      expect(first.x - (home.x + home.width), `room after the name at ${width}`).toBeGreaterThanOrEqual(16)
-      expect(invite.x - (last.x + last.width), `room before the button at ${width}`).toBeGreaterThanOrEqual(16)
-      expect(invite.x + invite.width, `the button keeps its gutter at ${width}`).toBeLessThanOrEqual(width - 32)
-    }
+    await expect(header.getByRole('button', { name: 'Open menu' }), `menu button at ${width}`).toBeVisible({ visible: width < 1024 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth), `sideways scroll at ${width}`).toBeLessThanOrEqual(width)
   }
 })

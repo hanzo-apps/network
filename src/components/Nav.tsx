@@ -1,18 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
+import Drawer from '@/components/nav/Drawer'
+import Mega from '@/components/nav/Mega'
 import { buttonClass, navLink } from '@/components/ui/button'
-import { DOCS } from '@/lib/links'
-import { EARLY, INVITE_LABEL } from '@/lib/early'
+import { CONSOLE, ZOO_FOUNDATION } from '@/lib/links'
 
-const LINKS = [
-  { label: 'Solutions', to: '/#solutions' },
-  { label: 'Build', to: '/build' },
-  { label: 'Economics', to: '/economics' },
-  { label: 'Ecosystem', to: '/ecosystem' },
-  { label: 'Pricing', to: '/pricing' },
-  { label: 'Docs', href: DOCS },
-]
-
+/** The header: the wordmark, five groups (a drawer below lg), Foundation and Console. */
 export default function Nav() {
   const [open, setOpen] = useState(false)
   const { key } = useLocation()
@@ -29,18 +22,9 @@ export default function Nav() {
     return () => document.removeEventListener('keydown', esc)
   }, [open])
 
-  const links = (cls: string) =>
-    LINKS.map((l) =>
-      'to' in l ? (
-        <Link key={l.label} to={l.to!} className={cls}>{l.label}</Link>
-      ) : (
-        <a key={l.label} href={l.href} className={cls}>{l.label}</a>
-      ),
-    )
-
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
-      <div className="flex h-[60px] w-full items-center justify-between px-5 md:px-8 lg:px-9">
+      <div className="flex h-[60px] w-full items-center px-5 md:px-8 lg:px-9">
         <Link
           to="/"
           aria-label="Hanzo home"
@@ -56,15 +40,16 @@ export default function Nav() {
         >
           hanzo
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-5 md:flex lg:gap-8">{links(navLink)}</nav>
-        <div className="hidden md:block">
-          {/* "Invite code" between md and lg keeps the row clear of the links at 768px; the name stays whole for everyone. */}
-          <Link to={EARLY} aria-label={INVITE_LABEL} className={buttonClass('small')}>
-            <span className="lg:hidden">Invite code</span>
-            <span className="hidden lg:inline">{INVITE_LABEL}</span>
-          </Link>
+        <Mega />
+        <div className="ml-auto hidden items-center gap-5 lg:flex">
+          <a href={ZOO_FOUNDATION} className={`${navLink} inline-flex h-11 items-center px-1`}>
+            Foundation
+          </a>
+          <a href={CONSOLE} className={buttonClass('small')}>
+            Console
+          </a>
         </div>
-        <div className="md:hidden">
+        <div className="ml-auto lg:hidden">
           <button
             ref={toggle}
             type="button"
@@ -80,14 +65,7 @@ export default function Nav() {
           </button>
         </div>
       </div>
-      {open && (
-        <nav id="menu" aria-label="Menu" className="flex flex-col border-t border-border px-[clamp(20px,2.5vw,36px)] pb-4 md:hidden">
-          {links('flex h-12 items-center text-base text-foreground')}
-          <Link to={EARLY} className={`${buttonClass('primary')} mt-2`}>
-            {INVITE_LABEL}
-          </Link>
-        </nav>
-      )}
+      {open && <Drawer onGo={() => setOpen(false)} />}
     </header>
   )
 }
