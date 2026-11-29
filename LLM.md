@@ -14,7 +14,7 @@ The site for Hanzo Network (hanzo.network): the open-compute portal. Deploy, Pro
 
 ```
 src/
-  App.tsx                    the six routes inside Shell (nav, footer, browser title); the chain's old paths; `*` hands off to hanzo.ai
+  App.tsx                    every page in pages/index.ts inside Shell (case-sensitive), LEGACY from routes.ts, `*` is NotFound
   pages/Home.tsx             `/`         hero (Deploy / Provide / Build) + live telemetry (mainnet and testnet block height, models served, each with its read time), Three ways in, how it fits (hanzod, chain, Proof of AI Designed), ecosystem strip, research, closing with one quiet genesis link
 
   App.tsx                    the router: every page in `pages/index.ts` inside Shell (nav, footer, head), the LEGACY paths, `*` renders NotFound; Chat and Consent mount client-only
@@ -35,8 +35,6 @@ src/
   pages/Governance.tsx       `/governance` how changes are proposed and decided: the HIP lifecycle (HIP-0000), then four parts as cards (lib/governance.ts)
   pages/Research.tsx         `/research`   the papers and the HIPs the design rests on (lib/research.ts); the tag is how real what each describes is
   pages/Pricing.tsx          `/pricing`   live model catalog from api.hanzo.ai/v1/models
-  pages/Early.tsx            `/early`     the invite gate (components/early/Gate.tsx), the queue (Queue.tsx), where invites come from (see below)
-  components/early/          the gate (Gate), the queue (Queue), the shared slots and segments
   components/home/           Hero, HeroArt, Telemetry, Ways, Architecture, Around, Research, Closing
 
   components/home/           home sections
@@ -58,7 +56,6 @@ src/
   lib/entry.ts               Item (the card shape of /governance and /research) and llmsLine(): the one line public/llms.txt carries for an item
   lib/governance.ts          HIP stages, types, roles, decision rule and the four parts, once; held to public/llms.txt by a test
   lib/research.ts            the papers and HIPs, once; held to public/llms.txt by a test
-  lib/solutions.ts           the five home solutions, once (also held to public/llms.txt by a test)
 
   lib/pillars.ts             the six pillars, once (held to public/llms.txt by a test; the words are the CTO's spec: sovereign per-model chains, never "subnet")
   lib/ecosystem.ts           the /ecosystem entries, once, tagged by what each page showed; the home strip picks four; held to public/llms.txt by a test
@@ -86,7 +83,6 @@ docs/proof-of-ai.md          the Proof of AI spec: designed, not live
 - `Tag` (`<Tag is="Designed" />`) is the only status marker. Its one prop is `Live`, `In progress` or `Designed`.
 - `links.ts` is the only place a URL is written; pages import the constant. `src/lib/links.test.ts` fails on any `https://` literal in `src/` outside `links.ts`, tests and two files (`Consent.tsx` and `Measure.tsx` keep their own: they must stay byte-identical to the upstream hanzo-apps/network copies they mirror, so upstream changes merge cleanly; that allow-list is exactly those two plus `links.ts`).
 - Never link `github.com/luxfi/*`: that organisation is hidden on GitHub and 404s for visitors. Link Lux code at `https://git.hanzo.ai/luxfi/*` or `https://github.com/luxdao/*`; the same test fails on `github.com/luxfi` anywhere in `src/` or `public/` (including `llms.txt`).
-- `solutions.ts` holds the five home solutions once; the cards draw them and a test holds `public/llms.txt` to the same titles, statuses and addresses.
 - "Get an API key" goes through `useVisitorLink()` (`lib/visitorLink.ts`, used in `ui/start.tsx`), so the visitor's id travels, as it does for `/login`.
 - `Code` (`components/ui/code.tsx`) is the one copyable block; Pricing and /build both use it. `commands.ts` holds /build's commands, and `public/llms.txt` must contain every one (a unit test checks).
 - `gpu.ts`: `loadGpuPrices(signal)` reads `GPU_PRICES` (api.hanzo.ai/v1/pricing/gpu, anonymous, 10 s deadline through `request()`), checks every field and throws on any bad shape, never filling a default; `useGpuPrices()` is loading, live (tiers and the read time) or down. It is Hanzo's published price list, not stock; launching is the console (`CONSOLE_MACHINES`). No GPU price is ever written in the source.
@@ -96,11 +92,11 @@ docs/proof-of-ai.md          the Proof of AI spec: designed, not live
 - `networks.ts` is the one list of chains, with each chain's native currency (mainnet "AI"; none for testnet and devnet, which no source names); /build and `llms.txt` agree with it (a unit test checks).
 - The validator command (`hanzo chain up testnet`) is `VALIDATOR_COMMAND` in `commands.ts`; `hanzo fabric` is a deprecated alias and is never printed.
 - Numbers become text in `format.ts` (`count`, `decimals`, `significant`) and `supply.ts` (`short`, `shortAI`); components do not retype chain ids or supply figures.
-- One style per thing: `H1` and `H2` (the home `H1` has a `big` size), `Label` (small mono uppercase), `Glow`, `Live` (every polite announcement), `textLink` (a link on its own line; it composes `inlineLink`, a link inside a sentence), `navLink` (Nav and Footer). Do not retype them.
+- One style per thing: `H1` and `H2` (the home `H1` has a `big` size), `Label` (small mono uppercase), `Glow`, `Live` (every polite announcement), `textLink` (a link on its own line; it composes `inlineLink`, a link inside a sentence), `navLink` (the header). Do not retype them.
 - Page heads and the first section of each page have no entrance animation (`e2e/site.spec.ts`), so the heading paints in the first frame.
 - `chat.ts` is the one place the chat endpoint is called.
 - `catalog.ts`: Home's telemetry and Pricing both call `loadModels()` (one request) and `countModels()` (one number).
-- The browser title of each route is one map in `Shell.tsx`.
+- Each page's title, description, canonical and share tags come from `routes.ts` through `head.ts` (prerender and client moves alike). The footer prints no year, so a page built one year still hydrates the next.
 - The header and footer list pages from `menu.ts`, which reads `PAGES` in `routes.ts`: a page appears in the menus by being given a group there. Outside destinations are named in `menu.ts` from `links.ts` constants. The header has no invite button; "Foundation" (`ZOO_FOUNDATION`, zoo.ngo) says nothing more than that name, and "Console" (`CONSOLE`) is the one outlined header action. The mega-menu opens from `lg` (1024px) up; below it the drawer holds the same groups as disclosures. Genesis (`TOKEN_SITE`) is one small secondary link in the footer's Resources and nowhere else. `e2e/nav.spec.ts` holds the header and footer.
 
 ## The honesty rule

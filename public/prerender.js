@@ -5,5 +5,9 @@
 ;(function () {
   var d = document.documentElement
   var path = location.pathname.replace(/\/+$/, '') || '/'
-  if (d.getAttribute('data-path') !== path) d.hidden = true
+  if (d.getAttribute('data-path') !== path) {
+    d.hidden = true
+    // If the app never runs (a blocked or failed bundle), show what there is rather than a blank page.
+    setTimeout(function () { d.hidden = false }, 5000)
+  }
 })()

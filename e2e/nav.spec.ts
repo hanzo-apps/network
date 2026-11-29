@@ -168,3 +168,13 @@ test('footer: the groups, Genesis as one small link in Resources, no hanzo.ai pr
     expect(b.height, await l.innerText()).toBeGreaterThanOrEqual(24)
   }
 })
+
+test('choosing an item in a panel leaves focus on its group button, never on the page body', async ({ page }) => {
+  const nav = await desktop(page)
+  const dev = nav.getByRole('button', { name: 'Developers' })
+  await dev.click()
+  await page.locator('#panel-Developers').getByRole('link', { name: /^Build/ }).click()
+  await expect(page).toHaveURL(/\/build$/)
+  await expect(dev).toBeFocused()
+  await expect(dev).toHaveAttribute('aria-expanded', 'false')
+})

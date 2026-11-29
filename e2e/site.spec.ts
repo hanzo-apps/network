@@ -116,13 +116,17 @@ test('/early, the removed invite gate, lands on the home page in the app', async
   expect(new URL(page.url()).pathname).toBe('/')
 })
 
-test('footer year is current', async ({ page }) => {
-  await page.goto('/')
-  const footer = (await page.getByRole('contentinfo').first().innerText())
-  const year = String(new Date().getFullYear())
-  expect(footer).toContain(year)
-  const stale = [...footer.matchAll(/©\s*(20\d\d)/g)].map((m) => m[1]).filter((y) => y !== year)
-  expect(stale).toEqual([])
+test('the footer names the company with no year, so a page built one year hydrates the next', async ({ page }) => {
+  const problems: string[] = []
+  page.on('console', (m) => (m.type() === 'error' || m.type() === 'warning') && problems.push(m.text()))
+  page.on('pageerror', (e) => problems.push(e.message))
+  await page.clock.install({ time: new Date(Date.UTC(new Date().getUTCFullYear() + 1, 0, 2)) })
+  await page.goto('/build')
+  await page.waitForLoadState('networkidle')
+  const footer = await page.getByRole('contentinfo').first().innerText()
+  expect(footer).toContain('© Hanzo AI Inc')
+  expect(footer).not.toMatch(/©\s*20\d\d/)
+  expect(problems).toEqual([])
 })
 
 test('the Zen font ships and is used', async ({ page }) => {
@@ -318,7 +322,7 @@ test('the head moves with an in-app navigation: canonical, og:url and descriptio
   expect(await page.locator('head link[rel="canonical"]').count()).toBe(1)
 })
 
-for (const path of ['/no-such-page', '/team/who', '/build/extra']) {
+for (const path of ['/no-such-page', '/team/who', '/build/extra', '/Build']) {
   test(`${path} is this site's 404: noindex, its own title, links home, never hanzo.ai`, async ({ page }) => {
     const leftSite: string[] = []
     page.on('request', (r) => r.isNavigationRequest() && !r.url().startsWith('http://localhost') && leftSite.push(r.url()))

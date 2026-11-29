@@ -28,22 +28,23 @@ if (head < 0 || headEnd < head) throw new Error('dist/index.html has no <!--head
 if (!shell.includes('<html lang="en">')) throw new Error('dist/index.html has no <html lang="en"> to mark')
 if (!shell.includes('<div id="root"></div>')) throw new Error('dist/index.html has no empty root to fill')
 
-const page = (url, mark) => {
-  const { body, head: tags } = render(url)
-  return shell
+const page = ({ body, head: tags }, mark) =>
+  shell
     .replace(shell.slice(head, headEnd + END.length), () => `${START}\n    ${tags}\n    ${END}`)
     .replace('<html lang="en">', () => `<html lang="en" data-path="${mark}">`)
     .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
-}
 
 const write = (file, html) => {
   fs.mkdirSync(path.dirname(path.join(dist, file)), { recursive: true })
   fs.writeFileSync(path.join(dist, file), html)
 }
 
-for (const url of paths) write(render(url).file, page(url, url))
+for (const url of paths) {
+  const r = render(url)
+  write(r.file, page(r, url))
+}
 // A path no page owns renders the 404; "/404" never equals an address, so the client renders it fresh.
-write('404.html', page('/404', '/404'))
+write('404.html', page(render('/404'), '/404'))
 write('sitemap.xml', sitemapXml())
 fs.rmSync(tmp, { recursive: true, force: true })
 console.log(`prerendered ${paths.length} pages, 404.html and sitemap.xml`)

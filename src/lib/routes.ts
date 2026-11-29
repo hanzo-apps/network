@@ -2,7 +2,7 @@
  * Every page this site owns, once: its path, browser and share title, description,
  * and where it sits in the header and footer. Shell sets the title from it, the
  * prerender writes each page's <head> and the sitemap from it, and Nav and Footer
- * list it. A page is added here and in App.tsx, nowhere else. A page listed here
+ * list it. A page is added here and in pages/index.ts, nowhere else. A page listed here
  * but not yet wired in App.tsx does not exist: no route, no sitemap entry, no link.
  * LEGACY below is every old path that is answered by something other than a page
  * or the 404.

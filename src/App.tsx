@@ -28,7 +28,8 @@ export const AppRoutes = () => (
     <Route element={<Shell routed={ROUTED} />}>
       {ROUTED.map((path) => {
         const Page = COMPONENTS[path];
-        return <Route key={path} path={path} element={<Page />} />;
+        // caseSensitive: /Build is not /build. Its head would say 404 while its body said Build.
+        return <Route key={path} path={path} caseSensitive element={<Page />} />;
       })}
       <Route path="*" element={<NotFound routed={ROUTED} />} />
     </Route>

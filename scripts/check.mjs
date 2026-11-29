@@ -51,17 +51,18 @@ for (const url of listed) {
 }
 const titles = listed.map((u) => decode(fs.readFileSync(path.join(dist, file(u.slice(SITE.length))), 'utf8').match(/<title>([^<]*)<\/title>/)?.[1] ?? ''))
 if (new Set(titles).size !== titles.length) fail.push('two pages share a <title>')
-for (const f of fs.readdirSync(dist).filter((n) => n.endsWith('.html'))) {
-  if (/invite code/i.test(fs.readFileSync(path.join(dist, f), 'utf8'))) fail.push(`${f} mentions an invite code: the invite gate was removed`)
-}
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (e.name === 'assets' ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]))
+// Every page, nested ones (providers/join.html) included.
+for (const f of walk(dist).filter((n) => n.endsWith('.html'))) {
+  if (/invite code/i.test(fs.readFileSync(f, 'utf8'))) fail.push(`${path.relative(dist, f)} mentions an invite code: the invite gate was removed`)
+}
 for (const f of walk(dist).filter((n) => n.endsWith('.html') && n !== path.join(dist, '404.html'))) {
   const p = '/' + path.relative(dist, f).replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '')
   if (!listed.includes(SITE + p)) fail.push(`${f} is written but sitemap.xml does not list ${SITE + p}`)
 }
 const notFound = fs.readFileSync(path.join(dist, '404.html'), 'utf8')
 if (!notFound.includes('name="robots" content="noindex"') || !/<h1[^>]*>Page not found/.test(notFound)) fail.push('404.html is not the noindex "Page not found" page')
-if (!fs.readFileSync('public/robots.txt', 'utf8').includes(`Sitemap: ${SITE}/sitemap.xml`)) fail.push('robots.txt does not name the sitemap')
+if (!fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8').includes(`Sitemap: ${SITE}/sitemap.xml`)) fail.push('robots.txt does not name the sitemap')
 
 const keys = [...new Set(js.match(/pk-[A-Za-z0-9_-]{20,}/g) ?? [])]
 if (!keys.length) fail.push('no pk- ingest key in the bundle: every anonymous event would be refused')

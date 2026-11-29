@@ -17,7 +17,7 @@ import {
 import { FOOTER_GROUPS, HANZO_GROUP, type MenuGroup, type MenuItem } from '@/lib/menu'
 import { PrivacyChoicesIcon } from './Consent'
 
-type FooterLink = { label: string; href: string; external?: boolean }
+type FooterLink = { label: string; href: string }
 
 const linkCls =
   'flex min-h-6 min-w-6 items-center py-0.5 text-[13px] leading-[1.38] text-muted-foreground no-underline transition-colors duration-150 hover:text-foreground'
@@ -58,16 +58,16 @@ function Column({ group }: { group: MenuGroup }) {
 }
 
 const SOCIALS: FooterLink[] = [
-  { label: 'Discord', href: DISCORD, external: true },
-  { label: 'Telegram', href: TELEGRAM, external: true },
-  { label: 'X', href: X, external: true },
-  { label: 'GitHub', href: GITHUB_ORG, external: true },
-  { label: 'LinkedIn', href: LINKEDIN, external: true },
-  { label: 'Facebook', href: FACEBOOK, external: true },
-  { label: 'Bluesky', href: BLUESKY, external: true },
-  { label: 'Reddit', href: REDDIT, external: true },
-  { label: 'TikTok', href: TIKTOK, external: true },
-  { label: 'Instagram', href: INSTAGRAM, external: true },
+  { label: 'Discord', href: DISCORD },
+  { label: 'Telegram', href: TELEGRAM },
+  { label: 'X', href: X },
+  { label: 'GitHub', href: GITHUB_ORG },
+  { label: 'LinkedIn', href: LINKEDIN },
+  { label: 'Facebook', href: FACEBOOK },
+  { label: 'Bluesky', href: BLUESKY },
+  { label: 'Reddit', href: REDDIT },
+  { label: 'TikTok', href: TIKTOK },
+  { label: 'Instagram', href: INSTAGRAM },
 ]
 
 export default function Footer() {
@@ -103,7 +103,7 @@ export default function Footer() {
       </div>
 
       <div className="flex min-h-[30px] w-full flex-wrap items-center gap-x-4 gap-y-2 pt-0.5 pr-[36px] sm:pr-[42px]">
-        <span className="text-[13px] text-muted-foreground">© {new Date().getFullYear()} Hanzo AI Inc</span>
+        <span className="text-[13px] text-muted-foreground">© Hanzo AI Inc</span>
         <nav aria-label="Terms & Policies" className="flex min-w-0 flex-wrap items-center gap-x-[22px] gap-y-2 sm:ml-auto">
           <a href={TERMS} className="inline-flex min-h-6 items-center text-[13px] leading-[1.35] text-muted-foreground no-underline transition-colors duration-150 hover:text-foreground">
             Terms

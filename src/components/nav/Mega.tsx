@@ -84,7 +84,14 @@ export default function Mega() {
                 <ul className="grid gap-1 px-9 py-4 lg:grid-cols-2 xl:grid-cols-3">
                   {g.items.map((item) => (
                     <li key={item.label}>
-                      <Item item={item} onGo={() => setOpen(null)} />
+                      <Item
+                        item={item}
+                        onGo={() => {
+                          // The panel is about to hide with focus inside it: give focus back to its button, not to <body>.
+                          nav.current?.querySelector<HTMLElement>(`[data-group="${g.title}"]`)?.focus()
+                          setOpen(null)
+                        }}
+                      />
                     </li>
                   ))}
                 </ul>
