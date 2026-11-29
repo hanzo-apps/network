@@ -93,6 +93,113 @@ test('agent links go where they say', async ({ page }) => {
   await expect(agent.getByRole('link', { name: 'MCP docs' })).toHaveAttribute('href', 'https://docs.hanzo.ai/docs/mcp/')
 })
 
+const SECTIONS = [
+  ['quickstart', 'Quickstart', 'Make your first call.'],
+  ['agent', 'Connect an agent', 'Connect your agent first.'],
+  ['endpoints', 'Endpoints', 'Endpoints.'],
+  ['network', 'Network details', 'Network details.'],
+  ['validator', 'Run a validator', 'Run a validator.'],
+  ['machine', 'Your own machine', 'Bring your own machine.'],
+  ['docs', 'Docs and code', 'Docs and code.'],
+  ['earn', 'What builders can earn', 'What builders can earn.'],
+] as const
+
+test('the index lists every section in page order and each anchor lands on its section', async ({ page }) => {
+  await open(page)
+  const index = page.getByRole('navigation', { name: 'On this page' })
+  await expect(index.getByRole('link')).toHaveText(SECTIONS.map(([, name]) => name))
+  const ids = await page.locator('main section[id]').evaluateAll((els) => els.map((e) => e.id))
+  expect(ids).toEqual(SECTIONS.map(([id]) => id))
+  for (const [id, name, heading] of SECTIONS) {
+    await expect(index.getByRole('link', { name, exact: true })).toHaveAttribute('href', `#${id}`)
+    await expect(page.locator(`#${id}`).getByRole('heading', { level: 2, name: heading })).toHaveCount(1)
+  }
+  await index.getByRole('link', { name: 'Endpoints', exact: true }).click()
+  await expect(page).toHaveURL(/#endpoints$/)
+  await expect(page.locator('#endpoints')).toBeInViewport()
+})
+
+test('page head and first section have no entrance animation', async ({ page }) => {
+  await open(page)
+  for (const sel of ['main header', '#quickstart']) {
+    const opacities = await page.locator(sel).evaluate((el) => [...el.querySelectorAll('*')].filter((e) => getComputedStyle(e).opacity === '0').length)
+    expect(opacities).toBe(0)
+  }
+})
+
+test('endpoints: the table lists each public endpoint with method, url, auth and what it returns', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await open(page)
+  const ep = page.locator('#endpoints')
+  const rows = ep.getByRole('row')
+  await expect(ep.getByRole('table').getByRole('columnheader')).toHaveText(['Endpoint', 'Method', 'URL', 'Auth', 'Returns'])
+  const expected = [
+    ['Models', 'GET', 'https://api.hanzo.ai/v1/models', 'None'],
+    ['Chat completions', 'POST', 'https://api.hanzo.ai/v1/chat/completions', 'API key'],
+    ['GPU prices', 'GET', 'https://api.hanzo.ai/v1/pricing/gpu', 'None'],
+    ['Marketplace', 'GET', 'https://api.hanzo.ai/v1/marketplace/shop', 'None'],
+    ['Mainnet chain RPC', 'POST', MAINNET, 'None'],
+    ['Testnet chain RPC', 'POST', TESTNET, 'None'],
+  ]
+  await expect(rows).toHaveCount(expected.length + 1) // the header row
+  for (const [i, [name, method, url, auth]] of expected.entries()) {
+    const cells = rows.nth(i + 1).getByRole('cell')
+    await expect(cells.nth(0)).toContainText(name)
+    await expect(cells.nth(1)).toContainText(method)
+    await expect(cells.nth(2)).toContainText(url)
+    await expect(cells.nth(3)).toContainText(auth)
+    await rows.nth(i + 1).getByRole('button', { name: `Copy ${name} URL`, exact: true }).click()
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(url)
+  }
+  await expect(ep).toContainText('A price list, not stock.')
+  await expect(ep).toContainText('Not machines.')
+  await expect(ep.getByRole('link', { name: 'Full API reference' })).toHaveAttribute('href', 'https://docs.hanzo.ai/docs/openapi/')
+})
+
+test('endpoints: the read commands put the exact curl on the clipboard', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await open(page)
+  const ep = page.locator('#endpoints')
+  for (const [label, text] of [
+    ['List the models, no key needed', 'curl -s https://api.hanzo.ai/v1/models'],
+    ['Read the GPU price list, no key needed', 'curl -s https://api.hanzo.ai/v1/pricing/gpu'],
+    ['List marketplace listings, no key needed', 'curl -s https://api.hanzo.ai/v1/marketplace/shop'],
+    ['Read the chain, no key needed', CHAIN_CURL],
+  ]) {
+    await expect(ep.getByLabel(label, { exact: true })).toHaveText(text)
+    await ep.getByRole('button', { name: `Copy ${label}`, exact: true }).click()
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text)
+  }
+})
+
+test('your own machine: hanzo link, honest about what it is', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await open(page)
+  const m = page.locator('#machine')
+  await expect(m).toContainText("joins this machine to your own organisation's fleet")
+  await expect(m).toContainText('It is not a public provider marketplace, and it earns nothing today.')
+  for (const [label, text] of [['Sign in', 'hanzo login'], ['Link this machine', 'hanzo link'], ['See what is linked', 'hanzo link status']]) {
+    await expect(m.getByLabel(label, { exact: true })).toHaveText(text)
+    await m.getByRole('button', { name: `Copy ${label}`, exact: true }).click()
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text)
+  }
+  await expect(m.getByRole('link', { name: 'Provider steps' })).toHaveAttribute('href', '/providers/join')
+})
+
+test('docs and code: only the links the page names', async ({ page }) => {
+  await open(page)
+  const links = page.locator('#docs').getByRole('link')
+  await expect(links).toHaveCount(6)
+  expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual([
+    'https://docs.hanzo.ai',
+    'https://docs.hanzo.ai/docs/quickstart/',
+    'https://docs.hanzo.ai/docs/openapi/',
+    'https://docs.hanzo.ai/llms.txt',
+    'https://github.com/hanzoai',
+    'https://github.com/hanzoai/cli/releases',
+  ])
+})
+
 test('network table: values, links and copy', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await open(page)
@@ -118,7 +225,6 @@ test('network table: values, links and copy', async ({ page, context }) => {
   await expect(docs.nth(0)).toHaveAttribute('href', 'https://docs.hanzo.ai/docs/network')
   await expect(docs.nth(1)).toHaveAttribute('href', 'https://docs.hanzo.ai/docs/network')
   await expect(docs.nth(2)).toHaveAttribute('href', 'https://docs.hanzo.ai/docs/proof-of-ai/node-operator')
-  await expect(net.getByRole('link', { name: 'Platform status' })).toHaveAttribute('href', 'https://status.hanzo.network')
   for (const [name, text] of [['Copy mainnet RPC', MAINNET], ['Copy testnet RPC', TESTNET]]) {
     await net.getByRole('button', { name, exact: true }).click()
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text)
@@ -128,13 +234,13 @@ test('network table: values, links and copy', async ({ page, context }) => {
 test('run a validator: one copyable command, its status and the node repo', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await open(page)
-  const v = page.locator('#network')
-  await expect(v.getByRole('heading', { level: 3, name: 'Run a validator.' })).toBeVisible()
-  const block = v.locator('div').filter({ has: page.getByRole('heading', { level: 3, name: 'Run a validator.' }) }).last()
-  await expect(block.getByText('In progress', { exact: true })).toBeVisible()
-  await expect(block).toContainText('Opts this machine in: hanzod fetches, verifies and starts the chain as a child process. Works with mainnet, testnet or devnet; hanzo chain status shows where it stands and hanzo chain down opts out. Mining rewards stay off until the launch gates pass.')
+  const v = page.locator('#validator')
+  await expect(v.getByRole('heading', { level: 2, name: 'Run a validator.' })).toBeVisible()
+  await expect(v.getByText('In progress', { exact: true })).toBeVisible()
+  await expect(v).toContainText('Opts this machine in: hanzod fetches, verifies and starts the chain as a child process. Works with mainnet, testnet or devnet; hanzo chain status shows where it stands and hanzo chain down opts out. Mining rewards stay off until the launch gates pass.')
   await expect(v.getByLabel('Run a validator', { exact: true })).toHaveText('hanzo chain up testnet')
-  await expect(block.getByRole('link', { name: 'Node on GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/hanzoai/node')
+  await expect(v.getByRole('link', { name: 'Node on GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/hanzoai/node')
+  await expect(v.getByRole('link', { name: 'Platform status', exact: true })).toHaveAttribute('href', 'https://status.hanzo.network')
   await v.getByRole('button', { name: 'Copy Run a validator', exact: true }).click()
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('hanzo chain up testnet')
 })
@@ -175,16 +281,13 @@ test('latest block is an empty reserved cell while loading, and does not change 
   expect(Math.abs((await mainnet.boundingBox())!.height - before)).toBeLessThanOrEqual(1)
 })
 
-test('make a call: the shared quickstart, the chain read, and the one filled button', async ({ page, context }) => {
+test('quickstart: the shared first call, and the one filled button', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await open(page)
-  const call = page.locator('#call')
-  await expect(call.getByRole('heading', { level: 2, name: 'Make a call.' })).toBeVisible()
+  const call = page.locator('#quickstart')
+  await expect(call.getByRole('heading', { level: 2, name: 'Make your first call.' })).toBeVisible()
   await call.getByRole('button', { name: 'Copy curl command', exact: true }).click()
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(QUICKSTART)
-  await expect(call.getByText('Read the chain, no key needed', { exact: true }).first()).toBeVisible()
-  await call.getByRole('button', { name: 'Copy Read the chain, no key needed', exact: true }).click()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(CHAIN_CURL)
   const key = call.getByRole('link', { name: 'Get an API key' })
   await expect(key).toHaveAttribute('href', /^https:\/\/platform\.hanzo\.ai\/api-keys\?hz_aid=/)
   await expect(key).toHaveClass(/bg-primary/)
@@ -193,7 +296,7 @@ test('make a call: the shared quickstart, the chain read, and the one filled but
 
 test('the shared quickstart does not point at models listed "below" on a page that lists none', async ({ page }) => {
   await open(page)
-  const call = page.locator('#call')
+  const call = page.locator('#quickstart')
   await expect(call).not.toContainText(/\bbelow\b/)
   await expect(call).toContainText('Swap the model name to use any chat model.')
   await expect(call).toContainText('Each request is billed per token.')
@@ -201,7 +304,7 @@ test('the shared quickstart does not point at models listed "below" on a page th
 
 test('the See all prices link in the shared quickstart points at the pricing page', async ({ page }) => {
   await open(page)
-  await expect(page.locator('#call').getByRole('link', { name: 'See all prices' })).toHaveAttribute('href', '/pricing#models')
+  await expect(page.locator('#quickstart').getByRole('link', { name: 'See all prices' })).toHaveAttribute('href', '/pricing#models')
 })
 
 test('the three earn cards, their tags and links', async ({ page }) => {
@@ -309,8 +412,9 @@ test('every Copy button is at least 44px tall; the button never sits on top of t
   await page.setViewportSize({ width: 375, height: 812 })
   await open(page)
   const buttons = page.getByRole('button', { name: /^Copy / })
-  expect(await buttons.count()).toBe(9) // four connect, two RPC, the validator command, quickstart, chain read
-  for (let i = 0; i < 9; i++) expect((await buttons.nth(i).boundingBox())!.height).toBeGreaterThanOrEqual(44)
+  const n = await buttons.count()
+  expect(n).toBe(21) // quickstart 1, connect 4, endpoints 6 URLs and 4 commands, network 2, validator 1, machine 3
+  for (let i = 0; i < n; i++) expect((await buttons.nth(i).boundingBox())!.height).toBeGreaterThanOrEqual(44)
   for (const label of ['Claude Code', 'Codex', 'Hosted, needs sign-in']) {
     const copy = (await page.getByRole('button', { name: `Copy ${label}`, exact: true }).boundingBox())!
     const code = (await page.getByLabel(label, { exact: true }).boundingBox())!
@@ -346,5 +450,5 @@ test('the page works when the model catalog is down (it does not use it)', async
   await failModels(page)
   await page.goto('/build')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Start building.')
-  await expect(page.locator('#call').getByRole('link', { name: 'Get an API key' })).toBeVisible()
+  await expect(page.locator('#quickstart').getByRole('link', { name: 'Get an API key' })).toBeVisible()
 })

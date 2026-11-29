@@ -161,3 +161,32 @@ What exists around the network. Each entry was loaded and read on 26 Nov 2026; t
 - [Status](https://status.hanzo.network): Hanzo's platform status.
 - [Pricing](https://hanzo.network/pricing): Per-token model prices, live from the API.
 - [Formal proofs](https://proofs.hanzo.network): Machine-checked proofs for Hanzo's agent and ML systems; none of them is about Proof of AI.
+
+## Build: endpoints, commands and machines
+
+Every endpoint and command below was run on 29 Nov 2026. The page is https://hanzo.network/build.
+
+Public HTTP endpoints. Only chat completions needs an API key (https://platform.hanzo.ai/api-keys); without one it answers 401.
+
+| Endpoint | Method | URL | Auth |
+|---|---|---|---|
+| Models | GET | https://api.hanzo.ai/v1/models | none |
+| Chat completions | POST | https://api.hanzo.ai/v1/chat/completions | API key |
+| GPU prices | GET | https://api.hanzo.ai/v1/pricing/gpu | none |
+| Marketplace | GET | https://api.hanzo.ai/v1/marketplace/shop | none |
+
+GPU prices is the published price list (tiers with GPUs, VRAM, vCPUs, memory and hourly price), not stock. The marketplace lists agents and MCP tools, not machines. The chain answers JSON-RPC 2.0 POST (eth_blockNumber, eth_chainId) at the mainnet and testnet RPC URLs above, with no key.
+
+```
+curl -s https://api.hanzo.ai/v1/models
+curl -s https://api.hanzo.ai/v1/pricing/gpu
+curl -s https://api.hanzo.ai/v1/marketplace/shop
+```
+
+Bring your own machine: sign in, then link it to your own organisation's fleet. It is not a public provider marketplace and it earns nothing today.
+
+```
+hanzo login
+hanzo link
+hanzo link status
+```

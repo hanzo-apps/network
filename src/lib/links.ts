@@ -89,3 +89,9 @@ export const INSTAGRAM = 'https://www.instagram.com/hanzoinc'
 export const TOKEN_SITE = 'https://ico.hanzo.network'
 export const TOKEN_PURCHASE = 'https://ico.hanzo.network/purchase'
 export const TOKEN_AUCTION_URL = 'https://ico.hanzo.network/v1/auction'
+
+// /build, the developer portal. Each was fetched on 29 Nov 2026 (200, anonymous).
+/** The published GPU price list. A price list, not stock. */
+export const API_PRICING_GPU = `${API}/v1/pricing/gpu`
+/** Public marketplace listings: agents and MCP tools, not machines. */
+export const API_MARKETPLACE_SHOP = `${API}/v1/marketplace/shop`

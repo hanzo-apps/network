@@ -1,0 +1,110 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "aion-labs/aion-2.0",
+      "object": "model",
+      "created": 1771881306,
+      "owned_by": "aion-labs",
+      "premium": true,
+      "free": false,
+      "canonical_slug": "aion-labs/aion-2.0",
+      "class": "premium",
+      "name": "Aion-2.0",
+      "description": "Aion-2.0 is a variant of DeepSeek V3.2 optimized for immersive roleplaying and storytelling. It is particularly strong at introducing tension, crises, and conflict into stories, making narratives feel more engaging....",
+      "context_window": 131072,
+      "max_output_tokens": 32768,
+      "inputs": [
+        "text"
+      ],
+      "endpoint": "/v1/chat/completions",
+      "outputs": [
+        "text"
+      ],
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "pricing": {
+        "prompt": "0.00000089042",
+        "completion": "0.00000178084",
+        "input_per_million": 0.89042,
+        "output_per_million": 1.78084,
+        "rates": {
+          "completion": "0.00000178084",
+          "input_cache_read": "0.000000222605",
+          "input_cache_write": "0.000001113025",
+          "prompt": "0.00000089042"
+        }
+      }
+    },
+    {
+      "id": "aion-labs/aion-3.0",
+      "object": "model",
+      "created": 1783443095,
+      "owned_by": "aion-labs",
+      "premium": true,
+      "free": false,
+      "canonical_slug": "aion-labs/aion-3.0",
+      "class": "premium",
+      "name": "Aion-3.0",
+      "description": "Aion-3.0 is a multi-model roleplaying and storytelling system from AionLabs, built on the GLM family of models. It uses a collaborative generation process in which multiple specialized models each contribute...",
+      "context_window": 131072,
+      "max_output_tokens": 32768,
+      "inputs": [
+        "text"
+      ],
+      "endpoint": "/v1/chat/completions",
+      "outputs": [
+        "text"
+      ],
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "pricing": {
+        "prompt": "0.000003339075",
+        "completion": "0.00000667815",
+        "input_per_million": 3.339075,
+        "output_per_million": 6.67815,
+        "rates": {
+          "completion": "0.00000667815",
+          "input_cache_read": "0.00000083476875",
+          "input_cache_write": "0.00000417384375",
+          "prompt": "0.000003339075"
+        }
+      }
+    },
+    {
+      "id": "aion-labs/aion-3.0-mini",
+      "object": "model",
+      "created": 1783443096,
+      "owned_by": "aion-labs",
+      "premium": true,
+      "free": false,
+      "canonical_slug": "aion-labs/aion-3.0-mini",
+      "class": "premium",
+      "name": "Aion-3.0-Mini",
+      "description": "Aion-3.0 Mini is a multi-model roleplaying and storytelling system from AionLabs, built on the DeepSeek family of models. It uses a collaborative generation process in which multiple specialized models each...",
+      "context_window": 131072,
+      "max_output_tokens": 32768,
+      "inputs": [
+        "text"
+      ],
+      "endpoint": "/v1/chat/completions",
+      "outputs": [
+        "text"
+      ],
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "pricing": {
+        "prompt": "0.0000007791175",
+        "completion": "0.000001558235",
+        "input_per_million": 0.7791175,
+        "output_per_million": 1.558235,
+        "rates": {
+          "completion": "0.000001558235",
+          "input_cache_read": "0.0000002003445",
+          "input_cache_write": "0.000000973896875",
+          "prompt": "0.0000007791175"
+        }
+      }
+    }
+  ]
+}

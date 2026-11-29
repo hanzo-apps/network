@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { inlineLink, textLink } from '@/components/ui/button'
+import { inlineLink } from '@/components/ui/button'
 import Section, { Eyebrow, H2, Label } from '@/components/ui/section'
 import Reveal from '@/components/ui/reveal'
 import Card from '@/components/ui/card'
@@ -7,13 +7,10 @@ import { CopyButton } from '@/components/ui/code'
 import { useChain } from '@/lib/chain'
 import { count } from '@/lib/format'
 import { Link } from 'react-router'
-import Code from '@/components/ui/code'
-import Tag from '@/components/ui/tag'
-import { DOCS_NETWORK, EXPLORER, NODE_GUIDE, NODE_REPO, STATUS } from '@/lib/links'
+import { DOCS_NETWORK, EXPLORER, NODE_GUIDE, NODE_REPO } from '@/lib/links'
 import { NETWORKS } from '@/lib/networks'
-import { DEVNET_COMMAND, VALIDATOR_COMMAND } from './commands'
+import { DEVNET_COMMAND } from './commands'
 
-const cmd = 'font-mono text-[0.9em] text-foreground'
 const mono = 'font-mono text-sm break-all'
 
 /** One network's cell. Under 768px each cell stacks and names its network; from 768px the header row does that. */
@@ -65,7 +62,7 @@ export default function Network() {
   return (
     <Section id="network">
       <Reveal>
-        <Eyebrow>Step 2</Eyebrow>
+        <Eyebrow>Chains</Eyebrow>
         <H2>Network details.</H2>
       </Reveal>
       <Reveal className="mt-10">
@@ -120,21 +117,6 @@ export default function Network() {
       <p className="mt-6 max-w-[60ch] text-sm text-muted-foreground">
         AI is the chain's native coin. The 2 trillion cap and mining policy are designed and not active.{' '}
         <Link to="/economics" className={inlineLink}>Economics</Link>
-      </p>
-      <Reveal className="mt-12 grid items-start gap-6 md:grid-cols-2 md:gap-10">
-        <div>
-          <Tag is="In progress" />
-          <h3 className="mt-4 text-3xl font-semibold tracking-[-0.01em]">Run a validator.</h3>
-          <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">
-            Opts this machine in: hanzod fetches, verifies and starts the chain as a child process. Works with mainnet, testnet or devnet; <code className={cmd}>hanzo chain status</code> shows where it stands and{' '}
-            <code className={cmd}>hanzo chain down</code> opts out. Mining rewards stay off until the launch gates pass.
-          </p>
-          <a href={NODE_REPO} className={textLink}>Node on GitHub</a>
-        </div>
-        <Code label="Run a validator" text={VALIDATOR_COMMAND} />
-      </Reveal>
-      <p className="mt-6">
-        <a href={STATUS} className={textLink}>Platform status</a>
       </p>
     </Section>
   )
