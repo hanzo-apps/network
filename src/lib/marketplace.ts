@@ -71,18 +71,21 @@ export async function loadListings(signal?: AbortSignal): Promise<Shop> {
   return parseShop(await res.json())
 }
 
-export type Listings = { status: 'loading' } | ({ status: 'live'; at: Date } & Shop) | { status: 'down' }
+type ListingsState = { status: 'loading' } | ({ status: 'live'; at: Date } & Shop) | { status: 'down' }
+export type Listings = ListingsState & { retry: () => void }
 
-/** loading, then live with the listings and the time they were read, or down. */
+/** loading, then live with the listings and the time they were read, or down. `retry` asks again. */
 export function useListings(): Listings {
-  const [state, setState] = useState<Listings>({ status: 'loading' })
+  const [state, setState] = useState<ListingsState>({ status: 'loading' })
+  const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     const ctl = new AbortController()
+    setState({ status: 'loading' })
     loadListings(ctl.signal).then(
       (s) => ctl.signal.aborted || setState({ status: 'live', at: new Date(), ...s }),
       () => ctl.signal.aborted || setState({ status: 'down' }),
     )
     return () => ctl.abort()
-  }, [])
-  return state
+  }, [attempt])
+  return { ...state, retry: () => setAttempt((n) => n + 1) }
 }
