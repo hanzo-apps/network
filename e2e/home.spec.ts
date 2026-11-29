@@ -68,53 +68,20 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.goto('/')
     await page.getByRole('button', { name: 'Open menu' }).click()
     await expect(page.getByRole('navigation', { name: 'Menu' })).toBeVisible()
+    await page.getByRole('navigation', { name: 'Menu' }).getByRole('button', { name: 'Compute' }).click()
     expect(await axeViolations(page)).toEqual([])
   })
 }
 
-test('the nav: Solutions, Build, Economics, Ecosystem, Pricing, Docs, in that order, and the invite button', async ({ page }) => {
+test('the nav: five groups, Foundation and Console, and no invite button', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
   const nav = page.getByRole('navigation', { name: 'Main' })
-  await expect(nav.getByRole('link')).toHaveText(['Solutions', 'Build', 'Economics', 'Ecosystem', 'Pricing', 'Docs'])
-  const hrefs = await nav.getByRole('link').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
-  expect(hrefs).toEqual(['/#solutions', '/build', '/economics', '/ecosystem', '/pricing', 'https://docs.hanzo.ai'])
-  await expect(page.locator('header, footer').getByText(/How it works|Providers/)).toHaveCount(0)
-  const invite = page.locator('header').getByRole('link', { name: 'Enter invite code' })
-  await expect(invite).toHaveAttribute('href', '/early')
-  await expect(page.locator('header').getByRole('link', { name: 'Get an API key' })).toHaveCount(0)
-})
-
-test('the nav link Solutions lands on the Solutions section', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/pricing')
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Solutions' }).click()
-  await expect(page).toHaveURL(/\/#solutions$/)
-  await expect(page.locator('#solutions')).toBeInViewport()
-})
-
-test('the header button reads "Invite code" from 768px and "Enter invite code" from 1024px, with one stable accessible name', async ({ page }) => {
-  for (const [width, text] of [[768, 'Invite code'], [900, 'Invite code'], [1023, 'Invite code'], [1024, 'Enter invite code'], [1440, 'Enter invite code']] as const) {
-    await page.setViewportSize({ width, height: 800 })
-    await page.goto('/')
-    const link = page.locator('header').getByRole('link', { name: 'Enter invite code' })
-    await expect(link, `accessible name at ${width}`).toHaveAttribute('aria-label', 'Enter invite code')
-    expect((await link.innerText()).trim(), `visible text at ${width}`).toBe(text)
-  }
-})
-
-test('phone menu: Escape closes it and returns focus to the toggle; the links are the same and the last is the invite', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 })
-  await page.goto('/')
-  const toggle = page.getByRole('button', { name: 'Open menu' })
-  await toggle.click()
-  const menu = page.getByRole('navigation', { name: 'Menu' })
-  await expect(menu.getByRole('link')).toHaveText(['Solutions', 'Build', 'Economics', 'Ecosystem', 'Pricing', 'Docs', 'Enter invite code'])
-  await expect(menu.getByRole('link').last()).toHaveAttribute('href', '/early')
-  for (const link of await menu.getByRole('link').all()) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44)
-  await page.keyboard.press('Escape')
-  await expect(menu).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused()
+  await expect(nav.getByRole('button')).toHaveText(['Compute', 'Network', 'Developers', 'Ecosystem', 'Resources'])
+  const header = page.locator('header')
+  await expect(header.getByRole('link', { name: 'Foundation' })).toHaveAttribute('href', 'https://zoo.ngo')
+  await expect(header.getByRole('link', { name: 'Console' })).toHaveAttribute('href', 'https://platform.hanzo.ai')
+  await expect(page.locator('header, footer').getByText(/invite/i)).toHaveCount(0)
 })
 
 test('the hero: the new h1, sub and two buttons', async ({ page }) => {

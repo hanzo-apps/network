@@ -89,3 +89,11 @@ export const INSTAGRAM = 'https://www.instagram.com/hanzoinc'
 export const TOKEN_SITE = 'https://ico.hanzo.network'
 export const TOKEN_PURCHASE = 'https://ico.hanzo.network/purchase'
 export const TOKEN_AUCTION_URL = 'https://ico.hanzo.network/v1/auction'
+
+// Header and footer
+/** The Zoo Labs Foundation's site, the header's Foundation link; read 29 Nov 2026 (200). It says nothing else about Zoo. */
+export const ZOO_FOUNDATION = 'https://zoo.ngo'
+/** The Hanzo console, the header's Console action; read 29 Nov 2026 (200). */
+export const CONSOLE = 'https://platform.hanzo.ai'
+/** The console's API keys page (listed in its manifest); read 29 Nov 2026 (200). */
+export const CONSOLE_API_KEYS = 'https://platform.hanzo.ai/settings/api-keys'
