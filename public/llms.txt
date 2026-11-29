@@ -188,3 +188,16 @@ What exists around the network. Each entry was loaded and read on 26 Nov 2026; t
 hanzo pricing gpu
 hanzo compute machines --help
 ```
+
+## Providers and marketplace
+
+<!-- /providers, /providers/join and /marketplace -->
+- [Provide compute](https://hanzo.network/providers): `hanzo link` joins a machine to your own org's fleet (Live; not a public provider market, earns nothing today). `hanzo chain up testnet` opts a machine in to the testnet (In progress). Rewards for verified work are Designed.
+- [Join as a provider](https://hanzo.network/providers/join): an account is needed (sign up at https://platform.hanzo.ai/signup). Nothing here pays out today.
+  - `npm install -g hanzo`
+  - `hanzo login`
+  - `hanzo link`
+  - `hanzo link status`
+  - `hanzo chain up testnet`
+  - Check the machine at https://platform.hanzo.ai/machines; nodes at https://platform.hanzo.ai/nodes
+- [Marketplace](https://hanzo.network/marketplace): public agents and MCP tools listed by sellers, read live from https://api.hanzo.ai/v1/marketplace/shop. Not machines.

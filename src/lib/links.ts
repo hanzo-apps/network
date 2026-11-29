@@ -125,3 +125,11 @@ export const GPU_PRICES = `${API}/v1/pricing/gpu`
 export const CONSOLE_MACHINES = 'https://platform.hanzo.ai/machines'
 /** The console's own GPU price page. */
 export const CONSOLE_GPU_PRICING = 'https://platform.hanzo.ai/gpus/pricing'
+
+// /providers, /providers/join and /marketplace (read 29 Nov 2026; each console path is in platform.hanzo.ai's manifest and answered 200)
+export const CONSOLE_NODES = 'https://platform.hanzo.ai/nodes'
+export const CONSOLE_MACHINES = 'https://platform.hanzo.ai/machines'
+export const CONSOLE_MARKETPLACE = 'https://platform.hanzo.ai/marketplace'
+export const CONSOLE_SIGNUP = 'https://platform.hanzo.ai/signup'
+export const MARKETPLACE_SHOP = `${API}/v1/marketplace/shop`
+export const NPM_HANZO = 'https://www.npmjs.com/package/hanzo'
