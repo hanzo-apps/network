@@ -89,3 +89,11 @@ export const INSTAGRAM = 'https://www.instagram.com/hanzoinc'
 export const TOKEN_SITE = 'https://ico.hanzo.network'
 export const TOKEN_PURCHASE = 'https://ico.hanzo.network/purchase'
 export const TOKEN_AUCTION_URL = 'https://ico.hanzo.network/v1/auction'
+
+// /providers, /providers/join and /marketplace (read 29 Nov 2026; each console path is in platform.hanzo.ai's manifest and answered 200)
+export const CONSOLE_NODES = 'https://platform.hanzo.ai/nodes'
+export const CONSOLE_MACHINES = 'https://platform.hanzo.ai/machines'
+export const CONSOLE_MARKETPLACE = 'https://platform.hanzo.ai/marketplace'
+export const CONSOLE_SIGNUP = 'https://platform.hanzo.ai/signup'
+export const MARKETPLACE_SHOP = `${API}/v1/marketplace/shop`
+export const NPM_HANZO = 'https://www.npmjs.com/package/hanzo'

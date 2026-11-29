@@ -176,3 +176,9 @@ No image and no pod. Cloudflare proxies hanzo.network to the AWS balancer. The
   in the footer (every page shares it); a page without one gets it fixed to the foot of the window. Theme tokens for every colour and state, 12px buttons in a
   16px card, 13px type.
 - API calls go to api.hanzo.ai/v1 (models, event, tags); the block height comes from api.hanzo.network.
+
+## Providers and marketplace (ws/providers; the integrator wires the routes)
+
+- `/providers` (`pages/Providers.tsx`): three Tagged rows: `hanzo link` joins the signed-in org's own fleet (Live; not a public provider market, earns nothing), `hanzo chain up testnet` (In progress, as /build tags it), Proof of AI rewards (Designed; no numbers, dates or returns). CTA to `/providers/join` and `CONSOLE_NODES`.
+- `/providers/join` (`pages/ProvidersJoin.tsx`): five steps from `lib/provider-commands.ts` (`npm install -g hanzo`, `hanzo login`, `hanzo link`, `hanzo link status`, `VALIDATOR_COMMAND` re-exported from /build's commands). Each was run with `--help` from npm `hanzo` 9.0.3 on 29 Nov 2026. `hanzo.sh` is not printed: it could not be fetched to verify it is a script. `provider-commands.test.ts` holds `public/llms.txt` to every command and forbids "fabric".
+- `/marketplace` (`pages/Marketplace.tsx`, `lib/marketplace.ts`): `loadListings(signal)` reads `MARKETPLACE_SHOP` (10 s deadline). A malformed listing is dropped and counted (`dropped`, shown on the page); an answer without a `listings` array is down. States: loading, live with `asOf`, empty ("No public listings right now"), unavailable. A card links only to the listing's own `/docs/...` path resolved against docs.hanzo.ai; the console has no proven per-listing URL, so only the general `CONSOLE_MARKETPLACE` is linked. Fixture: `e2e/fixtures/marketplace.json` (real answer, 29 Nov 2026).

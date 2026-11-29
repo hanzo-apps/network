@@ -1,0 +1,80 @@
+import { Link } from 'react-router'
+import Section, { container, Eyebrow, H1, H2 } from '@/components/ui/section'
+import { inlineLink } from '@/components/ui/button'
+import Live from '@/components/ui/live'
+import Card from '@/components/ui/card'
+import { CONSOLE_MARKETPLACE } from '@/lib/links'
+import { asOf, count, decimals, usd } from '@/lib/format'
+import { useListings, type Listing } from '@/lib/marketplace'
+
+const KIND = { agent: 'Agent', mcp: 'MCP tool' } as const
+
+function Item({ l }: { l: Listing }) {
+  return (
+    <li>
+      <Card className="flex h-full flex-col items-start p-6">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">{KIND[l.kind]} · {l.category}</p>
+        <h3 className="mt-3 text-xl font-semibold">{l.title}</h3>
+        <p className="mt-2 text-muted-foreground">{l.description}</p>
+        <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+          <div className="flex gap-1.5"><dt className="text-muted-foreground">Seller</dt><dd>{l.seller}</dd></div>
+          <div className="flex gap-1.5"><dt className="text-muted-foreground">Price</dt><dd>{l.price === 0 ? 'Free' : usd(l.price)}</dd></div>
+          {l.rating !== null && (
+            <div className="flex gap-1.5"><dt className="text-muted-foreground">Rating</dt><dd>{decimals(l.rating, 1)} ({count(l.reviews)})</dd></div>
+          )}
+          <div className="flex gap-1.5"><dt className="text-muted-foreground">Installs</dt><dd>{count(l.installs)}</dd></div>
+        </dl>
+        {l.docs && <a href={l.docs} className={`${inlineLink} mt-4 inline-flex min-h-11 items-center`}>Docs<span className="sr-only"> for {l.title}</span></a>}
+      </Card>
+    </li>
+  )
+}
+
+export default function Marketplace() {
+  const s = useListings()
+  return (
+    <div className="pt-[72px] md:pt-32">
+      <header className={`${container} pb-[72px] md:pb-32`}>
+        <Eyebrow>Marketplace</Eyebrow>
+        <H1>Agents and tools.</H1>
+        <p className="mt-6 max-w-[60ch] text-xl leading-relaxed text-muted-foreground">
+          Public listings of agents and MCP tools, offered by the orgs that sell them. These are not machines; to run on a machine, see{' '}
+          <Link to="/deploy" className={inlineLink}>Deploy</Link>.
+        </p>
+      </header>
+      <Section id="listings">
+        <div>
+          <Eyebrow>Live</Eyebrow>
+          <H2>Listed now.</H2>
+        </div>
+        <Live>{s.status === 'loading' ? 'Loading listings' : s.status === 'down' ? 'Listings unavailable' : `${count(s.listings.length)} listings`}</Live>
+        {s.status === 'loading' && <p className="mt-10 min-h-24 text-muted-foreground" aria-hidden>Loading…</p>}
+        {s.status === 'down' && (
+          <p role="alert" className="mt-10 max-w-[60ch] text-lg text-muted-foreground">
+            Listings are unavailable right now. Browse them in the <a href={CONSOLE_MARKETPLACE} className={inlineLink}>console marketplace</a>.
+          </p>
+        )}
+        {s.status === 'live' && (
+          <>
+            <p className="mt-6 text-sm text-muted-foreground">
+              {count(s.listings.length)} of {count(s.total)} listings · as of {asOf(s.at)}
+            </p>
+            {s.dropped > 0 && (
+              <p className="mt-2 text-sm text-muted-foreground">{count(s.dropped)} {s.dropped === 1 ? 'listing was' : 'listings were'} left out because the shop sent it incomplete.</p>
+            )}
+            {s.listings.length === 0 ? (
+              <p className="mt-10 max-w-[60ch] text-lg text-muted-foreground">No public listings right now.</p>
+            ) : (
+              <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {s.listings.map((l) => <Item key={l.id} l={l} />)}
+              </ul>
+            )}
+            <p className="mt-10 text-muted-foreground">
+              Hiring and selling happen in the <a href={CONSOLE_MARKETPLACE} className={inlineLink}>console marketplace</a>, with an account.
+            </p>
+          </>
+        )}
+      </Section>
+    </div>
+  )
+}
