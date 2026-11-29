@@ -259,11 +259,10 @@ What the site can show is decided by what api.hanzo.ai answers anonymously (prod
 - Every prerendered page preloads the Zen variable font with the HTML (`scripts/prerender.mjs`), so a heading's face does not wait for the stylesheet to name it; this took about 0.5 s off mobile LCP on the text-led pages.
 - Only the home page preloads the hero picture; a phone gets `poster-1280.webp` (32 KB, `<picture>` in `HeroArt.tsx` and a matching `media` preload in `index.html`), larger screens `poster.webp`. `scripts/check.mjs` fails a build that breaks either rule.
 - `/inference`'s lab list is one fixed height (it scrolls inside), loading or live, and the read-time line keeps its space, so nothing below it moves (an e2e measures `#endpoint` before and after).
-- Measure: `npx lighthouse@12.6.1 <url> --only-categories=performance` (mobile is simulated slow 4G with a 4x CPU slowdown).
+- Measure: `npx lighthouse@12.6.1 <url> --only-categories=performance` (mobile is simulated slow 4G with a 4x CPU slowdown). One run varies by about 0.3 s; judge by the median of three.
+- Production, 29 Nov 2026 (after #9): every page's mobile LCP median is 2.13 to 2.32 s (home 2.30 s, was 3.02 s), desktop LCP 0.40 to 0.82 s, CLS 0 on every page at both sizes.
 
 ## Open blockers and gaps
-
-- **Home LCP on Lighthouse mobile is about 3.0 s** (2.91 s before the portal rebuild, so not a regression). The LCP is the hero picture and it waits on first paint: on simulated slow 4G the picture shares the line with two fonts and the 162 KB script bundle. Inlining `theme.js`, `prerender.js` and the CSS was measured and saves about 0.2 s, not worth reversing their CSP-ready design. The next lever is splitting the bundle per page (hydrate only after the page's own chunk loads); that is a structural change of its own. Desktop LCP is under 1 s everywhere.
 
 - **Validators cannot be started.** On 29 Nov 2026 `hanzo chain up testnet` (npm hanzo 9.0.3, after `hanzo host start`) answered `hanzod refused (422): no pinned digest for linux-amd64`: hanzod's release pins no chain build. The site names the command and quotes the refusal; it offers nothing to copy until a release pins one.
 
