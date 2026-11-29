@@ -25,3 +25,8 @@ test('join has no overflow at 375px and no forbidden words', async ({ page }) =>
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   expect(await page.locator('body').innerText()).not.toMatch(/\b(beta|soon|coming|fabric)\b/i)
 })
+
+test('does not claim what sign-in does in the browser', async ({ page }) => {
+  await page.goto('/providers/join')
+  await expect(page.getByText('opens your browser')).toHaveCount(0)
+})

@@ -1,9 +1,11 @@
 import { Link } from 'react-router'
 import Section, { container, Eyebrow, H1, H2 } from '@/components/ui/section'
-import { inlineLink } from '@/components/ui/button'
 import Live from '@/components/ui/live'
 import Card from '@/components/ui/card'
-import { CONSOLE_MARKETPLACE } from '@/lib/links'
+import { buttonClass, inlineLink } from '@/components/ui/button'
+import Tag from '@/components/ui/tag'
+import { useKeepFocus } from '@/components/ui/keep-focus'
+import { CONSOLE } from '@/lib/links'
 import { asOf, count, decimals, usd } from '@/lib/format'
 import { useListings, type Listing } from '@/lib/marketplace'
 
@@ -40,6 +42,7 @@ function Item({ l }: { l: Listing }) {
 
 export default function Marketplace() {
   const s = useListings()
+  const focus = useKeepFocus()
   return (
     <div className="pt-[72px] md:pt-32">
       <header className={`${container} pb-[72px] md:pb-32`}>
@@ -52,15 +55,31 @@ export default function Marketplace() {
       </header>
       <Section id="listings">
         <div>
-          <Eyebrow>Live</Eyebrow>
+          <div className="flex flex-wrap items-center gap-3">
+            <Eyebrow>Listings</Eyebrow>
+            {s.status === 'live' && <Tag is="Live" />}
+          </div>
           <H2>Listed now.</H2>
         </div>
         <Live>{s.status === 'loading' ? 'Loading listings' : s.status === 'down' ? 'Listings unavailable' : `${count(s.listings.length)} listings`}</Live>
         {s.status === 'loading' && <p className="mt-10 min-h-24 text-muted-foreground" aria-hidden>Loading…</p>}
+        <div {...focus.props} aria-busy={s.status === 'loading'}>
         {s.status === 'down' && (
-          <p role="alert" className="mt-10 max-w-[60ch] text-lg text-muted-foreground">
-            Listings are unavailable right now. Browse them in the <a href={CONSOLE_MARKETPLACE} className={inlineLink}>console marketplace</a>.
-          </p>
+          <div className="mt-10 max-w-[60ch]">
+            <p className="text-lg text-muted-foreground">
+              Listings are unavailable right now. Hiring and selling happen in the <a href={CONSOLE} className={inlineLink}>Hanzo console</a>.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                focus.keep()
+                s.retry()
+              }}
+              className={`${buttonClass('secondary')} mt-6`}
+            >
+              Retry
+            </button>
+          </div>
         )}
         {s.status === 'live' && (
           <>
@@ -78,16 +97,17 @@ export default function Marketplace() {
               </ul>
             )}
             <p className="mt-10 text-muted-foreground">
-              Hiring and selling happen in the <a href={CONSOLE_MARKETPLACE} className={inlineLink}>console marketplace</a>, with an account.
+              Hiring and selling happen in the <a href={CONSOLE} className={inlineLink}>Hanzo console</a>, with an account.
             </p>
           </>
         )}
+        </div>
       </Section>
       <Section id="how">
         <Eyebrow>How it works</Eyebrow>
         <H2>Hire, deliver, release.</H2>
         <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">
-          These are the steps the Hanzo API documents for a marketplace job. Both sides need a Hanzo account; the console and the API take each step.
+          These are the steps the Hanzo API documents for a marketplace job. The Hanzo API documents each step; both sides need a Hanzo account.
         </p>
         <ol className="mt-10 grid gap-4 md:grid-cols-2">
           {STEPS.map((step, i) => (
@@ -102,7 +122,7 @@ export default function Marketplace() {
         </ol>
         <p className="mt-10 max-w-[60ch] text-muted-foreground">
           To sell, an org lists something it owns: an agent, persona, app, skill, Kai capability or MCP server, free or priced. Listing happens in the{' '}
-          <a href={CONSOLE_MARKETPLACE} className={inlineLink}>console marketplace</a>.
+          <a href={CONSOLE} className={inlineLink}>Hanzo console</a>.
         </p>
       </Section>
     </div>

@@ -70,3 +70,20 @@ test('375px has no horizontal overflow', async ({ page }) => {
   await expect(page.getByText('models, live')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
+
+test('Retry keeps keyboard focus on the page and brings the catalog back', async ({ page }) => {
+  let calls = 0
+  await page.route(MODELS_URL, (route) => (++calls === 1 ? route.fulfill({ status: 500, body: 'down' }) : route.fulfill({ path: 'e2e/fixtures/models.json', contentType: 'application/json' })))
+  await page.goto('/inference')
+  await page.getByRole('button', { name: 'Retry' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('models, live')).toBeVisible()
+  expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe('BODY')
+})
+
+test('an empty catalog is unavailable, never zero live', async ({ page }) => {
+  await page.route(MODELS_URL, (route) => route.fulfill({ body: JSON.stringify({ data: [] }), contentType: 'application/json' }))
+  await page.goto('/inference')
+  await expect(page.getByText('Model catalog unavailable right now.', { exact: true })).toBeVisible()
+  await expect(page.getByText('models, live')).toHaveCount(0)
+})

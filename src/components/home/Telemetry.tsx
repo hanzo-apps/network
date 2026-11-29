@@ -1,7 +1,7 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useChain } from '@/lib/chain'
-import { useCounts } from '@/lib/catalog'
+import { useCatalog } from '@/lib/catalog'
 import { Label } from '@/components/ui/section'
 import { asOf, count } from '@/lib/format'
 import { STATUS } from '@/lib/links'
@@ -52,16 +52,14 @@ function ChainCell({ network }: { network: 0 | 1 }) {
   )
 }
 
-/** The catalog carries no timestamp, so the read time is when this page saw the answer (the request is shared with /pricing). */
+/** The read time is when the shared catalog request answered (the request is shared with /pricing and /inference). */
 function ModelsCell() {
-  const counts = useCounts()
-  const [at, setAt] = useState<Date>()
-  const live = counts.status === 'live'
-  useEffect(() => setAt(live ? new Date() : undefined), [live])
+  const catalog = useCatalog()
+  const live = catalog.status === 'live' ? catalog : null
   return (
-    <Cell label="Models served" at={at}>
-      {counts.status === 'down' && 'unavailable'}
-      {counts.status === 'live' && `${count(counts.models)} · ${count(counts.zen)} Zen`}
+    <Cell label="Models served" at={live?.at}>
+      {catalog.status === 'down' && 'unavailable'}
+      {live && `${count(live.counts.models)} · ${count(live.counts.zen)} Zen`}
     </Cell>
   )
 }

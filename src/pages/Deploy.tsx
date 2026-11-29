@@ -3,7 +3,7 @@ import Gpus from '@/components/deploy/Gpus'
 import Code from '@/components/ui/code'
 import Start from '@/components/ui/start'
 import Tag from '@/components/ui/tag'
-import { buttonClass, inlineLink } from '@/components/ui/button'
+import { buttonClass, textLink } from '@/components/ui/button'
 import { container, Eyebrow, H1, H2, Label } from '@/components/ui/section'
 import { DEPLOY_COMMANDS } from '@/lib/deploy-commands'
 
@@ -34,7 +34,7 @@ export default function Deploy() {
           <Link to="/inference" className={buttonClass('secondary')}>
             What the network serves now
           </Link>
-          <Link to="/pricing" className={inlineLink}>
+          <Link to="/pricing" className={textLink}>
             Per-model prices
           </Link>
         </div>

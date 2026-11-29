@@ -1,5 +1,5 @@
 import Card from '@/components/ui/card'
-import { buttonClass, inlineLink } from '@/components/ui/button'
+import { buttonClass, inlineLink, textLink } from '@/components/ui/button'
 import Code from '@/components/ui/code'
 import Glow from '@/components/ui/glow'
 import { API_KEYS, HANZO_CHAT } from '@/lib/links'
@@ -41,7 +41,7 @@ export default function Start({ prices, swap, billed }: { prices: string; swap: 
               <p className={num}>03</p>
               <h3 className="mt-4 text-xl font-semibold">Pay for what you use</h3>
               <p className="mt-2 text-muted-foreground">{billed}</p>
-              <a href={prices} className={`${inlineLink} mt-6 inline-block`}>
+              <a href={prices} className={`${textLink} mt-6`}>
                 See all prices
               </a>
             </Card>

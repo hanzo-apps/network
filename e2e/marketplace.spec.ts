@@ -44,8 +44,28 @@ test('marketplace says so when there are no listings', async ({ page }) => {
 test('marketplace says unavailable, not empty, when the shop is down', async ({ page }) => {
   await page.route(SHOP, (r) => r.fulfill({ status: 500, body: 'down' }))
   await page.goto('/marketplace')
-  await expect(page.getByRole('alert')).toContainText('unavailable')
+  await expect(page.getByText('Listings are unavailable right now.')).toBeVisible()
+  await expect(page.getByRole('alert')).toHaveCount(0)
+  await expect(page.locator('#listings').getByText('Live', { exact: true })).toHaveCount(0)
   await expect(page.getByText('No public listings')).toHaveCount(0)
+})
+
+test('marketplace Retry keeps focus on the page and brings the listings back', async ({ page }) => {
+  let calls = 0
+  await page.route(SHOP, (r) => (++calls === 1 ? r.fulfill({ status: 500, body: 'down' }) : r.fulfill({ path: 'e2e/fixtures/marketplace.json', contentType: 'application/json' })))
+  await page.goto('/marketplace')
+  await page.getByRole('button', { name: 'Retry' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#listings li')).toHaveCount(9)
+  expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe('BODY')
+  await expect(page.locator('#listings').getByText('Live', { exact: true })).toBeVisible()
+})
+
+test('marketplace links the console, not an unverified marketplace page', async ({ page }) => {
+  await serve(page)
+  await page.goto('/marketplace')
+  await expect(page.locator('a[href="https://platform.hanzo.ai/marketplace"]')).toHaveCount(0)
+  await expect(page.getByText('console and the API take each step')).toHaveCount(0)
 })
 
 test('marketplace counts a malformed listing instead of hiding it', async ({ page }) => {

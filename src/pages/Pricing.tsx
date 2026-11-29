@@ -1,17 +1,16 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { buttonClass, inlineLink } from '@/components/ui/button'
 import Live from '@/components/ui/live'
 import Card from '@/components/ui/card'
 import { AllModels, FeaturedCard } from '@/components/pricing/Models'
 import Glow from '@/components/ui/glow'
+import { useKeepFocus } from '@/components/ui/keep-focus'
 import Start from '@/components/ui/start'
 import { container, Eyebrow, H1, H2 } from '@/components/ui/section'
 import { DOCS, NODE_GUIDE, PLANS, WHITEPAPER } from '@/lib/links'
-import { FEATURED, countModels, featured, isZenFeatured, loadModels, freeModel, group, perToken, sortModels, type Model } from '@/lib/catalog'
+import { FEATURED, featured, isZenFeatured, freeModel, group, perToken, sortModels, useCatalog, type Model } from '@/lib/catalog'
 
 const section = `${container} mt-24 md:mt-32`
-
-type State = { models: Model[] } | { error: true } | null
 
 const blank = '\u00a0'
 
@@ -38,28 +37,15 @@ const Group = ({ label, models, count, cols }: { label: string; models?: Model[]
 const ZEN = FEATURED.filter(isZenFeatured).length
 
 export default function Pricing() {
-  const [state, setState] = useState<State>(null)
+  const catalog = useCatalog()
+  const focus = useKeepFocus()
   const [announce, setAnnounce] = useState('')
-  useEffect(() => setAnnounce(state === null ? "Loading today's prices from api.hanzo.ai…" : ''), [state])
-  const [attempt, setAttempt] = useState(0)
+  useEffect(() => setAnnounce(catalog.status === 'loading' ? "Loading today's prices from api.hanzo.ai…" : ''), [catalog.status])
 
-  useEffect(() => {
-    let gone = false
-    loadModels().then(
-      (models) => gone || setState({ models }),
-      () => gone || setState({ error: true }),
-    )
-    return () => {
-      gone = true
-    }
-  }, [attempt])
-
-  const retry = useCallback(() => {
-    setState(null)
-    setAttempt((n) => n + 1)
-  }, [])
-
-  const all = state && 'models' in state ? state.models : null
+  const all = catalog.status === 'live' ? catalog.models : null
+  const counts = catalog.status === 'live' ? catalog.counts : null
+  const failed = catalog.status === 'down'
+  const answered = catalog.status !== 'loading'
   const models = all ? perToken(all) : null
   const variable = all && models ? all.length - models.length : 0
   const top = models ? featured(models) : []
@@ -77,8 +63,8 @@ export default function Pricing() {
           Pay only for the tokens you use. Every price comes live from api.hanzo.ai.
         </p>
         <ul className="mt-8 grid max-w-md grid-cols-2 gap-4">
-          {all ? <Stat big={String(countModels(all).models)} small="models, live" /> : <Stat still={!!state} />}
-          {free ? <Stat big="$0" small="to call Zen" /> : <Stat still={!!state} />}
+          {counts ? <Stat big={String(counts.models)} small="models, live" /> : <Stat still={answered} />}
+          {free ? <Stat big="$0" small="to call Zen" /> : <Stat still={answered} />}
         </ul>
         <p className="mt-4 text-sm text-muted-foreground">
           Monthly plans, Pro $15 and Max $95, are on{' '}
@@ -96,19 +82,22 @@ export default function Pricing() {
 
       {/* Outside the busy region and empty on first paint, so screen readers announce the change. */}
       <Live>{announce}</Live>
-      <div aria-busy={state === null}>
-        {state && 'error' in state && (
+      <div aria-busy={catalog.status === 'loading'} {...focus.props}>
+        {failed && (
           <section className={section}>
             <Card role="alert" className="p-6">
               <p className="text-xl font-semibold">Couldn't load today's prices from api.hanzo.ai.</p>
-              <button type="button" onClick={retry} className={`${buttonClass('primary')} mt-6`}>
+              <button type="button" onClick={() => {
+                  focus.keep()
+                  catalog.retry()
+                }} className={`${buttonClass('primary')} mt-6`}>
                 Retry
               </button>
             </Card>
           </section>
         )}
 
-        {!(state && 'error' in state) && (
+        {!failed && (
           <section className={`${section} relative`} id="models">
             <Glow />
             <H2>Featured models</H2>

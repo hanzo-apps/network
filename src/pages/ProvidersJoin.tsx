@@ -22,7 +22,7 @@ const STEPS: Step[] = [
     title: 'Sign in.',
     body: (
       <>
-        You need a Hanzo account: <a href={CONSOLE_SIGNUP} className={inlineLink}>sign up in the console</a> first. Sign-in opens your browser.
+        You need a Hanzo account: <a href={CONSOLE_SIGNUP} className={inlineLink}>sign up in the console</a> first.
       </>
     ),
     commands: [{ label: 'Sign in', text: LOGIN_COMMAND }],

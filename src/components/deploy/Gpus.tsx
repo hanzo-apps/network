@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useKeepFocus } from '@/components/ui/keep-focus'
 import Card from '@/components/ui/card'
 import Live from '@/components/ui/live'
 import Tag from '@/components/ui/tag'
@@ -44,12 +45,13 @@ function Row({ t }: { t?: GpuTier }) {
 export default function Gpus() {
   const [attempt, setAttempt] = useState(0)
   const gpu = useGpuPrices(attempt)
+  const focus = useKeepFocus()
   const announce = gpu.status === 'loading' ? 'Loading the GPU price list from api.hanzo.ai…' : gpu.status === 'down' ? 'GPU prices unavailable right now.' : ''
 
   return (
     <>
       <div className="flex flex-wrap items-center gap-3">
-        <Label>GPU machines</Label>
+        <Label>Price list</Label>
         {gpu.status === 'live' && <Tag is="Live" />}
       </div>
       <div className="mt-4"><H2>Rent a GPU machine.</H2></div>
@@ -58,7 +60,7 @@ export default function Gpus() {
       </p>
 
       <Live>{announce}</Live>
-      <div aria-busy={gpu.status === 'loading'} className="mt-10">
+      <div aria-busy={gpu.status === 'loading'} {...focus.props} className="mt-10 outline-none">
         {gpu.status === 'down' ? (
           <Card className="p-6">
             <p className="text-xl font-semibold">Prices unavailable right now.</p>
@@ -69,7 +71,10 @@ export default function Gpus() {
               </a>
               .
             </p>
-            <button type="button" onClick={() => setAttempt((n) => n + 1)} className={`${buttonClass('secondary')} mt-6`}>
+            <button type="button" onClick={() => {
+                focus.keep()
+                setAttempt((n) => n + 1)
+              }} className={`${buttonClass('secondary')} mt-6`}>
               Retry
             </button>
           </Card>

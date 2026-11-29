@@ -40,7 +40,7 @@ test.describe('Three ways in', () => {
   const WAYS = [
     { title: 'Deploy', link: 'Deploy on Hanzo', href: '/deploy', tags: ['Live'] },
     { title: 'Provide', link: 'Provide compute', href: '/providers', tags: ['Live', 'Designed'] },
-    { title: 'Build', link: 'Start building', href: '/build', tags: ['Live', 'Live'] },
+    { title: 'Build', link: 'Start building', href: '/build', tags: ['Live', 'In progress'] },
   ]
 
   test('heading and three cards, each with its tags and one link to its page', async ({ page }) => {

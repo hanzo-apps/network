@@ -84,3 +84,29 @@ test('375px has no horizontal overflow', async ({ page }) => {
   await expect(page.getByText('$3.48 / hour')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
+
+test('Retry keeps keyboard focus on the page and brings the list back', async ({ page }) => {
+  let calls = 0
+  await page.route(GPU_URL, (route) => (++calls === 1 ? route.fulfill({ status: 500, body: 'down' }) : route.fulfill({ path: 'e2e/fixtures/gpu.json', contentType: 'application/json' })))
+  await page.goto('/deploy')
+  await page.getByRole('button', { name: 'Retry' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('$3.48 / hour')).toBeVisible()
+  expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe('BODY')
+})
+
+test('the Live tag is about the price list, not machines', async ({ page }) => {
+  await serveGpu(page)
+  await page.goto('/deploy')
+  const head = page.locator('#gpus').getByText('Price list', { exact: true })
+  await expect(head).toBeVisible()
+  await expect(page.locator('#gpus').getByText('GPU machines', { exact: true })).toHaveCount(0)
+})
+
+test('standalone links are at least 44px tall', async ({ page }) => {
+  await page.goto('/deploy')
+  for (const name of ['Per-model prices', 'See all prices']) {
+    const box = await page.getByRole('link', { name }).boundingBox()
+    expect(box?.height ?? 0, name).toBeGreaterThanOrEqual(44)
+  }
+})
