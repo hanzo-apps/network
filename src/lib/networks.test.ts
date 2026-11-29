@@ -4,7 +4,6 @@ import { COMMANDS, CHAIN_CURL, DEVNET_COMMAND, VALIDATOR_COMMAND } from '../comp
 import { CURL_QUICKSTART } from './quickstart'
 import { NETWORKS } from './networks'
 import { INVITE_VERIFY, MARKET_PAPER, POAI_PDF, RELATED_WORK, RPC_MAINNET, RPC_TESTNET, WAITLIST } from './links'
-import { solutions } from './solutions'
 
 const llms = readFileSync('public/llms.txt', 'utf8')
 
@@ -68,7 +67,7 @@ describe('commands', () => {
 describe('public/llms.txt', () => {
   it('has the shape of docs.base.org/llms.txt', () => {
     expect(llms.startsWith('# Hanzo Network\n')).toBe(true)
-    for (const h of ['## Agent Instructions', '## Connect your agent', '## Network details', '## How Proof of AI checks', '## Solutions', '## Status of the network', '## Economics', '## Ecosystem', '## Sources']) {
+    for (const h of ['## Agent Instructions', '## Connect your agent', '## Network details', '## How Proof of AI checks', '## Status of the network', '## Economics', '## Ecosystem', '## Sources']) {
       expect(llms).toContain(h)
     }
   })
@@ -108,16 +107,6 @@ describe('public/llms.txt', () => {
     expect(llms).toContain('The queue keeps an email or an X handle, a role and that the entry came from the page.')
     const early = llms.split('## Early access')[1].split('\n## ')[0]
     expect(early).not.toMatch(/wallet|terminal|nothing else|members|an hour/i)
-  })
-
-  it('lists every solution the home cards show, with the same title, status word and address', () => {
-    const lines = llms.split('## Solutions')[1].split('\n## ')[0].split('\n').filter((l) => l.startsWith('- ['))
-    const all = solutions('N')
-    expect(lines).toHaveLength(all.length)
-    for (const [i, c] of all.entries()) {
-      const url = c.to.startsWith('/') ? `https://hanzo.network${c.to}` : c.to
-      expect(lines[i]).toContain(`[${c.title}](${url}): ${c.tag}.`)
-    }
   })
 
   it('lists every source as "- [Title](url): sentence." and every link resolves to a constant in links.ts', () => {

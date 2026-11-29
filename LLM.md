@@ -15,14 +15,14 @@ The site for Hanzo Network: the blockchain for global intelligence (hanzo.networ
 ```
 src/
   App.tsx                    the six routes inside Shell (nav, footer, browser title); the chain's old paths; `*` hands off to hanzo.ai
-  pages/Home.tsx             `/`         hero + live telemetry, solutions, the six-part loop (lib/pillars.ts), how Proof of AI checks, gated phases, token, sources, closing
+  pages/Home.tsx             `/`         hero (Deploy / Provide / Build) + live telemetry (mainnet and testnet block height, models served, each with its read time), Three ways in, how it fits (hanzod, chain, Proof of AI Designed), ecosystem strip, research, closing with one quiet genesis link
   pages/Build.tsx            `/build`     connect an agent, network details (with the native currency), run a validator, a first call, what builders can earn
   pages/Economics.tsx        `/economics` the 2T cap, halving eras (a bar list under 640px), fee burn, a Designed market section, rules, an illustrative calculator
   pages/Ecosystem.tsx        `/ecosystem` what exists around the network: three groups of cards from lib/ecosystem.ts
   pages/Pricing.tsx          `/pricing`   live model catalog from api.hanzo.ai/v1/models
   pages/Early.tsx            `/early`     the invite gate (components/early/Gate.tsx), the queue (Queue.tsx), where invites come from (see below)
   components/early/          the gate (Gate), the queue (Queue), the shared slots and segments
-  components/home/           home sections
+  components/home/           Hero, HeroArt, Telemetry, Ways, Architecture, Around, Research, Closing
   components/build/          /build sections; components/economics/ the chart and calculator
   components/pricing/        /pricing sections: Models (the table)
   components/ui/             button (buttonClass, inlineLink, textLink, navLink), card, tag, code (copyable block), section (container, Section, Eyebrow, H1, H2, Label, Disc), reveal, glow, live (the polite status region), start (the three-step first call)
@@ -33,7 +33,6 @@ src/
   components/Away.tsx        /login and /signup: replaces the location with LOGIN (from links.ts) carrying the visitor's id
   components/Chat.tsx        the chat dialog
   lib/links.ts               every outbound URL, once (LOGIN, the chat lane and the models URL stay whole strings: scripts/check.mjs looks for them in the build)
-  lib/solutions.ts           the five home solutions, once (also held to public/llms.txt by a test)
   lib/pillars.ts             the six pillars, once (held to public/llms.txt by a test; the words are the CTO's spec: sovereign per-model chains, never "subnet")
   lib/ecosystem.ts           the /ecosystem entries, once, tagged by what each page showed; the home strip picks four; held to public/llms.txt by a test
   lib/status.ts              the three status words (a type; no component imports)
