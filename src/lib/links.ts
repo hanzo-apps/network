@@ -61,18 +61,18 @@ export const TERMS = `${HANZO}/terms`
 export const AUP = `${HANZO}/aup`
 export const ZEN = 'https://hanzo.ai/zen'
 export const HANZO_CHAT = 'https://hanzo.chat'
-/** This site, for the one place an absolute address is needed: the chat's system message. */
+/** This site, where an absolute address is needed: the chat's system message, each page's canonical and share tags, the sitemap. */
 export const SITE = 'https://hanzo.network'
+export const OG_IMAGE = `${SITE}/og-image.png`
+export const SITEMAP = `${SITE}/sitemap.xml`
+/** The XML namespace a sitemap declares (sitemaps.org protocol). */
+export const SITEMAP_NS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 
 const API = 'https://api.hanzo.ai'
 export const API_MCP = `${API}/v1/mcp`
 export const API_CHAT = `${API}/v1/chat/completions`
 export const CHAT_LANE = 'https://api.hanzo.ai/v1/chat/public'
 export const MODELS_URL = `${API}/v1/models`
-/** The invite gate: POST a code, get {valid}. */
-export const INVITE_VERIFY = `${API}/v1/network/invite/verify`
-/** The queue: POST an email or handle and a role, get 202. */
-export const WAITLIST = `${API}/v1/network/waitlist`
 
 export const API_KEYS = 'https://platform.hanzo.ai/api-keys'
 export const PLANS = 'https://hanzo.ai/pricing'
@@ -87,8 +87,6 @@ export const TIKTOK = 'https://www.tiktok.com/@hanzoinc'
 export const INSTAGRAM = 'https://www.instagram.com/hanzoinc'
 
 export const TOKEN_SITE = 'https://ico.hanzo.network'
-export const TOKEN_PURCHASE = 'https://ico.hanzo.network/purchase'
-export const TOKEN_AUCTION_URL = 'https://ico.hanzo.network/v1/auction'
 
 // Header and footer
 /** The Zoo Labs Foundation's site, the header's Foundation link; read 29 Nov 2026 (200). It says nothing else about Zoo. */

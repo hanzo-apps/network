@@ -55,10 +55,12 @@ test('only the three status words, and no sale, stake, reward, era or third-part
   expect(await page.content()).not.toMatch(/github\.com\/luxfi/i)
 })
 
-test('the nav leads here, between Economics and Pricing', async ({ page }) => {
+test('the header Ecosystem menu leads here', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Ecosystem' }).click()
+  const nav = page.getByRole('navigation', { name: 'Main' })
+  await nav.getByRole('button', { name: 'Ecosystem' }).click()
+  await nav.getByRole('link', { name: /^Ecosystem/ }).click()
   await expect(page).toHaveURL(/\/ecosystem$/)
 })
 

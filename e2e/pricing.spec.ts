@@ -53,7 +53,7 @@ test('without a free Zen the stat card slot stays a same-size spacer', async ({ 
   await page.route(MODELS_URL, (route) => route.fulfill({ json: body }))
   await page.goto('/pricing')
   await expect(page.getByText('models, live')).toBeVisible()
-  const cards = page.locator('header ul > li')
+  const cards = page.locator('main header ul > li')
   await expect(cards).toHaveCount(2)
   const [a, b] = [(await cards.nth(0).boundingBox())!, (await cards.nth(1).boundingBox())!]
   expect(Math.abs(a.height - b.height)).toBeLessThanOrEqual(1)

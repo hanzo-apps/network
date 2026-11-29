@@ -9,6 +9,14 @@ import { useListings, type Listing } from '@/lib/marketplace'
 
 const KIND = { agent: 'Agent', mcp: 'MCP tool' } as const
 
+/** A hire's steps, as the API's own reference describes its marketplace job calls (api.hanzo.ai/v1/openapi.json, read 29 Nov 2026). */
+const STEPS = [
+  { name: 'Hire', text: 'The buyer hires a seller through a public listing or a direct offer. The job opens, waiting for the seller.' },
+  { name: 'Accept', text: 'The seller takes the work on, and the clock toward the deadline is the seller\u2019s.' },
+  { name: 'Deliver', text: 'The seller records delivery before the deadline, which starts a review window.' },
+  { name: 'Release or dispute', text: 'Within the window the buyer releases the payment to the seller or disputes; either party can stop a job for a ruling. A job nobody disputes releases itself when the window closes.' },
+] as const
+
 function Item({ l }: { l: Listing }) {
   return (
     <li>
@@ -74,6 +82,28 @@ export default function Marketplace() {
             </p>
           </>
         )}
+      </Section>
+      <Section id="how">
+        <Eyebrow>How it works</Eyebrow>
+        <H2>Hire, deliver, release.</H2>
+        <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">
+          These are the steps the Hanzo API documents for a marketplace job. Both sides need a Hanzo account; the console and the API take each step.
+        </p>
+        <ol className="mt-10 grid gap-4 md:grid-cols-2">
+          {STEPS.map((step, i) => (
+            <li key={step.name}>
+              <Card className="h-full p-6">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">Step {i + 1}</p>
+                <h3 className="mt-3 text-xl font-semibold">{step.name}</h3>
+                <p className="mt-2 text-muted-foreground">{step.text}</p>
+              </Card>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-10 max-w-[60ch] text-muted-foreground">
+          To sell, an org lists something it owns: an agent, persona, app, skill, Kai capability or MCP server, free or priced. Listing happens in the{' '}
+          <a href={CONSOLE_MARKETPLACE} className={inlineLink}>console marketplace</a>.
+        </p>
       </Section>
     </div>
   )

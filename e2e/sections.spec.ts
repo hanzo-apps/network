@@ -175,7 +175,7 @@ test.describe('all sections', () => {
 
   test('the sections come in order, and none of the old ones remain', async ({ page }) => {
     await page.goto('/')
-    await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Use it, feed it, build on it.', 'One daemon, one chain, one check.', 'Around the network.', 'Read the sources.', 'Start with the work you have.'])
+    await expect(page.locator('main').getByRole('heading', { level: 2 })).toHaveText(['Use it, feed it, build on it.', 'One daemon, one chain, one check.', 'Around the network.', 'Read the sources.', 'Start with the work you have.'])
     await expect(page.getByText(/Mining is gated|Compute once\. Earn twice|Six parts, one loop|Five things you can do/)).toHaveCount(0)
   })
 

@@ -328,14 +328,14 @@ test('the three earn cards, their tags and links', async ({ page }) => {
   await expect(cards.nth(1)).toContainText('Prove you control a repository and accrue a royalty on what others spend running projects built from it. Tracked in a ledger; payouts are settled by hand today.')
   await expect(earn.getByText(/\d+%/)).toHaveCount(1) // only the referral share; the royalty figure is not on HIP-1000's public page
   await expect(earn.getByText('Rewards in AI for builders are not designed yet. Mining rewards are for proved compute.')).toBeVisible()
-  await expect(earn.getByRole('link', { name: 'Activation phases' })).toHaveAttribute('href', '/#phases')
+  await expect(earn.getByRole('link', { name: 'Activation phases' })).toHaveAttribute('href', '/roadmap')
 })
 
-test('Activation phases leaves /build and lands on the phases section of the home page', async ({ page }) => {
+test('Activation phases leaves /build for the roadmap, where the phases are', async ({ page }) => {
   await page.goto('/build')
   await page.getByRole('link', { name: 'Activation phases' }).click()
-  await expect(page).toHaveURL(/\/#phases$/)
-  await expect(page.locator('#phases')).toBeInViewport()
+  await expect(page).toHaveURL(/\/roadmap$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gates, not dates.')
 })
 
 test('no wrong words anywhere', async ({ page }) => {

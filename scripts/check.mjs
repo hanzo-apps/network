@@ -24,6 +24,45 @@ if (!js.includes('https://hanzo.ai/login')) fail.push('the export never names ht
 if (/Bearer\s+hz_|fetch\(["'`]https:\/\/api\.hanzo\.ai\/v1\/chat\/completions/.test(js)) fail.push('the chat widget calls completions with a made-up bearer; a visitor with no account asks /v1/chat/public, keyless')
 if (!js.includes('https://api.hanzo.ai/v1/chat/public')) fail.push('the export never names https://api.hanzo.ai/v1/chat/public')
 
+// Prerendered pages: every page with a component is its own file with its own head and a filled <main>.
+// The expected paths come from the sitemap the build wrote; it is checked against the router's list below.
+const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8')
+const SITE = 'https://hanzo.network'
+const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+const file = (p) => (p === '/' ? 'index.html' : `${p.slice(1)}.html`)
+const decode = (t) => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+if (!listed.includes(`${SITE}/`)) fail.push('sitemap.xml does not list the home page')
+for (const url of listed) {
+  const p = url.slice(SITE.length)
+  const f = path.join(dist, file(p))
+  if (!fs.existsSync(f)) {
+    fail.push(`sitemap.xml lists ${url} but ${f} was not written`)
+    continue
+  }
+  const page = fs.readFileSync(f, 'utf8')
+  const title = decode(page.match(/<title>([^<]*)<\/title>/)?.[1] ?? '')
+  if (!title) fail.push(`${f} has no <title>`)
+  if (!page.includes(`<link rel="canonical" href="${url}" />`)) fail.push(`${f} has no canonical ${url}`)
+  if (page.includes('noindex')) fail.push(`${f} is noindex but is in the sitemap`)
+  if (!page.includes(`<html lang="en" data-path="${p}">`)) fail.push(`${f} is not marked data-path="${p}"`)
+  const main = page.match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1].replace(/<[^>]*>/g, '').trim() ?? ''
+  if (!main) fail.push(`${f} has an empty <main>`)
+  if (!/<h1[ >]/.test(page)) fail.push(`${f} has no <h1>`)
+}
+const titles = listed.map((u) => decode(fs.readFileSync(path.join(dist, file(u.slice(SITE.length))), 'utf8').match(/<title>([^<]*)<\/title>/)?.[1] ?? ''))
+if (new Set(titles).size !== titles.length) fail.push('two pages share a <title>')
+for (const f of fs.readdirSync(dist).filter((n) => n.endsWith('.html'))) {
+  if (/invite code/i.test(fs.readFileSync(path.join(dist, f), 'utf8'))) fail.push(`${f} mentions an invite code: the invite gate was removed`)
+}
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (e.name === 'assets' ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]))
+for (const f of walk(dist).filter((n) => n.endsWith('.html') && n !== path.join(dist, '404.html'))) {
+  const p = '/' + path.relative(dist, f).replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '')
+  if (!listed.includes(SITE + p)) fail.push(`${f} is written but sitemap.xml does not list ${SITE + p}`)
+}
+const notFound = fs.readFileSync(path.join(dist, '404.html'), 'utf8')
+if (!notFound.includes('name="robots" content="noindex"') || !/<h1[^>]*>Page not found/.test(notFound)) fail.push('404.html is not the noindex "Page not found" page')
+if (!fs.readFileSync('public/robots.txt', 'utf8').includes(`Sitemap: ${SITE}/sitemap.xml`)) fail.push('robots.txt does not name the sitemap')
+
 const keys = [...new Set(js.match(/pk-[A-Za-z0-9_-]{20,}/g) ?? [])]
 if (!keys.length) fail.push('no pk- ingest key in the bundle: every anonymous event would be refused')
 for (const key of keys) {

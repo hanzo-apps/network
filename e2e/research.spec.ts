@@ -45,7 +45,7 @@ test('only the three status words, and none of the forbidden words or the treasu
   for (const t of tags) expect(['Live', 'In progress', 'Designed']).toContain(t)
   const text = await page.locator('main').innerText()
   expect(text).not.toMatch(/\bbeta\b|\bsoon\b|coming|\bsale\b|staking|reward|trillion|\b[12]T\b|zoo|invest|airdrop/i)
-  expect(await page.content()).not.toMatch(/github\.com\/luxfi|zoo\.ngo/i)
+  expect(await page.locator('main').innerHTML(), 'the page itself (the header carries the Foundation link)').not.toMatch(/github\.com\/luxfi|zoo\.ngo/i)
 })
 
 test('the head and the first section paint without an entrance animation', async ({ page }) => {

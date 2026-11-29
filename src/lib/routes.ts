@@ -2,8 +2,13 @@
  * Every page this site owns, once: its path, browser and share title, description,
  * and where it sits in the header and footer. Shell sets the title from it, the
  * prerender writes each page's <head> and the sitemap from it, and Nav and Footer
- * list it. A page is added here and in App.tsx, nowhere else.
+ * list it. A page is added here and in App.tsx, nowhere else. A page listed here
+ * but not yet wired in App.tsx does not exist: no route, no sitemap entry, no link.
+ * LEGACY below is every old path that is answered by something other than a page
+ * or the 404.
  */
+
+import { EXPLORER, HANZO, STATUS } from './links'
 
 export type Group = 'Compute' | 'Network' | 'Developers' | 'Ecosystem' | 'Resources'
 
@@ -137,3 +142,33 @@ export const PAGES: readonly Page[] = [
 ]
 
 export const page = (path: string): Page | undefined => PAGES.find((p) => p.path === path)
+
+/**
+ * Old paths, each answered once and explicitly. Anything not here and not in PAGES is the 404.
+ * - home: this site's own old pages (and /early, the removed invite gate) replace themselves with `/`;
+ * - leave: the chain's own paths stay with the chain (a full-page jump, drawn outside the page frame);
+ * - account: /login and /signup go to hanzo.ai's sign-in carrying the visitor's id (Away);
+ * - hanzo: old hanzo.ai copy paths that still hand off to the same path on hanzo.ai.
+ * A trailing `/*` matches everything below it.
+ */
+export type Legacy = { path: string } & (
+  | { kind: 'home' }
+  | { kind: 'leave'; to: string }
+  | { kind: 'account' }
+  | { kind: 'hanzo'; to: string }
+)
+
+export const LEGACY: readonly Legacy[] = [
+  { path: '/early', kind: 'home' },
+  { path: '/index', kind: 'home' },
+  { path: '/home2', kind: 'home' },
+  { path: '/original', kind: 'home' },
+  { path: '/blockchain', kind: 'home' },
+  { path: '/blockchain/*', kind: 'home' },
+  { path: '/web3', kind: 'home' },
+  { path: '/status', kind: 'leave', to: STATUS },
+  { path: '/explorer', kind: 'leave', to: EXPLORER },
+  { path: '/login', kind: 'account' },
+  { path: '/signup', kind: 'account' },
+  ...['/team', '/zen', '/contact', '/dashboard'].map((path) => ({ path, kind: 'hanzo' as const, to: `${HANZO}${path}` })),
+]
