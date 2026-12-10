@@ -95,6 +95,26 @@ test('the hero: the h1, the sentence, and the three paths', async ({ page }) => 
   for (const a of await paths.all()) expect((await a.boundingBox())!.height).toBeGreaterThanOrEqual(44)
 })
 
+// The longest word of the headline is wider than a phone at the page-heading size, and the hero clips what
+// overflows it, so the page's own scroll width cannot see the cut. Measured on the glyphs instead.
+for (const width of [320, 375, 390]) {
+  test(`the headline is whole on a ${width}px phone: no word is cut`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto('/')
+    const h1 = page.getByRole('heading', { level: 1 })
+    await expect(h1).toHaveText('Co-create and co-own superintelligence.')
+    const { left, right, client, scroll } = await h1.evaluate((el) => {
+      const range = document.createRange()
+      range.selectNodeContents(el)
+      const box = range.getBoundingClientRect()
+      return { left: box.left, right: box.right, client: el.clientWidth, scroll: el.scrollWidth }
+    })
+    expect(left).toBeGreaterThanOrEqual(0)
+    expect(right).toBeLessThanOrEqual(width)
+    expect(scroll).toBeLessThanOrEqual(client)
+  })
+}
+
 test('no invite gate anywhere on home', async ({ page }) => {
   await page.goto('/')
   const main = page.locator('main')

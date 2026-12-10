@@ -31,9 +31,16 @@ export function Label({
 
 export const Eyebrow = ({ children }: { children: ReactNode }) => <Label className="mb-4">{children}</Label>
 
-/** The page heading. `big` is the home page's larger size. */
+/**
+ * The page heading. `big` is the home page's larger size; on a phone it follows the viewport's width, because the
+ * headline's longest word is wider than a phone at the page-heading size.
+ */
 export const H1 = ({ children, big = false, className = '' }: { children: ReactNode; big?: boolean; className?: string }) => (
-  <h1 className={`text-6xl font-[560] leading-[1.0] tracking-[-0.045em] ${big ? 'md:text-8xl' : 'md:text-7xl'} ${className}`}>{children}</h1>
+  <h1
+    className={`font-[560] leading-[1.0] tracking-[-0.045em] ${big ? 'text-[length:clamp(var(--font-size-4xl),11.5vw,var(--font-size-6xl))] md:text-8xl' : 'text-6xl md:text-7xl'} ${className}`}
+  >
+    {children}
+  </h1>
 )
 
 export const H2 = ({ children }: { children: ReactNode }) => (
