@@ -115,6 +115,31 @@ for (const width of [320, 375, 390]) {
   })
 }
 
+// "co-own" is the headline's claim: a line may not end at its hyphen, nor at the one in "Co-create".
+for (const width of [390, 768, 1024, 1440]) {
+  test(`at ${width}px no line of the headline breaks inside a hyphenated word`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+    const h1 = page.getByRole('heading', { level: 1 })
+    await expect(h1).toHaveText('Co-create and co-own superintelligence.')
+    const lines = await h1.evaluate((el) => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+      const out: Record<string, number> = {}
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node.textContent ?? ''
+        for (const m of text.matchAll(/\S+-\S+/g)) {
+          const range = document.createRange()
+          range.setStart(node, m.index)
+          range.setEnd(node, m.index + m[0].length)
+          out[m[0]] = new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size
+        }
+      }
+      return out
+    })
+    expect(lines).toEqual({ 'Co-create': 1, 'co-own': 1 })
+  })
+}
+
 test('no invite gate anywhere on home', async ({ page }) => {
   await page.goto('/')
   const main = page.locator('main')
