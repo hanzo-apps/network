@@ -1,17 +1,6 @@
 # hanzo.network
 
-The site for Hanzo Network: the blockchain for global intelligence. Six routes:
-
-| Route | What it is |
-|---|---|
-| `/` | Hero with live chain and model counts, five solutions, the six pillars, how Proof of AI checks work, gated phases, the token, sources |
-| `/build` | Connect an agent, network details and currency, run a validator, a first call, what builders earn today |
-| `/economics` | The 2T cap, halving eras, fee burn, a designed market, and an illustrative calculator |
-| `/ecosystem` | What exists around the network: Hanzo, Lux, community and research, each tagged by what its page showed |
-| `/pricing` | Live per-token model prices from api.hanzo.ai |
-| `/early` | The invite gate: a code checked by `api.hanzo.ai/v1/network/invite/verify`, and a queue form (`/v1/network/waitlist`) |
-
-Every other path hands off to hanzo.ai (except `/status` and `/explorer`, which redirect to status.hanzo.network and explore.hanzo.network, and `/blockchain` and `/web3`, which go to this site's home).
+The site for Hanzo Network. Its headline is "Co-create and co-own superintelligence." Sixteen pages, listed once in `src/lib/routes.ts`: Deploy, Provide and Build first; the network, its research and governance behind them. An unknown path is this site's own 404 page.
 
 Live: https://hanzo.network. Every status on the site is Live, In progress or Designed. Proof of AI is designed, not live: see `docs/proof-of-ai.md`. `LLM.md` has the structure, the shared pieces and the honesty rule.
 
@@ -23,7 +12,7 @@ pnpm dev          # Vite dev server
 pnpm build        # production build to dist/
 pnpm typecheck && pnpm lint && pnpm test
 pnpm exec playwright test --grep-invert @network   # e2e on the production build
-pnpm links        # live-internet link check, all six routes (on demand; CI does not run it)
+pnpm links        # live-internet link check, every page (on demand; CI does not run it)
 ```
 
 ## Publish
