@@ -1,9 +1,10 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { failModels, serveChain, serveModels } from './helpers'
+import { CO_OWN, FOUNDATIONS } from '../src/lib/foundations'
 import { DOCS, HIPS, POAI_PDF, TOKEN_SITE, WHITEPAPER } from '../src/lib/links'
 
-// Everything here belongs to the home page sections below the hero: Ways, Architecture, Around, Research, Closing.
+// Everything here belongs to the home page sections below the hero: Foundations, Ways, Architecture, Around, Research, Closing.
 // The network is mocked, so no test depends on the internet.
 test.beforeEach(async ({ page }) => {
   await serveChain(page)
@@ -34,6 +35,72 @@ async function axe(page: Page) {
 const section = (page: Page, id: string) => page.locator(`section#${id}`)
 const item = (root: Locator, title: string) => root.locator('li').filter({ has: root.page().getByRole('heading', { level: 3, name: title, exact: true }) })
 const tags = (root: Locator) => root.locator('span.h-6.rounded-full')
+
+// ---------------------------------------------------------------- What the headline rests on
+test.describe('What the headline rests on', () => {
+  const ROWS = [
+    { name: 'Compute', tag: 'Live', links: [['Deploy', '/deploy'], ['Providers', '/providers']] },
+    { name: 'Models', tag: 'Live', links: [['Inference', '/inference'], ['Pricing', '/pricing']] },
+    { name: 'Tools', tag: 'Live', links: [['Build', '/build'], ['Marketplace', '/marketplace']] },
+    { name: 'Independent replication', tag: 'Designed', links: [['Proof of AI', '/proof-of-ai'], ['Roadmap', '/roadmap']] },
+    { name: 'Voluntary sharing', tag: 'In progress', links: [['Providers', '/providers']] },
+  ] as const
+
+  test('five rows in order, each with its status word, its sentence and links to this site only', async ({ page }) => {
+    await page.goto('/')
+    const s = section(page, 'foundations')
+    await expect(s.getByRole('heading', { level: 2 })).toHaveText('What that rests on.')
+    await expect(s.getByRole('heading', { level: 3 })).toHaveText(ROWS.map((r) => r.name))
+    for (const [i, r] of ROWS.entries()) {
+      const row = item(s, r.name)
+      await expect(tags(row)).toHaveText([r.tag])
+      await expect(row).toContainText(FOUNDATIONS[i].text)
+      const links = row.getByRole('link')
+      await expect(links).toHaveText(r.links.map(([label]) => label))
+      expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(r.links.map(([, href]) => href))
+    }
+  })
+
+  test('says what is not running: replication is Designed, sharing is opt-in and earns nothing', async ({ page }) => {
+    await page.goto('/')
+    const s = section(page, 'foundations')
+    await expect(item(s, 'Independent replication')).toContainText('None of that runs on the network yet')
+    await expect(item(s, 'Voluntary sharing')).toContainText('Nothing is shared automatically.')
+    await expect(item(s, 'Compute')).toContainText('earns nothing yet')
+  })
+
+  test('"co-own" is explained once, and grants no equity, token or governance right', async ({ page }) => {
+    await page.goto('/')
+    const s = section(page, 'foundations')
+    await expect(s.getByText(CO_OWN, { exact: true })).toHaveCount(1)
+    await expect(s).toContainText('it confers no equity, no token entitlement and no governance right unless a page of this site marks that part Live.')
+    await expect(s.getByText(/\b(stak\w*|bridge|airdrop|dividend|yield|invest\w*|rewards?)\b/i)).toHaveCount(0)
+  })
+
+  test('it was added, not swapped in: the hero paths, the four telemetry cells and the three ways are all still there, in that order', async ({ page }) => {
+    await page.goto('/')
+    const hero = page.locator('main > section').first()
+    const paths = hero.getByRole('link', { name: /^(Deploy|Provide|Build)$/ })
+    expect(await paths.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(['/deploy', '/providers', '/build'])
+    await expect(hero.getByRole('group', { name: 'Network telemetry' }).locator('dt')).toHaveText(['Mainnet 36963', 'Testnet 36962', 'Models served', 'Status'])
+    expect(await page.locator('main > section').evaluateAll((els) => els.map((e) => e.id))).toEqual(['', 'foundations', 'ways', 'architecture', 'ecosystem', 'research', 'start'])
+    await expect(tags(section(page, 'ways'))).toHaveText(['Live', 'In progress', 'Designed', 'Live', 'In progress'])
+  })
+
+  test('every link is 44px tall, and on a phone each row is one column inside the screen', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+    const s = section(page, 'foundations')
+    await scrollThrough(page)
+    for (const a of await s.getByRole('link').all()) expect((await a.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+    for (const li of await s.locator(':scope > div > ul > li').all()) {
+      const b = (await li.boundingBox())!
+      expect(b.x).toBeGreaterThanOrEqual(0)
+      expect(b.x + b.width).toBeLessThanOrEqual(390)
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  })
+})
 
 // ---------------------------------------------------------------- Three ways in
 test.describe('Three ways in', () => {
@@ -169,14 +236,14 @@ test.describe('all sections', () => {
     await page.goto('/')
     const body = page.locator('main > section:not(:first-child)')
     const texts = await tags(body).allTextContents()
-    expect(texts).toHaveLength(5 + 3 + 4)
+    expect(texts).toHaveLength(5 + 5 + 3 + 4)
     for (const t of texts) expect(['Live', 'In progress', 'Designed']).toContain(t)
     await expect(body.getByText(/\b(Proposed|Beta|Soon|Coming)\b/)).toHaveCount(0)
   })
 
   test('the sections come in order, and none of the old ones remain', async ({ page }) => {
     await page.goto('/')
-    await expect(page.locator('main').getByRole('heading', { level: 2 })).toHaveText(['Use it, feed it, build on it.', 'One daemon, one chain, one check.', 'Around the network.', 'Read the sources.', 'Start with the work you have.'])
+    await expect(page.locator('main').getByRole('heading', { level: 2 })).toHaveText(['What that rests on.', 'Use it, feed it, build on it.', 'One daemon, one chain, one check.', 'Around the network.', 'Read the sources.', 'Start with the work you have.'])
     await expect(page.getByText(/Mining is gated|Compute once\. Earn twice|Six parts, one loop|Five things you can do/)).toHaveCount(0)
   })
 
@@ -189,7 +256,7 @@ test.describe('all sections', () => {
     }
   })
 
-  for (const hash of ['ways', 'architecture', 'ecosystem', 'research', 'start']) {
+  for (const hash of ['foundations', 'ways', 'architecture', 'ecosystem', 'research', 'start']) {
     test(`#${hash} exists and lands below the sticky nav`, async ({ page }) => {
       await page.goto('/')
       await page.evaluate((h) => { location.hash = h }, hash)

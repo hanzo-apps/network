@@ -86,7 +86,7 @@ for (const scheme of ['light', 'dark'] as const) {
 
 test('the hero: the h1, the sentence, and the three paths', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Open compute for global intelligence.')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Co-create and co-own superintelligence.')
   const hero = page.locator('main section').first()
   await expect(hero.getByText('Deploy AI workloads, provide compute, build on the network. Inference runs through one API today; Proof of AI is designed to verify the work.')).toBeVisible()
   const paths = hero.getByRole('link', { name: /^(Deploy|Provide|Build)$/ })

@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
 
 // The pages that exist (the ones wired in src/pages/index.ts), each with its h1.
 const H1 = {
-  '/': 'Open compute for global intelligence.',
+  '/': 'Co-create and co-own superintelligence.',
   '/deploy': 'Run AI workloads on Hanzo.',
   '/inference': 'What the network serves now.',
   '/providers': 'Bring your machine.',
@@ -105,7 +105,7 @@ for (const [path, to] of [['/status', 'https://status.hanzo.network/'], ['/explo
 for (const path of ['/blockchain', '/blockchain/anything/at/all', '/web3']) {
   test(`${path} lands on this site's home`, async ({ page }) => {
     await page.goto(path)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Open compute for global intelligence.')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Co-create and co-own superintelligence.')
     expect(new URL(page.url()).pathname).toBe('/')
   })
 }
@@ -158,7 +158,7 @@ test('the page switches when the device does', async ({ page }) => {
 for (const path of ['/original', '/index', '/home2']) {
   test(`${path} lands on this site's home, not a hanzo.ai 404`, async ({ page }) => {
     await page.goto(path)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Open compute for global intelligence.')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Co-create and co-own superintelligence.')
     expect(new URL(page.url()).pathname).toBe('/')
   })
 }
