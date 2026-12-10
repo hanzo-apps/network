@@ -10,7 +10,9 @@ import {
   EXPLORER,
   GITHUB_ORG,
   HANZO,
+  HANZO_APP,
   HANZO_CHAT,
+  HANZO_MARKET,
   HIPS,
   PAPERS,
   PLANS,
@@ -126,6 +128,8 @@ export const HANZO_GROUP: MenuGroup = {
   title: 'Hanzo',
   items: [
     link('hanzo.ai', 'Hanzo AI', HANZO),
+    link('hanzo.app', 'The first-party app directory and launcher', HANZO_APP),
+    link('hanzo.market', 'Find, install, hire and sell', HANZO_MARKET),
     link('Hanzo Chat', 'Chat with Hanzo models', HANZO_CHAT),
     link('API keys', 'Create a key in the console', API_KEYS),
     link('Plans', 'Hanzo plans and prices', PLANS),

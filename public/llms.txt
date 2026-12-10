@@ -218,6 +218,19 @@ hanzo compute machines --help
   - Check the machine at https://platform.hanzo.ai/machines; nodes at https://platform.hanzo.ai/nodes
 - [Marketplace](https://hanzo.network/marketplace): public agents and MCP tools listed by sellers, read live from https://api.hanzo.ai/v1/marketplace/shop. Not machines.
 
+## hanzo.app, hanzo.market and hanzo.network
+
+<!-- /marketplace: how the three places relate, and the four ways a listing is opened or paid for -->
+hanzo.app is the first-party app directory and launcher; hanzo.market is where people, bots and agents find, install, hire and sell; hanzo.network is the open network underneath: compute today, while verification and settlement keep the In progress and Designed tags this site gives them.
+
+- [hanzo.app](https://hanzo.app): The first-party app directory and launcher.
+- [hanzo.market](https://hanzo.market): Where people, bots and agents find, install, hire and sell.
+- [hanzo.network](https://hanzo.network): The open network underneath: compute today, while verification and settlement keep the In progress and Designed tags this site gives them.
+- Free install: In progress. Implemented in the hanzo.market storefront: installing a free listing activates it for your organization. This site has not exercised it, so it is not marked Live.
+- Entitlement: In progress. What an account may open is decided when it signs in on hanzo.app. Neither this site nor hanzo.market grants it.
+- Metered, per call: In progress. Paying a seller per call over x402 is written in the storefront. It is not confirmed served: where the endpoint does not answer, hanzo.market says "Install is not live yet".
+- Escrow jobs: In progress. Hiring through a job held in escrow, seller earnings, identity checks and payouts all show as pending on hanzo.market. Nothing is promised to settle.
+
 <!-- /governance and /research. Each entry was read on 29 Nov 2026; the status word is how real what it describes is today. -->
 
 ## Governance

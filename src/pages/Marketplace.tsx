@@ -5,9 +5,10 @@ import Card from '@/components/ui/card'
 import { buttonClass, inlineLink } from '@/components/ui/button'
 import Tag from '@/components/ui/tag'
 import { useKeepFocus } from '@/components/ui/keep-focus'
-import { CONSOLE } from '@/lib/links'
+import { CONSOLE, HANZO_MARKET } from '@/lib/links'
 import { asOf, count, decimals, usd } from '@/lib/format'
 import { useListings, type Listing } from '@/lib/marketplace'
+import { MODES, SURFACES } from '@/lib/surfaces'
 
 const KIND = { agent: 'Agent', mcp: 'MCP tool' } as const
 
@@ -123,6 +124,34 @@ export default function Marketplace() {
         <p className="mt-10 max-w-[60ch] text-muted-foreground">
           To sell, an org lists something it owns: an agent, persona, app, skill, Kai capability or MCP server, free or priced. Listing happens in the{' '}
           <a href={CONSOLE} className={inlineLink}>Hanzo console</a>.
+        </p>
+      </Section>
+      <Section id="surfaces">
+        <Eyebrow>Where it happens</Eyebrow>
+        <H2>App, market, network.</H2>
+        <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">
+          {SURFACES.map((x, i) => (
+            <span key={x.name}>
+              {x.href ? <a href={x.href} className={inlineLink}>{x.name}</a> : <span className="text-foreground">{x.name}</span>} is {x.is}
+              {i < SURFACES.length - 1 ? '; ' : '.'}
+            </span>
+          ))}{' '}
+          The tags are set out on <Link to="/proof-of-ai" className={inlineLink}>Proof of AI</Link>.
+        </p>
+        <h3 className="mt-12 text-2xl font-semibold tracking-[-0.01em]">Four ways a listing is opened or paid for</h3>
+        <ul className="mt-6 grid gap-4 md:grid-cols-2">
+          {MODES.map((m) => (
+            <li key={m.name}>
+              <Card className="flex h-full flex-col items-start p-6">
+                <Tag is={m.tag} />
+                <h4 className="mt-4 text-xl font-semibold">{m.name}</h4>
+                <p className="mt-2 text-muted-foreground">{m.text}</p>
+              </Card>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-10">
+          <a href={HANZO_MARKET} className={buttonClass('secondary')}>Open hanzo.market</a>
         </p>
       </Section>
     </div>

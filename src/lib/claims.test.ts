@@ -97,7 +97,7 @@ test('Phase 4 keeps the paper’s words: succinct-proof authority', () => {
 
 test('links.ts has no empty header and no constant nothing imports', () => {
   const l = src('lib/links.ts')
-  for (const n of ['DOCS_GUIDES', 'DOCS_CHOOSE_ARCH', 'DOCS_COOKBOOK', 'STATUS_AI', 'HANZO_APP', 'HANZO_APP_LEARN', 'HANZO_TEAM', 'HANZO_AGENCY', 'HANZO_UNIVERSITY']) {
+  for (const n of ['DOCS_GUIDES', 'DOCS_CHOOSE_ARCH', 'DOCS_COOKBOOK', 'STATUS_AI', 'HANZO_APP_LEARN', 'HANZO_TEAM', 'HANZO_AGENCY', 'HANZO_UNIVERSITY']) {
     expect(l, n).not.toMatch(new RegExp(`export const ${n}\\b`))
   }
   expect(l).not.toMatch(/GO_VERIFIER = 'https:\/\/git\.hanzo\.ai/)
