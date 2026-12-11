@@ -15,7 +15,7 @@ test('the header has the five groups in order, none empty', () => {
 test('the footer has the six groups, then the one small Hanzo group', () => {
   expect(FOOTER_GROUPS.map((g) => g.title)).toEqual(['Compute', 'Network', 'Developers', 'Ecosystem', 'Governance', 'Resources'])
   expect(HANZO_GROUP.title).toBe('Hanzo')
-  expect(HANZO_GROUP.items.map((i) => i.label)).toEqual(['hanzo.ai', 'Hanzo Chat', 'API keys', 'Plans'])
+  expect(HANZO_GROUP.items.map((i) => i.label)).toEqual(['hanzo.ai', 'hanzo.app', 'hanzo.market', 'Hanzo Chat', 'API keys', 'Plans'])
   for (const g of FOOTER_GROUPS) expect(g.items.length, g.title).toBeGreaterThan(0)
 })
 

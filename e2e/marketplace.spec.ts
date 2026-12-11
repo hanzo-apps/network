@@ -85,3 +85,41 @@ test('marketplace has no overflow at 375px and no forbidden words', async ({ pag
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   expect(await page.locator('#listings, header').first().innerText()).not.toMatch(/\b(beta|soon|coming|fabric)\b/i)
 })
+
+test('marketplace relates hanzo.app, hanzo.market and this network in one sentence, and links the first two', async ({ page }) => {
+  await serve(page)
+  await page.goto('/marketplace')
+  const s = page.locator('section#surfaces')
+  await expect(s.getByRole('heading', { level: 2 })).toHaveText('App, market, network.')
+  await expect(s).toContainText(
+    'hanzo.app is the first-party app directory and launcher; hanzo.market is where people, bots and agents find, install, hire and sell; hanzo.network is the open network underneath: compute today, while verification and settlement keep the In progress and Designed tags this site gives them.',
+  )
+  await expect(s.getByRole('link', { name: 'hanzo.app', exact: true })).toHaveAttribute('href', 'https://hanzo.app')
+  await expect(s.getByRole('link', { name: 'hanzo.market', exact: true })).toHaveAttribute('href', 'https://hanzo.market')
+  await expect(s.getByRole('link', { name: 'Proof of AI', exact: true })).toHaveAttribute('href', '/proof-of-ai')
+  const open = s.getByRole('link', { name: 'Open hanzo.market' })
+  await expect(open).toHaveAttribute('href', 'https://hanzo.market')
+  expect((await open.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+})
+
+test('marketplace tells the four commercial modes apart and marks none Live', async ({ page }) => {
+  await serve(page)
+  await page.goto('/marketplace')
+  const s = page.locator('section#surfaces')
+  await expect(s.getByRole('heading', { level: 4 })).toHaveText(['Free install', 'Entitlement', 'Metered, per call', 'Escrow jobs'])
+  await expect(s.locator('span.h-6.rounded-full')).toHaveText(['In progress', 'In progress', 'In progress', 'In progress'])
+  await expect(s).toContainText('Implemented in the hanzo.market storefront')
+  await expect(s).toContainText('decided when it signs in on hanzo.app')
+  await expect(s).toContainText('not confirmed served')
+  await expect(s).toContainText('show as pending on hanzo.market')
+  await expect(s.getByText(/guarantee/i)).toHaveCount(0)
+})
+
+test('marketplace keeps its surfaces section when the shop is down, and does not scroll sideways at 390', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.route(SHOP, (r) => r.fulfill({ status: 500, body: 'down' }))
+  await page.goto('/marketplace')
+  await expect(page.getByText('Listings are unavailable right now.')).toBeVisible()
+  await expect(page.locator('section#surfaces').getByRole('heading', { level: 2 })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})

@@ -24,6 +24,20 @@
 - [Research](https://hanzo.network/research): The papers and improvement proposals behind Hanzo Network.
 - [Roadmap](https://hanzo.network/roadmap): What is live, in progress and designed on Hanzo Network, as gates rather than dates.
 
+## What the headline rests on
+
+Headline: Co-create and co-own superintelligence.
+
+The five things it rests on, each with how real it is today:
+
+- [Compute](https://hanzo.network/deploy): Live. Inference runs through one OpenAI-compatible API at api.hanzo.ai, and GPU machines are launched in the Hanzo console with an account. Bringing your own machine is in progress and earns nothing yet.
+- [Models](https://hanzo.network/inference): Live. The models Hanzo serves, the open-weight Zen models among them, are read from api.hanzo.ai/v1/models when a page loads. No model count is typed into this site.
+- [Tools](https://hanzo.network/build): Live. An agent connects to Hanzo's MCP server with one command, and the agents and MCP tools that sellers list publicly are read live from the marketplace.
+- [Independent replication](https://hanzo.network/proof-of-ai): Designed. Proof of AI is designed so that ordinary CPUs check a provider's work and independent watchers can reconstruct and challenge it. None of that runs on the network yet: the watchers and an independent provider are gates on the roadmap. What is published today is a Go verifier for the matrix checks.
+- [Voluntary sharing](https://hanzo.network/providers): In progress. Nothing is shared automatically. A machine joins only when its owner links it, and it joins that organization's own fleet, not a public pool. The validator is opt-in, and the current release does not start one yet.
+
+Co-own, today: What exists today behind "co-own" is open-weight Zen models, source code published on GitHub and a public proposal process, the Hanzo Improvement Proposals; it confers no equity, no token entitlement and no governance right unless a page of this site marks that part Live.
+
 ## Connect your agent
 
 Claude Code:
@@ -203,6 +217,19 @@ hanzo compute machines --help
   - `hanzo link status`
   - Check the machine at https://platform.hanzo.ai/machines; nodes at https://platform.hanzo.ai/nodes
 - [Marketplace](https://hanzo.network/marketplace): public agents and MCP tools listed by sellers, read live from https://api.hanzo.ai/v1/marketplace/shop. Not machines.
+
+## hanzo.app, hanzo.market and hanzo.network
+
+<!-- /marketplace: how the three places relate, and the four ways a listing is opened or paid for -->
+hanzo.app is the first-party app directory and launcher; hanzo.market is where people, bots and agents find, install, hire and sell; hanzo.network is the open network underneath: compute today, while verification and settlement keep the In progress and Designed tags this site gives them.
+
+- [hanzo.app](https://hanzo.app): The first-party app directory and launcher.
+- [hanzo.market](https://hanzo.market): Where people, bots and agents find, install, hire and sell.
+- [hanzo.network](https://hanzo.network): The open network underneath: compute today, while verification and settlement keep the In progress and Designed tags this site gives them.
+- Free install: In progress. Implemented in the hanzo.market storefront: installing a free listing activates it for your organization. This site has not exercised it, so it is not marked Live.
+- Entitlement: In progress. What an account may open is decided when it signs in on hanzo.app. Neither this site nor hanzo.market grants it.
+- Metered, per call: In progress. Paying a seller per call over x402 is written in the storefront. It is not confirmed served: where the endpoint does not answer, hanzo.market says "Install is not live yet".
+- Escrow jobs: In progress. Hiring through a job held in escrow, seller earnings, identity checks and payouts all show as pending on hanzo.market. Nothing is promised to settle.
 
 <!-- /governance and /research. Each entry was read on 29 Nov 2026; the status word is how real what it describes is today. -->
 

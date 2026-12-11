@@ -52,6 +52,10 @@ export const TERMS = `${HANZO}/terms`
 export const AUP = `${HANZO}/aup`
 export const ZEN = 'https://hanzo.ai/zen'
 export const HANZO_CHAT = 'https://hanzo.chat'
+/** Hanzo's first-party app directory and launcher. The build sandbox's proxy refused it (403) on 10 Dec 2026, so it was not loaded there. */
+export const HANZO_APP = 'https://hanzo.app'
+/** The marketplace storefront (hanzoai/market): browse, listing pages and free install are built; hiring, earnings and payouts show as pending there. Not loadable from the build sandbox either (403, 10 Dec 2026). */
+export const HANZO_MARKET = 'https://hanzo.market'
 /** This site, where an absolute address is needed: the chat's system message, each page's canonical and share tags, the sitemap. */
 export const SITE = 'https://hanzo.network'
 export const OG_IMAGE = `${SITE}/og-image.png`

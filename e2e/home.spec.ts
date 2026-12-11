@@ -86,7 +86,7 @@ for (const scheme of ['light', 'dark'] as const) {
 
 test('the hero: the h1, the sentence, and the three paths', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Open compute for global intelligence.')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Co-create and co-own superintelligence.')
   const hero = page.locator('main section').first()
   await expect(hero.getByText('Deploy AI workloads, provide compute, build on the network. Inference runs through one API today; Proof of AI is designed to verify the work.')).toBeVisible()
   const paths = hero.getByRole('link', { name: /^(Deploy|Provide|Build)$/ })
@@ -94,6 +94,51 @@ test('the hero: the h1, the sentence, and the three paths', async ({ page }) => 
   expect(await paths.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(['/deploy', '/providers', '/build'])
   for (const a of await paths.all()) expect((await a.boundingBox())!.height).toBeGreaterThanOrEqual(44)
 })
+
+// The longest word of the headline is wider than a phone at the page-heading size, and the hero clips what
+// overflows it, so the page's own scroll width cannot see the cut. Measured on the glyphs instead.
+for (const width of [320, 375, 390]) {
+  test(`the headline is whole on a ${width}px phone: no word is cut`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto('/')
+    const h1 = page.getByRole('heading', { level: 1 })
+    await expect(h1).toHaveText('Co-create and co-own superintelligence.')
+    const { left, right, client, scroll } = await h1.evaluate((el) => {
+      const range = document.createRange()
+      range.selectNodeContents(el)
+      const box = range.getBoundingClientRect()
+      return { left: box.left, right: box.right, client: el.clientWidth, scroll: el.scrollWidth }
+    })
+    expect(left).toBeGreaterThanOrEqual(0)
+    expect(right).toBeLessThanOrEqual(width)
+    expect(scroll).toBeLessThanOrEqual(client)
+  })
+}
+
+// "co-own" is the headline's claim: a line may not end at its hyphen, nor at the one in "Co-create".
+for (const width of [390, 768, 1024, 1440]) {
+  test(`at ${width}px no line of the headline breaks inside a hyphenated word`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+    const h1 = page.getByRole('heading', { level: 1 })
+    await expect(h1).toHaveText('Co-create and co-own superintelligence.')
+    const lines = await h1.evaluate((el) => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+      const out: Record<string, number> = {}
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node.textContent ?? ''
+        for (const m of text.matchAll(/\S+-\S+/g)) {
+          const range = document.createRange()
+          range.setStart(node, m.index)
+          range.setEnd(node, m.index + m[0].length)
+          out[m[0]] = new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size
+        }
+      }
+      return out
+    })
+    expect(lines).toEqual({ 'Co-create': 1, 'co-own': 1 })
+  })
+}
 
 test('no invite gate anywhere on home', async ({ page }) => {
   await page.goto('/')

@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { buttonClass } from '@/components/ui/button'
 import Glow from '@/components/ui/glow'
 import { container, H1 } from '@/components/ui/section'
+import { HEADLINE } from '@/lib/foundations'
 import HeroArt from './HeroArt'
 import Telemetry from './Telemetry'
 
@@ -12,7 +13,7 @@ export default function Hero() {
       <Glow at="50% 85%" size="60% 50%" strength={8} reach="100%" className="inset-0" />
       <div className={`${container} relative z-10 text-center`}>
         <H1 big className="mx-auto max-w-[18ch] text-balance">
-          Open compute for global intelligence.
+          {HEADLINE}
         </H1>
         <p className="mx-auto mt-6 max-w-[60ch] text-balance text-xl leading-relaxed text-muted-foreground">
           Deploy AI workloads, provide compute, build on the network. Inference runs through one API today; Proof of AI is designed to verify the work.

@@ -15,7 +15,7 @@ The site for Hanzo Network (hanzo.network): the open-compute portal. Deploy, Pro
 ```
 src/
   App.tsx                    every page in pages/index.ts inside Shell (case-sensitive), LEGACY from routes.ts, `*` is NotFound
-  pages/Home.tsx             `/`         hero (Deploy / Provide / Build) + live telemetry (mainnet and testnet block height, models served, each with its read time), Three ways in, how it fits (hanzod, chain, Proof of AI Designed), ecosystem strip, research, closing with one quiet genesis link
+  pages/Home.tsx             `/`         hero (the headline "Co-create and co-own superintelligence.", Deploy / Provide / Build) + live telemetry (mainnet and testnet block height, models served, each with its read time), what the headline rests on (lib/foundations.ts), Three ways in, how it fits (hanzod, chain, Proof of AI Designed), ecosystem strip, research, closing with one quiet genesis link
 
   App.tsx                    the router: every page in `pages/index.ts` inside Shell (nav, footer, head), the LEGACY paths, `*` renders NotFound; Chat and Consent mount client-only
   main.tsx                   hydrates the prerendered page when <html data-path> equals the address, otherwise clears the root and renders fresh
@@ -35,7 +35,7 @@ src/
   pages/Governance.tsx       `/governance` how changes are proposed and decided: the HIP lifecycle (HIP-0000), then four parts as cards (lib/governance.ts)
   pages/Research.tsx         `/research`   the papers and the HIPs the design rests on (lib/research.ts); the tag is how real what each describes is
   pages/Pricing.tsx          `/pricing`   live model catalog from api.hanzo.ai/v1/models
-  components/home/           Hero, HeroArt, Telemetry, Ways, Architecture, Around, Research, Closing
+  components/home/           Hero, HeroArt, Telemetry, Foundations, Ways, Architecture, Around, Research, Closing
 
   components/home/           home sections
   components/build/          /build sections; components/economics/ the chart and calculator
@@ -57,6 +57,8 @@ src/
   lib/governance.ts          HIP stages, types, roles, decision rule and the four parts, once; held to public/llms.txt by a test
   lib/research.ts            the papers and HIPs, once; held to public/llms.txt by a test
 
+  lib/foundations.ts         HEADLINE (the home h1, hanzo-inc/site#165), the five things it rests on (compute, models, tools, independent replication, voluntary sharing), each with the tag its own page carries, and CO_OWN: the one sentence on what "co-own" is today (no equity, token entitlement or governance right unless a page marks that part Live). Held to public/llms.txt, to roadmap.ts and to the home page's unchanged entry paths, telemetry sources and tags by a test
+  lib/surfaces.ts            /marketplace: the one sentence relating hanzo.app (directory and launcher), hanzo.market (the storefront, hanzoai/market) and this site, and the four commercial modes (free install, entitlement, metered per call over x402, escrow jobs), none Live: this site exercised none. Held to public/llms.txt by a test
   lib/pillars.ts             the six pillars, once (held to public/llms.txt by a test; the words are the CTO's spec: sovereign per-model chains, never "subnet")
   lib/ecosystem.ts           the /ecosystem entries, once, tagged by what each page showed; the home strip picks four; held to public/llms.txt by a test
   lib/menu.ts                the header groups (Compute, Network, Developers, Ecosystem, Resources) and footer groups (those, Governance, plus the small Hanzo group), once: pages come from PAGES in routes.ts by group, outside links are links.ts constants, and the one-line blurbs live here
@@ -239,6 +241,7 @@ No image and no pod. Cloudflare proxies hanzo.network to the AWS balancer. The
 
 - `/providers` (`pages/Providers.tsx`): three Tagged rows: `hanzo link` joins the signed-in org's own fleet (In progress: --help read, not run with an account; not a public provider market, earns nothing), a node and, later, a validator (In progress; the current release refuses `hanzo chain up`, quoted), Proof of AI rewards (Designed; no numbers, dates or returns). CTA to `/providers/join` and `CONSOLE_NODES`.
 - `/providers/join` (`pages/ProvidersJoin.tsx`): four steps from `lib/provider-commands.ts` (`npm install -g hanzo`, `hanzo login`, `hanzo link`, `hanzo link status`; no validator step, because the current release refuses `hanzo chain up`). Each was run with `--help` from npm `hanzo` 9.0.3 on 29 Nov 2026. `hanzo.sh` is not printed: it could not be fetched to verify it is a script. `provider-commands.test.ts` holds `public/llms.txt` to every command and forbids "fabric".
+- hanzo.market (`HANZO_MARKET`) is the marketplace storefront and hanzo.app (`HANZO_APP`) the first-party app directory; both are in the footer's small Hanzo group and on `/marketplace` (`lib/surfaces.ts`, section `#surfaces`). What the storefront's code shows (hanzoai/market at 3678700, read 10 Dec 2026): browse, listing pages and free install are built; per-call x402 install says "Install is not live yet" where the endpoint is not served; hiring, seller earnings, identity checks and payouts show as pending. The build sandbox could not load either site (proxy 403), so nothing about them is tagged Live.
 - `/marketplace` (`pages/Marketplace.tsx`, `lib/marketplace.ts`): `loadListings(signal)` reads `MARKETPLACE_SHOP` (10 s deadline). A malformed listing is dropped and counted (`dropped`, shown on the page); an answer without a `listings` array is down. States: loading, live with `asOf`, empty ("No public listings right now"), unavailable. A card links only to the listing's own `/docs/...` path resolved against docs.hanzo.ai; the console has no proven per-listing URL, so only the general `CONSOLE_MARKETPLACE` is linked. Fixture: `e2e/fixtures/marketplace.json` (real answer, 29 Nov 2026).
 - The "How it works" steps on `/marketplace` (hire, accept, deliver, release or dispute; what an org may list) are the summaries of `POST /v1/marketplace/jobs`, `/jobs/{id}/accept`, `/deliver`, `/release`, `/dispute` and `POST /v1/marketplace/listings` in https://api.hanzo.ai/v1/openapi.json (read 29 Nov 2026). The page tags none of it: those calls need an account and were not exercised here.
 

@@ -30,7 +30,7 @@ export const PAGES: readonly Page[] = [
   {
     path: '/',
     label: 'Home',
-    title: 'Hanzo Network: open compute for global intelligence',
+    title: 'Hanzo Network: co-create and co-own superintelligence',
     description:
       'Deploy AI workloads, provide compute and build on Hanzo Network. Inference runs through one API today; Proof of AI is designed to verify open-model work on ordinary CPUs.',
   },

@@ -169,6 +169,18 @@ test('footer: the groups, Genesis as one small link in Resources, no hanzo.ai pr
   }
 })
 
+test('footer: the small Hanzo group links hanzo.app and hanzo.market beside hanzo.ai, each in a new tab', async ({ page }) => {
+  await page.goto('/')
+  const hanzo = page.getByRole('contentinfo').getByRole('navigation', { name: 'Hanzo', exact: true })
+  await expect(hanzo.getByRole('link')).toHaveText(['hanzo.ai \u2197', 'hanzo.app \u2197', 'hanzo.market \u2197', 'Hanzo Chat \u2197', 'API keys \u2197', 'Plans \u2197'])
+  for (const [name, href] of [['hanzo.app', 'https://hanzo.app'], ['hanzo.market', 'https://hanzo.market']] as const) {
+    const a = hanzo.getByRole('link', { name })
+    await expect(a).toHaveAttribute('href', href)
+    await expect(a).toHaveAttribute('target', '_blank')
+    await expect(a).toHaveAttribute('rel', 'noopener noreferrer')
+  }
+})
+
 test('choosing an item in a panel leaves focus on its group button, never on the page body', async ({ page }) => {
   const nav = await desktop(page)
   const dev = nav.getByRole('button', { name: 'Developers' })
