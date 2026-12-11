@@ -16,6 +16,7 @@ import {
 } from '@/lib/links'
 import { FOOTER_GROUPS, HANZO_GROUP, type MenuGroup, type MenuItem } from '@/lib/menu'
 import { PrivacyChoicesIcon } from './Consent'
+import Family from './nav/Family'
 
 type FooterLink = { label: string; href: string }
 
@@ -80,6 +81,10 @@ export default function Footer() {
         {[...FOOTER_GROUPS, HANZO_GROUP].map((g) => (
           <Column key={g.title} group={g} />
         ))}
+      </div>
+
+      <div className="w-full border-t border-border pt-3">
+        <Family look="list" className="sm:-mx-3" />
       </div>
 
       <div className="flex w-full flex-col border-t border-border pt-3">

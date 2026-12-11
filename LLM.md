@@ -61,6 +61,8 @@ src/
   lib/ecosystem.ts           the /ecosystem entries, once, tagged by what each page showed; the home strip picks four; held to public/llms.txt by a test
   lib/menu.ts                the header groups (Compute, Network, Developers, Ecosystem, Resources) and footer groups (those, Governance, plus the small Hanzo group), once: pages come from PAGES in routes.ts by group, outside links are links.ts constants, and the one-line blurbs live here
   lib/status.ts              the three status words (a type; no component imports)
+  lib/family.ts              FAMILY: Apps · Market · Network, the label, line and address hanzo.ai, hanzo.market and hanzo.network all print (hanzo-inc/site#64); HERE is Network. components/nav/Family.tsx draws it: `bar` in the header from lg, `list` at the top of the drawer and above the footer's socials; same tab, Network aria-current
+  lib/market.ts              AREAS: how hanzo.market's work and payments relate to the network (Compute, Verification, Settlement). Each part's tag is read by tagOf() from the roadmap (RUNNING, GATED) or PILLARS item it names, never written; a missing source throws. ALIKE (people and agents hired the same way) and FLOWS (hanzo.market, /agents, /experts, /skills, /mcp, /jobs; never /apps). components/market/Connection.tsx is the #market section at the foot of /marketplace; public/llms.txt carries the same lines (market.test.ts)
   lib/quickstart.ts          the first-call curl shown on /pricing and /build
   lib/request.ts             request(url, init, ms): the one way a network call is made; a deadline, the caller's cancel, no cookies, a typed RequestError (timeout, aborted, status, network)
   lib/format.ts              count(n) and decimals(n, max): the one number formatter (en-US)
@@ -241,6 +243,12 @@ No image and no pod. Cloudflare proxies hanzo.network to the AWS balancer. The
 - `/providers/join` (`pages/ProvidersJoin.tsx`): four steps from `lib/provider-commands.ts` (`npm install -g hanzo`, `hanzo login`, `hanzo link`, `hanzo link status`; no validator step, because the current release refuses `hanzo chain up`). Each was run with `--help` from npm `hanzo` 9.0.3 on 29 Nov 2026. `hanzo.sh` is not printed: it could not be fetched to verify it is a script. `provider-commands.test.ts` holds `public/llms.txt` to every command and forbids "fabric".
 - `/marketplace` (`pages/Marketplace.tsx`, `lib/marketplace.ts`): `loadListings(signal)` reads `MARKETPLACE_SHOP` (10 s deadline). A malformed listing is dropped and counted (`dropped`, shown on the page); an answer without a `listings` array is down. States: loading, live with `asOf`, empty ("No public listings right now"), unavailable. A card links only to the listing's own `/docs/...` path resolved against docs.hanzo.ai; the console has no proven per-listing URL, so only the general `CONSOLE_MARKETPLACE` is linked. Fixture: `e2e/fixtures/marketplace.json` (real answer, 29 Nov 2026).
 - The "How it works" steps on `/marketplace` (hire, accept, deliver, release or dispute; what an org may list) are the summaries of `POST /v1/marketplace/jobs`, `/jobs/{id}/accept`, `/deliver`, `/release`, `/dispute` and `POST /v1/marketplace/listings` in https://api.hanzo.ai/v1/openapi.json (read 29 Nov 2026). The page tags none of it: those calls need an account and were not exercised here.
+
+## The Hanzo family and hanzo.market (11 Dec 2026)
+
+- hanzo.market (hanzoai/market) runs installs, per-call payments (x402) and escrow jobs over api.hanzo.ai. None of it goes through the network's settlement path (A-Chain, Z-Chain), which is Designed; the section says so and tags the payments In progress (the agentic-commerce pillar's tag).
+- The explorer exists and has real data: explore.hanzo.network (a Blockscout front end) reads `https://api-explore.lux.network/v1/indexer/hanzo` (`/stats`, `/blocks`, `/transactions`; read on 11 Dec 2026, height 42990 equal to mainnet `eth_blockNumber`). By the one-store path (hanzo-inc/site#64), a payment links there only when its record carries a real chain transaction hash; this site prints no payment of its own.
+- The family words are fixed across the three sites; change them on all three or none.
 
 ## Compute backends (audited 29 Nov 2026)
 

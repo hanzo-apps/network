@@ -46,7 +46,7 @@ export default function Mega() {
   }, [open, enter])
 
   return (
-    <nav ref={nav} aria-label="Main" className="ml-6 hidden lg:block xl:ml-10">
+    <nav ref={nav} aria-label="Main" className="ml-4 hidden lg:block xl:ml-10">
       <ul className="flex items-center gap-1 xl:gap-2">
         {HEADER_GROUPS.map((g) => {
           const isOpen = open === g.title

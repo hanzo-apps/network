@@ -3,9 +3,10 @@ import { buttonClass } from '@/components/ui/button'
 import { CONSOLE, ZOO_FOUNDATION } from '@/lib/links'
 import { HEADER_GROUPS } from '@/lib/menu'
 import Chevron from './Chevron'
+import Family from './Family'
 import Item from './Item'
 
-/** The header below lg: each group a disclosure, then Foundation and Console. */
+/** The header below lg: the Hanzo family, each group a disclosure, then Foundation and Console. */
 export default function Drawer({ onGo }: { onGo: () => void }) {
   const [open, setOpen] = useState<string | null>(null)
   return (
@@ -14,6 +15,7 @@ export default function Drawer({ onGo }: { onGo: () => void }) {
       aria-label="Menu"
       className="max-h-[calc(100dvh-60px)] overflow-y-auto border-t border-border px-5 pb-5 md:px-8 lg:hidden"
     >
+      <Family look="list" className="border-b border-border py-3" />
       <ul className="flex flex-col">
         {HEADER_GROUPS.map((g) => {
           const isOpen = open === g.title

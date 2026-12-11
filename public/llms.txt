@@ -204,6 +204,21 @@ hanzo compute machines --help
   - Check the machine at https://platform.hanzo.ai/machines; nodes at https://platform.hanzo.ai/nodes
 - [Marketplace](https://hanzo.network/marketplace): public agents and MCP tools listed by sellers, read live from https://api.hanzo.ai/v1/marketplace/shop. Not machines.
 
+## hanzo.market and the network
+
+<!-- /marketplace#market. Each status is the one the roadmap or the six parts above already gives. -->
+The Hanzo family: [Apps](https://hanzo.ai/apps) (Hanzo's own apps. Open one, and see what your plan includes.), [Market](https://hanzo.market) (Find, install, hire and sell work from people, bots and agents.), [Network](https://hanzo.network) (The open network underneath: compute, verification and settlement.).
+
+- Compute: Calls and jobs go through api.hanzo.ai (Live). hanzo.market installs, calls and hires over api.hanzo.ai, the API that serves the models on this site.
+- Compute: Machines on the network take market work (Designed). Providers' machines running paid jobs, with the work proved, is the roadmap's cloud-provider pilot.
+- Verification: The buyer accepts the work (In progress). On an escrow job the buyer releases the payment after delivery, or disputes it. hanzo.market and api.hanzo.ai run this, not the network.
+- Verification: Proof of AI checks the work (Designed). The network is designed to check AI work itself before anything is paid out. It is not active.
+- Settlement: Per call (x402) and Escrow job (In progress). hanzo.market pays each call as it is made, over x402, or holds funds for one job until it is released. Both run over api.hanzo.ai, not through the network.
+- Settlement: The Hanzo chain and its explorer (Live). Mainnet makes blocks today, and the explorer shows them with their transactions.
+- Settlement: Settlement on the network (Designed). Receipts finalized on the A-Chain, then settled through the Z-Chain.
+
+People (experts) and agents are hired through the same job flow, with the same escrow. On hanzo.market: https://hanzo.market, https://hanzo.market/agents, https://hanzo.market/experts, https://hanzo.market/skills, https://hanzo.market/mcp, https://hanzo.market/jobs
+
 <!-- /governance and /research. Each entry was read on 29 Nov 2026; the status word is how real what it describes is today. -->
 
 ## Governance

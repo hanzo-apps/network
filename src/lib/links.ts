@@ -119,6 +119,17 @@ export const CONSOLE_NODES = 'https://platform.hanzo.ai/nodes'
 export const CONSOLE_SIGNUP = 'https://platform.hanzo.ai/signup'
 export const MARKETPLACE_SHOP = `${API}/v1/marketplace/shop`
 
+// The Hanzo family (hanzo-inc/site#64): the same three labels and addresses on hanzo.ai, hanzo.market and hanzo.network. Network is SITE.
+/** Hanzo's own apps, the directory on hanzo.ai. */
+export const APPS = 'https://hanzo.ai/apps'
+/** hanzo.market, and the flows it supports (routes in hanzoai/market src/routes.tsx at main 3678700; each answered on 11 Dec 2026). Never its /apps shelf. */
+export const MARKET = 'https://hanzo.market'
+export const MARKET_AGENTS = `${MARKET}/agents`
+export const MARKET_EXPERTS = `${MARKET}/experts`
+export const MARKET_SKILLS = `${MARKET}/skills`
+export const MARKET_MCP = `${MARKET}/mcp`
+export const MARKET_JOBS = `${MARKET}/jobs`
+
 // /governance and /research. Each address was loaded and read on 29 Nov 2026.
 /** HIP-0000, a Living Meta proposal: the HIP process (lifecycle, types, decision making, roles). */
 export const HIP_0000 = 'https://hips.hanzo.ai/docs/hip-0000-hanzo-ai-architecture-framework'

@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import Drawer from '@/components/nav/Drawer'
+import Family from '@/components/nav/Family'
 import Mega from '@/components/nav/Mega'
 import { buttonClass, navLink } from '@/components/ui/button'
 import { CONSOLE, ZOO_FOUNDATION } from '@/lib/links'
 
-/** The header: the wordmark, five groups (a drawer below lg), Foundation and Console. */
+/** The header: the wordmark, five groups (a drawer below lg), the Hanzo family, Foundation and Console. */
 export default function Nav() {
   const [open, setOpen] = useState(false)
   const { key } = useLocation()
@@ -41,7 +42,9 @@ export default function Nav() {
           hanzo
         </Link>
         <Mega />
-        <div className="ml-auto hidden items-center gap-5 lg:flex">
+        <div className="ml-auto hidden items-center gap-3 lg:flex xl:gap-5">
+          <Family look="bar" />
+          <span aria-hidden className="hidden h-5 w-px bg-border xl:block" />
           <a href={ZOO_FOUNDATION} className={`${navLink} inline-flex h-11 items-center px-1`}>
             Foundation
           </a>

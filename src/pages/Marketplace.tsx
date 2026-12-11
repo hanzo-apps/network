@@ -4,6 +4,7 @@ import Live from '@/components/ui/live'
 import Card from '@/components/ui/card'
 import { buttonClass, inlineLink } from '@/components/ui/button'
 import Tag from '@/components/ui/tag'
+import Connection from '@/components/market/Connection'
 import { useKeepFocus } from '@/components/ui/keep-focus'
 import { CONSOLE } from '@/lib/links'
 import { asOf, count, decimals, usd } from '@/lib/format'
@@ -125,6 +126,7 @@ export default function Marketplace() {
           <a href={CONSOLE} className={inlineLink}>Hanzo console</a>.
         </p>
       </Section>
+      <Connection />
     </div>
   )
 }
