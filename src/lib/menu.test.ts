@@ -44,12 +44,6 @@ test('no label repeats within a group', () => {
   }
 })
 
-test('Genesis is one small secondary link in the footer Resources, and nowhere else', () => {
-  const genesis = all.flatMap((g) => g.items.filter((i) => i.href === links.TOKEN_SITE).map((i) => [g, i] as const))
-  expect(genesis.map(([g]) => g)).toEqual([FOOTER_GROUPS.find((g) => g.title === 'Resources')])
-  expect(genesis[0]![1]).toMatchObject({ label: 'Genesis: ico.hanzo.network', secondary: true })
-})
-
 test('the words stay inside the honesty rule: no invite, no sale, no open source, no fabric, no hanzo.id', () => {
   const text = JSON.stringify(all)
   expect(text).not.toMatch(/invite|sale|auction|open.source|fabric|hanzo\.id|luxfi/i)

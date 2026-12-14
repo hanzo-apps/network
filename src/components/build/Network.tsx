@@ -115,7 +115,7 @@ export default function Network() {
         </Card>
       </Reveal>
       <p className="mt-6 max-w-[60ch] text-sm text-muted-foreground">
-        AI is the chain's native coin. The 2 trillion cap and mining policy are designed and not active.{' '}
+        AI is the chain's native coin. The 1 trillion cap and mining policy are designed and not active.{' '}
         <Link to="/economics" className={inlineLink}>Economics</Link>
       </p>
     </Section>

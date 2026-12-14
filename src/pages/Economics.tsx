@@ -10,14 +10,13 @@ import Tag from '@/components/ui/tag'
 import { count } from '@/lib/format'
 import { MARKET_PAPER, WHITEPAPER, WHITEPAPER_PDF } from '@/lib/links'
 import { NETWORKS } from '@/lib/networks'
-import { CAP, DAO, POOL, eraCap, shortAI } from '@/lib/supply'
+import { CAP, eraCap, shortAI } from '@/lib/supply'
 
 // tsgo reads a bare JSX string as 'needs several children' for a union prop; a typed constant is the one way round it.
 
 const SUPPLY = [
   [shortAI(CAP), 'Maximum supply'],
-  [shortAI(DAO), 'Hanzo DAO, fixed at genesis. It can never be mined.'],
-  [shortAI(POOL), 'Earned by proved work, nothing else.'],
+  ['100%', 'Earned by proved work. No premine: the only AI at genesis is replayed from verified earlier mining.'],
   ['0 AI', 'Inflation on destination chains.'],
 ] as const
 
@@ -39,7 +38,7 @@ export default function Economics() {
     <div>
       <header className={`${container} pb-[72px] pt-[72px] md:pb-32 md:pt-32`}>
         <Eyebrow>Economics</Eyebrow>
-        <H1>A hard cap of two trillion AI.</H1>
+        <H1>A hard cap of one trillion AI.</H1>
         <div data-notice className="mt-8 flex flex-col gap-3 rounded-xl border border-border-strong p-4 sm:flex-row sm:items-center sm:gap-4 md:p-5">
           <span className="shrink-0">
             <Tag is="Designed" />
@@ -61,8 +60,8 @@ export default function Economics() {
 
       <Section id="supply">
         <Eyebrow>Supply</Eyebrow>
-        <H2>Where the two trillion sits.</H2>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <H2>Where the one trillion sits.</H2>
+        <ul className="mt-12 grid gap-4 md:grid-cols-3">
           {SUPPLY.map(([big, line], i) => (
             <li key={line}>
               <Reveal index={i} className="h-full">
@@ -108,7 +107,7 @@ export default function Economics() {
             <Eyebrow>Burn</Eyebrow>
             <H2>Fees are burned.</H2>
             <p className="mt-6 max-w-[60ch] text-xl leading-relaxed text-muted-foreground">
-              A governed share β of settled protocol fees is burned: ΔS = issuance − β × fees. β is not set yet. As issuance halves, a steady burn can make supply fall.
+              A governed share β of settled protocol fees is burned: ΔS = issuance − β × fees. β is not set yet. As issuance halves, a steady burn can make supply fall. The DAO and treasury get no AI at genesis; they are designed to be funded only by a governed share of protocol fees.
             </p>
           </div>
           <Reveal>

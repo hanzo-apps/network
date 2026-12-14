@@ -94,7 +94,7 @@ export const GATED: Item[] = [
     tag: 'Designed',
     text: 'Mining and the supply policy stay off until governance fixes the parameters.',
     gates: [
-      'Governance fixes the genesis DAO address and controls, the activation height, the halving interval, the miner and validator split, reward normalization, per-epoch caps, the fee-burn fraction and the emergency back-off policy.',
+      'Governance fixes the DAO address and controls, the activation height, the halving interval, the miner and validator split, reward normalization, per-epoch caps, the fee-burn fraction and the emergency back-off policy.',
       'The halving interval and the reward formula are fixed before activation, keyed to finalized A-Chain height.',
     ],
     source: { name: 'Whitepaper, section 10.6', href: WHITEPAPER_PDF },

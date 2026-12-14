@@ -15,7 +15,6 @@ import {
   PAPERS,
   PLANS,
   STATUS,
-  TOKEN_SITE,
   VOTE,
   WHITEPAPER,
   WORK,
@@ -31,8 +30,6 @@ export interface MenuItem {
   blurb: string
   href: string
   kind: Kind
-  /** Drawn smaller and quieter in the footer. */
-  secondary?: boolean
 }
 
 export interface MenuGroup {
@@ -59,12 +56,11 @@ const BLURBS: Record<string, string> = {
   '/roadmap': 'Live, in progress and designed, as gates',
 }
 
-const link = (label: string, blurb: string, href: string, secondary?: boolean): MenuItem => ({
+const link = (label: string, blurb: string, href: string): MenuItem => ({
   label,
   blurb,
   href,
   kind: 'link',
-  ...(secondary ? { secondary } : {}),
 })
 
 const LLMS: MenuItem = { label: 'llms.txt', blurb: 'This site, written for language models', href: '/llms.txt', kind: 'file' }
@@ -118,7 +114,7 @@ export const FOOTER_GROUPS: MenuGroup[] = [
       link('Work board', 'Open work on the network', WORK),
     ],
   },
-  { title: 'Resources', items: [...RESOURCES, link('Genesis: ico.hanzo.network', 'Genesis participation', TOKEN_SITE, true)] },
+  { title: 'Resources', items: RESOURCES },
 ]
 
 /** The one small group of Hanzo's own products. */

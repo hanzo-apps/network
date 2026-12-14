@@ -1,10 +1,10 @@
 import { Link } from 'react-router'
-import { buttonClass, inlineLink } from '@/components/ui/button'
+import { buttonClass } from '@/components/ui/button'
 import Reveal from '@/components/ui/reveal'
 import Section, { H2 } from '@/components/ui/section'
-import { DOCS, TOKEN_SITE } from '@/lib/links'
+import { DOCS } from '@/lib/links'
 
-/** The close: the three paths again and Docs, then one quiet line about genesis. */
+/** The close: the three paths again and Docs. */
 export default function Closing() {
   return (
     <Section id="start" glow>
@@ -24,13 +24,6 @@ export default function Closing() {
             Docs
           </a>
         </div>
-        <p className="mx-auto mt-16 max-w-[60ch] text-sm text-muted-foreground">
-          Genesis participation for the AI coin is on{' '}
-          <a href={TOKEN_SITE} className={inlineLink}>
-            ico.hanzo.network
-          </a>
-          .
-        </p>
       </Reveal>
     </Section>
   )

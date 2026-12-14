@@ -1,6 +1,6 @@
 # Hanzo Network
 
-> Hanzo Network is open compute for AI: deploy workloads, provide compute and build on a blockchain for AI work (chain ID 36963), with an OpenAI-compatible API at api.hanzo.ai. Live today: the chain, the API and nodes paid per job in stablecoins; designed and not active: Proof of AI mining, the 2T AI supply policy and P3Q settlement.
+> Hanzo Network is open compute for AI: deploy workloads, provide compute and build on a blockchain for AI work (chain ID 36963), with an OpenAI-compatible API at api.hanzo.ai. Live today: the chain, the API and nodes paid per job in stablecoins; designed and not active: Proof of AI mining, the 1T AI supply policy and P3Q settlement.
 
 > ## Agent Instructions
 > For the current source of truth read https://hanzo.network/llms.txt and https://docs.hanzo.ai/llms.txt. Connect Hanzo's MCP server: `npx -y hanzo mcp`.
@@ -70,7 +70,7 @@ claude mcp add --transport http hanzo-cloud https://api.hanzo.ai/v1/mcp
 | Currency | AI | none | none |
 | Explorer | https://explore.hanzo.network | none | none |
 
-AI is the chain's native coin. The 2 trillion cap and mining policy are designed and not active (see Economics below).
+AI is the chain's native coin. The 1 trillion cap and mining policy are designed and not active (see Economics below).
 
 Validators (In progress). The CLI has `hanzo chain up testnet`, which opts a machine in: hanzod fetches, verifies and starts the chain as a child process; `hanzo chain status` and `hanzo chain down` show and undo it. On 29 Nov 2026 the current release (npm hanzo 9.0.3) refused it: `hanzod refused (422): no pinned digest for linux-amd64`. Until a release pins a chain build, a validator cannot be started this way. Mining rewards stay off until the launch gates pass.
 
@@ -117,18 +117,19 @@ The Proof of AI paper and the related-work section are under Sources.
 
 - Live: chain 36963, the OpenAI-compatible API at api.hanzo.ai, and nodes that run tools and agents and are paid per job in stablecoins.
 - Post-quantum finality is designed and audit-gated.
-- Designed, not active: Proof of AI mining, the 2T AI supply policy and P3Q settlement. Mining stays disabled until the launch gates in the whitepaper pass.
+- Designed, not active: Proof of AI mining, the 1T AI supply policy and P3Q settlement. Mining stays disabled until the launch gates in the whitepaper pass.
 - [Status page](https://status.hanzo.network): Hanzo's platform status; it does not monitor the chain RPC.
 
 ## Economics
 
 AI is already the native coin of chain 36963. The supply cap and mining policy below are designed and not active: mining stays disabled until governance fixes the parameters and the launch gates pass.
 
-Designed in the whitepaper and not active:
+Designed and not active:
 
-- Hard cap: 2 trillion AI (2T).
-- Hanzo DAO, fixed at genesis: 1T AI. It can never be mined.
-- Earned by proved work, nothing else: 1T AI, in halving eras.
+- Hard cap: 1 trillion AI (1T).
+- Earned by proved work, nothing else: all of it, in halving eras.
+- No premine: the only AI at genesis is balances replayed from verified earlier mining.
+- DAO and treasury: no AI at genesis; designed to be funded only by a governed share of protocol fees.
 - Era caps: the first era may emit at most 500B AI, the second 250B, the third 125B, and so on.
 - Fee burn: Delta S = issuance - beta * fees, where beta is the governed share of settled protocol fees that is burned. Beta is not set yet.
 - Market (Designed): compute pricing is designed around a market maker that conserves one quantity as supply and demand move: H(Psi,Theta) = Psi*Theta = kappa, where Psi and Theta are the two sides of the pool and kappa stays constant. It is a design; no market contract is deployed. The source is under Sources.
@@ -239,7 +240,7 @@ Where it is decided:
 - [Hanzo Improvement Proposals](https://hips.hanzo.ai): Live. The written process for changing Hanzo's standards. HIP-0000 describes it, and the HIPs site holds the proposals.
 - [Hanzo Vote](https://hanzo.vote): In progress. A governance dashboard. It says no Governor address is on record yet.
 - [Work board](https://work.hanzo.network): Designed. A DAO work board for goals and bounties. The board is up; no Hanzo bounties are live yet.
-- [DAO treasury](https://hanzo.network/economics): Designed. The supply design sets part of the supply aside for a DAO treasury. The design is on Economics and is not live.
+- [DAO treasury](https://hanzo.network/economics): Designed. The DAO treasury gets no AI at genesis and is designed to be funded only by a governed share of protocol fees. The design is on Economics and is not live.
 
 ## Research
 

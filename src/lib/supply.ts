@@ -1,17 +1,13 @@
-// The AI supply policy, as designed in the Hanzo AI Chain whitepaper (section 3).
+// The AI supply policy of HIP-0001: a hard cap, all of it mined, no premine.
 // Designed, not active. Every figure is in whole AI. Pure functions; the only import is the number formatter.
 //
-// Exactness: the pool is 5^12 * 2^12, so every era cap and every era-boundary
+// Exactness: the cap is 5^12 * 2^12, so every era cap and every era-boundary
 // allowance is an exact float for the eras the page shows (k <= 25).
 
 import { count } from './format'
 
-/** Earned by proved work, nothing else. */
-export const POOL = 1e12
-/** The Hanzo DAO share, fixed at genesis. It can never be mined. */
-export const DAO = 1e12
-/** The hard cap. */
-export const CAP = DAO + POOL
+/** The hard cap. Earned by proved work, nothing else. */
+export const CAP = 1e12
 /** The nominal era length. Governance fixes the real one in blocks. */
 export const ERA_YEARS = 4
 
@@ -22,17 +18,17 @@ const nonNegative = (n: number, name: string) => {
   if (!Number.isFinite(n) || n < 0) throw new RangeError(`${name} must be a finite number, 0 or more: ${n}`)
 }
 
-/** The most one era (k = 0 is the first) may emit: POOL * 2^-(k+1). */
+/** The most one era (k = 0 is the first) may emit: CAP * 2^-(k+1). */
 export function eraCap(k: number): number {
   era(k)
-  return POOL * 2 ** -(k + 1)
+  return CAP * 2 ** -(k + 1)
 }
 
 /** Whitepaper eq. 2: the most that could have been mined in all, k whole eras in and share f of the next. */
 export function allowance(k: number, f: number): number {
   era(k)
   if (!(f >= 0 && f < 1)) throw new RangeError(`f must be in [0, 1): ${f}`)
-  return POOL * (1 - 2 ** -k) + f * POOL * 2 ** -(k + 1)
+  return CAP * (1 - 2 ** -k) + f * CAP * 2 ** -(k + 1)
 }
 
 /** Whitepaper eq. 3: change in net supply when a governed share beta of settled fees is burned. */
@@ -62,7 +58,7 @@ export function signed(n: number): string {
   return text.startsWith('-') ? `−${text.slice(1)}` : `+${text}`
 }
 
-/** A round supply figure in short form: 2e12 is "2T", 500e9 is "500B", 62.5e9 is "62.5B". Below a billion it is the whole number. */
+/** A round supply figure in short form: 1e12 is "1T", 500e9 is "500B", 62.5e9 is "62.5B". Below a billion it is the whole number. */
 export function short(n: number): string {
   if (!Number.isFinite(n) || n < 0) throw new RangeError(`not a supply figure: ${n}`)
   if (n >= 1e12) return `${+(n / 1e12).toFixed(5)}T`
@@ -70,5 +66,5 @@ export function short(n: number): string {
   return whole(n)
 }
 
-/** As `short`, with the unit: 2e12 is "2T AI". */
+/** As `short`, with the unit: 1e12 is "1T AI". */
 export const shortAI = (n: number): string => `${short(n)} AI`

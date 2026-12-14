@@ -157,10 +157,9 @@ for (const scheme of ['light', 'dark'] as const) {
   })
 }
 
-test('footer: the groups, Genesis as one small link in Resources, no hanzo.ai product columns', async ({ page }) => {
+test('footer: the groups, no hanzo.ai product columns', async ({ page }) => {
   await page.goto('/')
   const footer = page.getByRole('contentinfo')
-  await expect(footer.getByRole('navigation', { name: 'Resources' }).getByRole('link', { name: 'Genesis: ico.hanzo.network' })).toHaveAttribute('href', 'https://ico.hanzo.network')
   for (const gone of ['Models', 'Apps', 'Creative AI', 'API Platform', 'Cloud', 'Solutions', 'Teams', 'Industries', 'Programs', 'Learn', 'Company'])
     await expect(footer.getByRole('navigation', { name: gone })).toHaveCount(0)
   for (const l of await footer.getByRole('link').all()) {

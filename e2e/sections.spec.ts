@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { failModels, serveChain, serveModels } from './helpers'
-import { DOCS, HIPS, POAI_PDF, TOKEN_SITE, WHITEPAPER } from '../src/lib/links'
+import { DOCS, HIPS, POAI_PDF, WHITEPAPER } from '../src/lib/links'
 
 // Everything here belongs to the home page sections below the hero: Ways, Architecture, Around, Research, Closing.
 // The network is mocked, so no test depends on the internet.
@@ -147,19 +147,6 @@ test.describe('Closing', () => {
     const links = s.getByRole('link', { name: /^(Deploy|Provide|Build|Docs)$/ })
     await expect(links).toHaveText(['Deploy', 'Provide', 'Build', 'Docs'])
     expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(['/deploy', '/providers', '/build', DOCS])
-  })
-
-  test('genesis is one quiet text link on the whole page, never a button, with no sale words', async ({ page }) => {
-    await page.goto('/')
-    const genesis = page.locator('main').locator(`a[href="${TOKEN_SITE}"]`)
-    await expect(genesis).toHaveCount(1)
-    await expect(genesis).toHaveText('ico.hanzo.network')
-    const looksLikeButton = await genesis.evaluate((el) => getComputedStyle(el).backgroundColor !== 'rgba(0, 0, 0, 0)' || getComputedStyle(el).borderTopWidth !== '0px')
-    expect(looksLikeButton).toBe(false)
-    const line = page.getByText(/Genesis participation for the AI coin is on/)
-    await expect(line).toHaveCount(1)
-    const main = page.locator('main')
-    await expect(main.getByText(/lockup|lock-up|price|auction|countdown|sale|discount|allocation|purchase|buy|\$\d/i)).toHaveCount(0)
   })
 })
 

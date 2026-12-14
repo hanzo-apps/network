@@ -63,11 +63,13 @@ underlying AI workload.
 
 ## AI monetary policy
 
-`AI` has a hard maximum nominal supply of 2 trillion:
+As set by HIP-0001, `AI` has a hard maximum nominal supply of 1 trillion:
 
-- 1 trillion AI is allocated permanently to the Hanzo DAO treasury and is not
-  mineable.
-- 1 trillion AI is reserved exclusively for PoAI miner and validator rewards.
+- All of it is earned through Proof of AI. There is no premine and no DAO or
+  treasury allocation.
+- The only `AI` at genesis is balances replayed from verified earlier mining.
+- The DAO and treasury own no `AI` at genesis and are funded only by a
+  DAO-governed share of protocol fees.
 - The proof-earned pool follows a Bitcoin-style geometric schedule: at most 500
   billion in the first era, 250 billion in the second, 125 billion in the third,
   and so on, converging to 1 trillion.
