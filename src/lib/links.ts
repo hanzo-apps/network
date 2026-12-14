@@ -76,8 +76,6 @@ export const REDDIT = 'https://www.reddit.com/r/HanzoAI/'
 export const TIKTOK = 'https://www.tiktok.com/@hanzoinc'
 export const INSTAGRAM = 'https://www.instagram.com/hanzoinc'
 
-export const TOKEN_SITE = 'https://ico.hanzo.network'
-
 // Header and footer
 /** The Zoo Labs Foundation's site, the header's Foundation link; read 29 Nov 2026 (200). It says nothing else about Zoo. */
 export const ZOO_FOUNDATION = 'https://zoo.ngo'

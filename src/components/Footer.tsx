@@ -23,21 +23,20 @@ const linkCls =
   'flex min-h-6 min-w-6 items-center py-0.5 text-[13px] leading-[1.38] text-muted-foreground no-underline transition-colors duration-150 hover:text-foreground'
 
 function Entry({ item }: { item: MenuItem }) {
-  const cls = `${linkCls}${item.secondary ? ' text-[12px]' : ''}`
   if (item.kind === 'page')
     return (
-      <Link to={item.href} className={cls}>
+      <Link to={item.href} className={linkCls}>
         {item.label}
       </Link>
     )
   return (
     <a
       href={item.href}
-      className={cls}
+      className={linkCls}
       {...(item.kind === 'link' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
       {item.label}
-      {item.kind === 'link' && !item.secondary ? ' \u2197' : ''}
+      {item.kind === 'link' ? ' \u2197' : ''}
     </a>
   )
 }
