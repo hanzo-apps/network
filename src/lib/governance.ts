@@ -32,11 +32,11 @@ export const DECISION = 'Rough consensus. Technical merit is the primary conside
 /**
  * The parts of governance, once: /governance draws them and a test holds public/llms.txt to them.
  * Hanzo Vote and the work board are the ecosystem entries (lib/ecosystem.ts), written once there.
- * The treasury is part of the supply design (docs/proof-of-ai.md), so it is Designed and carries no figure.
+ * The treasury gets no AI at genesis and is funded by fees (HIP-0001). That is a design, so it is Designed and carries no figure.
  */
 export const PARTS: Item[] = [
   { tag: 'Live', name: 'Hanzo Improvement Proposals', text: "The written process for changing Hanzo's standards. HIP-0000 describes it, and the HIPs site holds the proposals.", host: 'hips.hanzo.ai', href: HIPS },
   entry('Hanzo Vote'),
   entry('Work board'),
-  { tag: 'Designed', name: 'DAO treasury', text: 'The supply design sets part of the supply aside for a DAO treasury. The design is on Economics and is not live.', host: 'hanzo.network/economics', href: '/economics' },
+  { tag: 'Designed', name: 'DAO treasury', text: 'The DAO treasury gets no AI at genesis and is designed to be funded only by a governed share of protocol fees. The design is on Economics and is not live.', host: 'hanzo.network/economics', href: '/economics' },
 ]

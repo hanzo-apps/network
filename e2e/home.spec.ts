@@ -112,7 +112,7 @@ test('home claims only what is live', async ({ page }) => {
 test('the telemetry strip has four cells with the right labels, and no supply cell', async ({ page }) => {
   await page.goto('/')
   await expect(telemetry(page).locator('dt')).toHaveText(LABELS)
-  await expect(telemetry(page).getByText(/Supply cap|2T/)).toHaveCount(0)
+  await expect(telemetry(page).getByText(/Supply cap|1T/)).toHaveCount(0)
 })
 
 test('telemetry, live: both block heights, the model counts, each with its read time, and the status link', async ({ page }) => {

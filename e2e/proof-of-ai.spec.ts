@@ -31,7 +31,7 @@ test('the h1 and the two parts, implemented first and designed after', async ({ 
 test('the cap is the one supply figure, labelled Designed, and links to economics', async ({ page }) => {
   await serveChain(page)
   await page.goto('/proof-of-ai')
-  await expect(page.locator('#designed')).toContainText('2T AI')
+  await expect(page.locator('#designed')).toContainText('1T AI')
   await expect(page.locator('#designed').getByRole('link', { name: 'Economics' })).toHaveAttribute('href', '/economics')
 })
 

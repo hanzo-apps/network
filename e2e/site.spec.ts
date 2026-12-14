@@ -20,7 +20,7 @@ const H1 = {
   '/network': 'Network architecture.',
   '/proof-of-ai': 'Proof of AI.',
   '/security': 'What is secured, and what is still a design.',
-  '/economics': 'A hard cap of two trillion AI.',
+  '/economics': 'A hard cap of one trillion AI.',
   '/build': 'Start building.',
   '/ecosystem': 'The ecosystem.',
   '/governance': 'How the network decides.',

@@ -6,7 +6,7 @@ The site for Hanzo Network: the blockchain for global intelligence. Six routes:
 |---|---|
 | `/` | Hero with live chain and model counts, five solutions, the six pillars, how Proof of AI checks work, gated phases, the token, sources |
 | `/build` | Connect an agent, network details and currency, run a validator, a first call, what builders earn today |
-| `/economics` | The 2T cap, halving eras, fee burn, a designed market, and an illustrative calculator |
+| `/economics` | The 1T cap, halving eras, fee burn, a designed market, and an illustrative calculator |
 | `/ecosystem` | What exists around the network: Hanzo, Lux, community and research, each tagged by what its page showed |
 | `/pricing` | Live per-token model prices from api.hanzo.ai |
 | `/early` | The invite gate: a code checked by `api.hanzo.ai/v1/network/invite/verify`, and a queue form (`/v1/network/waitlist`) |

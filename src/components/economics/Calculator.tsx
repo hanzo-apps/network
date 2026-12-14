@@ -3,7 +3,7 @@ import Card from '@/components/ui/card'
 import Tag from '@/components/ui/tag'
 import Live from '@/components/ui/live'
 import { H2, Label } from '@/components/ui/section'
-import { ERA_YEARS, POOL, allowance, eraCap, netChange, position, signed, whole } from '@/lib/supply'
+import { CAP, ERA_YEARS, allowance, eraCap, netChange, position, signed, whole } from '@/lib/supply'
 
 /** A whole number in a range, held two ways: the slider's value, and the text being typed (which may be wrong for a moment). */
 function useWhole(min: number, max: number) {
@@ -136,7 +136,7 @@ export default function Calculator() {
             <Output label="Era">{String(k + 1)}</Output>
             <Output label="Era cap">{ai(cap)}</Output>
             <Output label="Most that could have been mined by then">{ai(mined)}</Output>
-            <Output label="Left in the pool">{ai(POOL - mined)}</Output>
+            <Output label="Left in the pool">{ai(CAP - mined)}</Output>
             <Output label="If issued evenly, issued that year">{ai(year)}</Output>
             <Output label="If issued evenly, net supply change that year">{net}</Output>
           </dl>

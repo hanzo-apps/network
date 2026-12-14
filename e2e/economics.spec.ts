@@ -51,7 +51,7 @@ test('economics is readable with reduced motion (axe)', async ({ page }) => {
 
 test('the heading, the Designed notice and the two buttons', async ({ page }) => {
   await open(page)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('A hard cap of two trillion AI.')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('A hard cap of one trillion AI.')
   const notice = page.locator('main header [data-notice]')
   await expect(notice).toContainText('Designed')
   await expect(notice).toContainText('AI is already the native coin of chain 36963. The supply cap and mining policy on this page are designed and not active: mining stays disabled until governance fixes the parameters and the launch gates pass.')
@@ -60,15 +60,14 @@ test('the heading, the Designed notice and the two buttons', async ({ page }) =>
   await expect(page.locator('main header').getByRole('link', { name: 'Start building' })).toHaveAttribute('href', '/build')
 })
 
-test('four supply cards, each one number and one line', async ({ page }) => {
+test('three supply cards, each one number and one line', async ({ page }) => {
   await open(page)
   const cards = page.locator('#supply li')
-  await expect(page.locator('#supply').getByRole('heading', { level: 2 })).toHaveText('Where the two trillion sits.')
-  await expect(cards).toHaveCount(4)
+  await expect(page.locator('#supply').getByRole('heading', { level: 2 })).toHaveText('Where the one trillion sits.')
+  await expect(cards).toHaveCount(3)
   const want = [
-    ['2T AI', 'Maximum supply'],
-    ['1T AI', 'Hanzo DAO, fixed at genesis. It can never be mined.'],
-    ['1T AI', 'Earned by proved work, nothing else.'],
+    ['1T AI', 'Maximum supply'],
+    ['100%', 'Earned by proved work. No premine: the only AI at genesis is replayed from verified earlier mining.'],
     ['0 AI', 'Inflation on destination chains.'],
   ]
   for (const [i, [big, line]] of want.entries()) {
@@ -86,7 +85,7 @@ test('halving text, formula and burn text are the settled sentences', async ({ p
   await expect(h).toContainText('M is the earned pool, 1 trillion AI')
   const b = page.locator('#burn')
   await expect(b.getByRole('heading', { level: 2 })).toHaveText('Fees are burned.')
-  await expect(b).toContainText('A governed share β of settled protocol fees is burned: ΔS = issuance − β × fees. β is not set yet. As issuance halves, a steady burn can make supply fall.')
+  await expect(b).toContainText('A governed share β of settled protocol fees is burned: ΔS = issuance − β × fees. β is not set yet. As issuance halves, a steady burn can make supply fall. The DAO and treasury get no AI at genesis; they are designed to be funded only by a governed share of protocol fees.')
 })
 
 test('the burn section has the halving rhythm: words on the left, the formula in a card on the right', async ({ page }) => {

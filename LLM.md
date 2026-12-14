@@ -24,7 +24,7 @@ src/
   pages/NotFound.tsx         `*`         "Page not found", links to Home and the pages that exist; noindex
   pages/Home.tsx             `/`         hero + live telemetry, solutions, the six-part loop (lib/pillars.ts), how Proof of AI checks, gated phases, token, sources, closing
   pages/Build.tsx            `/build`     connect an agent, network details (with the native currency), the validator status (the current release refuses `hanzo chain up`), a first call, what builders can earn
-  pages/Economics.tsx        `/economics` the 2T cap, halving eras (a bar list under 640px), fee burn, a Designed market section, rules, an illustrative calculator
+  pages/Economics.tsx        `/economics` the 1T cap, halving eras (a bar list under 640px), fee burn, a Designed market section, rules, an illustrative calculator
   pages/Ecosystem.tsx        `/ecosystem` what exists around the network: three groups of cards from lib/ecosystem.ts
   pages/Network.tsx          `/network`   (integrator wires) live RPC height per network with an as-of time (components/network/Chains), hanzod and the sovereign L1 (Runs), the designed settlement path (Settlement)
   pages/ProofOfAI.tsx        `/proof-of-ai` (integrator wires) Implemented today (components/poai/Implemented: the Go verifier) apart from Designed (components/poai/Designed: lifecycle, P3Q boundary, anti-farming, cap, Compare)
@@ -67,7 +67,7 @@ src/
   lib/catalog.ts             the model catalog: loadModels() fetches once per page (10 s deadline), countModels() is the one count
   lib/chain.ts               block height from the chain RPC (loading, live, down; 5 s deadline)
   lib/networks.ts            Mainnet, Testnet, Devnet: RPC and chain id
-  lib/supply.ts              the whitepaper's supply formulas (eras, allowance, net change) and the short forms 2T AI, 500B
+  lib/supply.ts              the supply formulas of HIP-0001 (cap, eras, allowance, net change) and the short forms 1T AI, 500B
   lib/chat.ts                ask(): the public chat lane (30 s deadline)
   lib/routes.ts              PAGES (path, title, description, group) and LEGACY (every old path and where it goes)
   lib/head.ts                the head of each page from routes.ts (title, description, canonical, og, twitter, robots), fileOf(path), sitemap(paths); pure
@@ -101,7 +101,7 @@ docs/proof-of-ai.md          the Proof of AI spec: designed, not live
 
 ## The honesty rule
 
-Every status on the site is `Live`, `In progress` or `Designed`; no other word (not "Beta", "Soon", "Proposed"). Every figure is either read live (block height, model counts) or taken from the whitepaper and sourced. Live today: the Hanzo chain (block height) and the OpenAI-compatible API at api.hanzo.ai (pricing, chat). Designed, not live: Proof of AI rewards and the AI token (see the spec). A designed thing is never written as live. The calculator is labelled illustrative. No prices are hard-coded except the two plan prices the CTO asked for (Pro $15 and Max $95 on /pricing), which link to their source, hanzo.ai/pricing. No returns, dates or invented numbers.
+Every status on the site is `Live`, `In progress` or `Designed`; no other word (not "Beta", "Soon", "Proposed"). Every figure is either read live (block height, model counts) or taken from HIP-0001 or the whitepaper and sourced. Live today: the Hanzo chain (block height) and the OpenAI-compatible API at api.hanzo.ai (pricing, chat). Designed, not live: Proof of AI rewards and the AI token (see the spec). A designed thing is never written as live. The calculator is labelled illustrative. No prices are hard-coded except the two plan prices the CTO asked for (Pro $15 and Max $95 on /pricing), which link to their source, hanzo.ai/pricing. No returns, dates or invented numbers.
 
 ## `/build` proof
 
@@ -164,7 +164,7 @@ Checked on 26 Nov 2026 against Hanzo's repos and the public `hanzoai/papers` rep
 | The six pillars and their tags: Live for "Maximum utility per node" (the node operator guide and `hanzoai/node`), Designed for "Multi-intelligence consensus" (HIP-0901, a draft), In progress for agentic commerce (docs.hanzo.ai/docs/agents) and for research (HIP-1334, a draft partly built), Designed for the DAO work board (work.hanzo.network says no bounties are live) | each page named; checked 26 Nov 2026 |
 | "Sovereign per-model chains" is Designed | No public page describes per-model chains. The source is the CTO's redesign handoff spec (`docs/redesign-handoff-spec.md`, branch `feat/network-v2` of hanzo-apps/network). HIP-0024 (https://hips.hanzo.ai/docs/hip-0024-hanzo-sovereign-l1-chain-architecture/) describes only the live chain as a sovereign L1 with its own validator set, so the pillar links the explorer for that half |
 | hanzod's children (Live), the validator mesh (In progress), chain 36963 answering with client hanzod (Live, `web3_clientVersion`), the sovereign L1 (Designed: HIP-0024 specifies it, HIP-0000 says the live chain is not yet one), settlement stages on /network | `hanzoai/node` `daemon/src/main.rs` lines 4 to 10 and README lines 3 to 8; HIP-0024; HIP-0000. Stage roles and P3Q: `docs/proof-of-ai.md`. Designed |
-| /proof-of-ai lifecycle, P3Q maturity boundary, anti-farming rules, cap 2T AI | `docs/proof-of-ai.md` (copy at https://github.com/hanzo-apps/network/blob/main/docs/proof-of-ai.md, public on 29 Nov 2026); the maths lines are the Proof of AI paper. Designed |
+| /proof-of-ai lifecycle, P3Q maturity boundary, anti-farming rules, cap 1T AI | `docs/proof-of-ai.md` (copy at https://github.com/hanzo-apps/network/blob/main/docs/proof-of-ai.md, public on 29 Nov 2026); the maths lines are the Proof of AI paper. Designed |
 | Phase 0: a Go verifier for the matrix checks, 22 tests | `luxfi/crypto`, `poi/`, on the Hanzo forge (https://forge.hanzo.ai/luxfi/crypto/src/branch/main/poi): 22 `func Test` counted from a shallow clone on 26 Nov 2026. No claim of a Rust or Solidity implementation |
 | /ecosystem entries and tags | Each link loaded and read on 26 Nov 2026. hanzo.vote was opened in a browser: it shows a dashboard that says no address is on record for the Governor (so In progress). work.hanzo.network's board is up; the site's own earlier check found no Hanzo bounties (so Designed). Lux Network and Zoo Labs are tagged Live as sites only; nothing the Lux site says about its chains is repeated as fact. `github.com/luxdao/contracts` is a public repo whose README describes the Lux Governor Protocol, a Safe Zodiac module |
 | Author royalty: prove control of a repository; a ledger; payouts settled by hand | HIP-1000, https://hips.hanzo.ai/docs/hip-1000-author-royalty. The public page gives no percentage, so the site gives none |
@@ -179,7 +179,7 @@ Checked on 26 Nov 2026 against Hanzo's repos and the public `hanzoai/papers` rep
 
 | Governance: the HIP lifecycle (Idea, Draft, Review, Last Call of 14 days, Final, Superseded), types, roles, "rough consensus" | HIP-0000, a Living Meta proposal, https://hips.hanzo.ai/docs/hip-0000-hanzo-ai-architecture-framework (the same text as hanzoskills.com/skills/hip-0000/SKILL.md). Only its process section is used; its architecture text (an L2 on Lux, Proof of Compute) disagrees with the rest of this site and is not repeated |
 | Hanzo Vote is In progress; the Work board is Designed | Loaded in a browser on 29 Nov 2026: hanzo.vote says "No address on record for the Governor"; work.hanzo.network shows "0 open tasks" in each of its six areas |
-| DAO treasury is Designed, with no figure | `docs/proof-of-ai.md` and the AI Chain paper abstract set part of the supply aside for the DAO; the amount conflicts with HIP-0001 (1B), so none is printed |
+| AI supply: 1T hard cap, all of it mined, no premine; DAO and treasury get none at genesis and are funded by a fee share | HIP-0001 on hanzoai/hips `main`. The site does not link or name it (`claims.test.ts`) |
 | /research papers and their dates | The PDFs read on 29 Nov 2026: AI Chain "Working draft: 18 August 2026"; Proof of AI "June 2026". Each sentence is from the abstract. The Oct 2024 Network Whitepaper links to a GitHub raw file the build environment could not load, so it is left off |
 | HIP statuses on /research | Each HIP page, 29 Nov 2026: 0000 Living (Meta); 0001, 0024 and 1000 Final; 0901 and 1334 Draft (Standards Track). HIP-0001's page title is "AI Token - Hanzo's Native Currency" (its address says ai-coin) |
 | `github.com/hanzoai/papers` is the papers' source | Linked as "GitHub" from the papers index; github.com answered 403 to the build environment's proxy, so it was not loaded there |
@@ -266,7 +266,7 @@ What the site can show is decided by what api.hanzo.ai answers anonymously (prod
 
 - **Validators cannot be started.** On 29 Nov 2026 `hanzo chain up testnet` (npm hanzo 9.0.3, after `hanzo host start`) answered `hanzod refused (422): no pinned digest for linux-amd64`: hanzod's release pins no chain build. The site names the command and quotes the refusal; it offers nothing to copy until a release pins one.
 
-- **AI supply conflict (blocker).** The site's design figure is a 2T cap (`docs/proof-of-ai.md`, `supply.ts`); HIP-0001 says 1,000,000,000 AI. Figures are unchanged and labelled Designed; no page remarks on the difference. Hanzo must pick one before anything about supply is called final.
+- **Older supply texts off this repo.** On 13 Dec 2026 the AI Chain whitepaper (linked from /economics, /roadmap and /research) and hips.hanzo.ai's HIP-0001 still state a 2T cap with a 1T DAO allocation; HIP-0001 on hanzoai/hips `main` says 1T and no premine, and the site follows it.
 - **No HTTP 404 status.** Unknown paths render the 404 page (noindex) but answer 200: the ingress serves `index.html` for them (`spaMode`). Every page is now a prerendered file, so the `hanzo-network-static` staticFiles entry in universe `infra/aws/routes/sites.yaml` can set `errorPage404: 404.html` and drop `spaMode`; that is a change to the infra repo, not this one.
 - **Machine marketplace.** There is no public inventory, quote-without-account, provisioning or provider-registration endpoint; `/deploy`, `/providers` and `/providers/join` hand off to platform.hanzo.ai. Build an in-site compute market only after such endpoints exist.
 - **MCP tool count.** `hanzo mcp --help` says 13 HIP-0300 tools; on 26 Nov `tools/list` answered 19; hosted counts differ again. The site prints none.

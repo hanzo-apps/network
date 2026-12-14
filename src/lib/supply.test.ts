@@ -1,12 +1,9 @@
 import { describe, expect, test } from 'vitest'
-import { CAP, DAO, ERA_YEARS, POOL, allowance, eraCap, netChange, position, short, shortAI, signed, whole } from './supply'
+import { CAP, ERA_YEARS, allowance, eraCap, netChange, position, short, shortAI, signed, whole } from './supply'
 
 describe('constants', () => {
-  test('two trillion in all: half the DAO, half the pool', () => {
-    expect(POOL).toBe(1e12)
-    expect(DAO).toBe(1e12)
-    expect(CAP).toBe(2e12)
-    expect(DAO + POOL).toBe(CAP)
+  test('the hard cap is one trillion', () => {
+    expect(CAP).toBe(1e12)
   })
 })
 
@@ -53,17 +50,17 @@ describe('allowance', () => {
       expect(allowance(k, 0.5)).toBe(sum + eraCap(k) / 2)
     }
   })
-  test('the sum of the eras converges to the pool and never reaches it', () => {
-    for (let n = 1; n <= 30; n++) expect(allowance(n, 0)).toBe(POOL - eraCap(n - 1))
-    for (let n = 1; n <= 30; n++) expect(allowance(n, 0)).toBeLessThan(POOL)
+  test('the sum of the eras converges to the cap and never reaches it', () => {
+    for (let n = 1; n <= 30; n++) expect(allowance(n, 0)).toBe(CAP - eraCap(n - 1))
+    for (let n = 1; n <= 30; n++) expect(allowance(n, 0)).toBeLessThan(CAP)
     // Beyond k = 25 a float cannot hold the allowance to the unit; the page never goes past k = 8.
-    expect(POOL - allowance(40, 0)).toBeCloseTo(POOL * 2 ** -40, 3)
+    expect(CAP - allowance(40, 0)).toBeCloseTo(CAP * 2 ** -40, 3)
   })
   test('the limit of every era, f just below 1, stays under one trillion', () => {
     const almost = 1 - 2 ** -53
     for (let k = 0; k <= 30; k++) expect(allowance(k, almost)).toBeLessThan(1e12)
   })
-  test('never exceeds the pool, even where floats run out of room', () => {
+  test('never exceeds the cap, even where floats run out of room', () => {
     for (const k of [31, 52, 53, 64, 100, 1000]) {
       for (const f of [0, 0.5, 1 - 2 ** -53]) expect(allowance(k, f)).toBeLessThanOrEqual(1e12)
     }
@@ -145,9 +142,7 @@ describe('display', () => {
 
 describe('short and shortAI', () => {
   test('the figures the pages print, exactly', () => {
-    expect(shortAI(CAP)).toBe('2T AI')
-    expect(shortAI(DAO)).toBe('1T AI')
-    expect(shortAI(POOL)).toBe('1T AI')
+    expect(shortAI(CAP)).toBe('1T AI')
     expect(short(eraCap(0))).toBe('500B')
     expect(short(eraCap(1))).toBe('250B')
     expect(short(eraCap(2))).toBe('125B')

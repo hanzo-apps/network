@@ -215,7 +215,7 @@ test('network table: values, links and copy', async ({ page, context }) => {
   await expect(currency.nth(0)).toContainText('AI')
   await expect(currency.nth(1)).toContainText('—')
   await expect(currency.nth(2)).toContainText('—')
-  await expect(net.getByText("AI is the chain's native coin. The 2 trillion cap and mining policy are designed and not active.")).toBeVisible()
+  await expect(net.getByText("AI is the chain's native coin. The 1 trillion cap and mining policy are designed and not active.")).toBeVisible()
   await expect(net.getByRole('link', { name: 'Economics', exact: true })).toHaveAttribute('href', '/economics')
   await expect(row(page, 'Explorer').getByRole('link', { name: 'explore.hanzo.network' })).toHaveAttribute('href', 'https://explore.hanzo.network')
   await expect(row(page, 'Explorer').getByRole('cell').nth(1)).toContainText('—')
